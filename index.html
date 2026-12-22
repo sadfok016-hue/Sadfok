@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>الرسّام الدخيل | Imposter Painter</title>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --card-2: #1b202c;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --text: #f5f3ee;
+      --muted: #9aa3b2;
+      --danger: #e5484d;
+      --success: #30a46c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #181d29 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: 16px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 6px 0 4px;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin: 0;
+      text-shadow: 0 2px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card) 0%, #10141c 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .hidden { display: none !important; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0d1017;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c354 0%, #b8911e 100%);
+      color: #111;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .row > * { flex: 1; }
+
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 12px 0;
+      position: relative;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 34%;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .divider::before { right: 0; }
+    .divider::after { left: 0; }
+
+    .status {
+      font-size: 0.84rem;
+      color: var(--gold);
+      text-align: center;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    .code-box {
+      background: #0b0e14;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .code-value {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: var(--gold);
+      direction: ltr;
+    }
+
+    .qr-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 4px;
+    }
+
+    #qrcode {
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+    }
+
+    .players-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-imposter {
+      background: rgba(229, 72, 77, 0.18);
+      color: #ff8e92;
+      border-color: rgba(229, 72, 77, 0.5);
+    }
+
+    .secret-box {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 12px;
+    }
+
+    .secret-word {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .hud-item {
+      background: #0d1017;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .hud-label { font-size: 0.7rem; color: var(--muted); }
+    .hud-val { font-size: 1rem; font-weight: 800; color: var(--gold); }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fdfbf7;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .turn-pill {
+      background: rgba(11, 13, 18, 0.85);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .ink-bar-wrap {
+      margin-top: 10px;
+      background: #0d1017;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .ink-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), #f3d778);
+      transition: width 0.08s linear;
+    }
+
+    .vote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .vote-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .vote-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .palette {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.active { border-color: var(--gold); transform: scale(1.12); }
+
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1 class="logo">الرسّام الدخيل</h1>
+      <p class="subtitle">ارسم بحذر... الكل يشوف خطك 👀</p>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="screen-home" class="card">
+      <label for="player-name">اسمك في اللعبة</label>
+      <input type="text" id="player-name" placeholder="مثال: أحمد" maxlength="16" />
+
+      <button id="btn-create" class="btn btn-gold">إنشاء غرفة جديدة</button>
+
+      <div class="divider">أو الانضمام بكود</div>
+
+      <label for="room-code-input">كود الغرفة (4 أرقام)</label>
+      <input type="text" id="room-code-input" placeholder="مثال: 4821" inputmode="numeric" maxlength="4" style="direction:ltr; text-align:center; letter-spacing:4px; font-weight:800;" />
+      <button id="btn-join" class="btn btn-outline">دخول الغرفة</button>
+
+      <div id="home-status" class="status"></div>
+      <p class="small-note">تعمل مباشرة على GitHub Pages بتزامن لحظي عبر PeerJS بدون الحاجة لقاعدة بيانات.</p>
+    </div>
+
+    <!-- غرفة الانتظار -->
+    <div id="screen-lobby" class="card hidden">
+      <div class="code-box">
+        <div style="font-size:0.82rem; color:var(--muted);">كود الغرفة</div>
+        <div id="lobby-code" class="code-value">----</div>
+        <div class="row" style="margin-top:8px;">
+          <button id="btn-copy-link" class="btn btn-outline" style="padding:9px; font-size:0.86rem;">نسخ رابط الغرفة</button>
+          <button id="btn-toggle-qr" class="btn btn-outline" style="padding:9px; font-size:0.86rem;">إظهار QR</button>
+        </div>
+        <div id="qr-container" class="qr-wrap hidden">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+
+      <div id="host-settings" class="hidden">
+        <label for="category-select">فئة الكلمات</label>
+        <select id="category-select">
+          <option value="cartoons">شخصيات كرتون</option>
+          <option value="food">أكلات ومشروبات</option>
+          <option value="animals">حيوانات</option>
+          <option value="objects">أغراض يومية</option>
+        </select>
+      </div>
+
+      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:4px;">اللاعبون المتصلون (<span id="players-count">0</span>)</div>
+      <ul id="players-list" class="players-list"></ul>
+
+      <button id="btn-start-game" class="btn btn-gold hidden">ابدأ الجولة الآن</button>
+      <div id="lobby-status" class="status">بانتظار صاحب الغرفة لبدء اللعبة...</div>
+    </div>
+
+    <!-- كشف الدور السري -->
+    <div id="screen-role" class="card hidden">
+      <div class="secret-box">
+        <div style="font-size:0.88rem; color:var(--muted);">دورك السري في هذه الجولة</div>
+        <div id="role-title" class="secret-word">---</div>
+        <div id="role-hint" style="font-size:0.95rem; color:var(--text);"></div>
+      </div>
+      <button id="btn-role-ready" class="btn btn-gold">فهمت، انتقل للوحة الرسم</button>
+    </div>
+
+    <!-- شاشة الرسم المشتركة -->
+    <div id="screen-draw" class="card hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <div class="hud-label">الجولة</div>
+          <div id="hud-round" class="hud-val">1/2</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">الوقت</div>
+          <div id="hud-timer" class="hud-val">20</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">كلمتك</div>
+          <div id="hud-word" class="hud-val" style="font-size:0.85rem;">---</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="board" width="500" height="500"></canvas>
+        <div class="canvas-overlay">
+          <div id="turn-pill" class="turn-pill">بانتظار الدور...</div>
+        </div>
+      </div>
+
+      <div class="ink-bar-wrap">
+        <div id="ink-bar" class="ink-bar"></div>
+      </div>
+      <div class="small-note" id="ink-note">الحبر المتبقي في دورك</div>
+
+      <div class="palette" id="palette">
+        <div class="color-dot active" data-color="#111111" style="background:#111111;"></div>
+        <div class="color-dot" data-color="#c92a2a" style="background:#c92a2a;"></div>
+        <div class="color-dot" data-color="#1864ab" style="background:#1864ab;"></div>
+        <div class="color-dot" data-color="#2b8a3e" style="background:#2b8a3e;"></div>
+        <div class="color-dot" data-color="#d4af37" style="background:#d4af37;"></div>
+      </div>
+
+      <button id="btn-end-turn" class="btn btn-outline hidden" style="margin-top:12px;">إنهاء دوري</button>
+    </div>
+
+    <!-- شاشة النقاش والتصويت -->
+    <div id="screen-vote" class="card hidden">
+      <h3 style="margin:0 0 6px; color:var(--gold); text-align:center;">وقت النقاش والتصويت!</h3>
+      <p style="margin:0 0 10px; font-size:0.86rem; color:var(--muted); text-align:center;">اختر اللاعب الذي تظن أنه <strong>الدخيل</strong></p>
+
+      <div id="vote-list" class="vote-list"></div>
+      <div id="vote-status" class="status"></div>
+    </div>
+
+    <!-- شاشة تخمين الدخيل -->
+    <div id="screen-guess" class="card hidden">
+      <h3 style="margin:0 0 8px; color:#ff8e92; text-align:center;">تم كشف الدخيل!</h3>
+      <p id="guess-desc" style="text-align:center; font-size:0.92rem; color:var(--text);"></p>
+
+      <div id="imposter-guess-box" class="hidden">
+        <label for="guess-input">يا دخيل، ما هي الكلمة السرية؟</label>
+        <input type="text" id="guess-input" placeholder="اكتب تخمينك هنا..." />
+        <button id="btn-submit-guess" class="btn btn-gold">إرسال التخمين</button>
+      </div>
+      <div id="guess-wait-status" class="status"></div>
+    </div>
+
+    <!-- شاشة النتيجة النهائية -->
+    <div id="screen-result" class="card hidden">
+      <div class="secret-box">
+        <div id="result-title" class="secret-word" style="font-size:1.5rem;">---</div>
+        <div id="result-detail" style="font-size:0.95rem; line-height:1.6;"></div>
+      </div>
+      <button id="btn-play-again" class="btn btn-gold hidden">جولة جديدة</button>
+      <div id="result-wait" class="status hidden">بانتظار صاحب الغرفة لبدء جولة جديدة...</div>
+    </div>
+  </div>
+
+  <script>
+    const WORDS = {
+      cartoons: {
+        label: "شخصيات كرتون",
+        list: ["سبونج بوب", "توم وجيري", "ناروتو", "غامبول", "ميكي ماوس", "سندريلا", "كونان", "سبايدرمان"]
+      },
+      food: {
+        label: "أكلات ومشروبات",
+        list: ["شاورما", "بيتزا", "برجر", "قهوة عربية", "كبسة", "دونات", "بطاطس مقلية", "آيس كريم"]
+      },
+      animals: {
+        label: "حيوانات",
+        list: ["أسد", "بطريق", "زرافة", "تمساح", "أخطبوط", "قنفذ", "فيل", "طاووس"]
+      },
+      objects: {
+        label: "أغراض يومية",
+        list: ["مظلة", "ساعة يد", "مفتاح", "سماعات", "مقلاة", "نظارة", "شمعة", "حقيبة ظهر"]
+      }
+    };
+
+    const PEER_PREFIX = "imposter-painter-game-";
+    const TURN_SECONDS = 20;
+    const MAX_ROUNDS = 2;
+    const MAX_INK = 100;
+
+    let peer = null;
+    let isHost = false;
+    let roomCode = "";
+    let myId = "";
+    let myName = "";
+    let hostConn = null;
+    let clientConns = {}; // host only: peerId -> DataConnection
+
+    let state = {
+      phase: "home", // lobby, role, draw, vote, guess, result
+      players: [],   // { id, name }
+      category: "cartoons",
+      word: "",
+      imposterId: "",
+      round: 1,
+      turnIndex: 0,
+      turnTimer: TURN_SECONDS,
+      strokes: [],
+      votes: {},     // voterId -> targetId
+      caughtImposter: false,
+      winnerText: "",
+      resultDetail: ""
+    };
+
+    let timerInterval = null;
+    let myRoleWord = "";
+    let myIsImposter = false;
+    let selectedColor = "#111111";
+    let inkLeft = MAX_INK;
+    let isDrawing = false;
+    let lastPos = null;
+    let hasVoted = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    const canvas = $("board");
+    const ctx = canvas.getContext("2d");
+
+    function showScreen(name) {
+      ["home", "lobby", "role", "draw", "vote", "guess", "result"].forEach(s => {
+        $("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+    }
+
+    function genCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", roomCode);
+      return url.toString();
+    }
+
+    function renderQR() {
+      const el = $("qrcode");
+      el.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(el, { text: getShareUrl(), width: 150, height: 150 });
+      }
+    }
+
+    function broadcast(msg) {
+      if (!isHost) return;
+      Object.values(clientConns).forEach(conn => {
+        if (conn && conn.open) conn.send(msg);
+      });
+    }
+
+    function sendToHost(msg) {
+      if (hostConn && hostConn.open) hostConn.send(msg);
+    }
+
+    function resetCanvas() {
+      ctx.fillStyle = "#fdfbf7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawSegment(x1, y1, x2, y2, color) {
+      ctx.strokeStyle = color || "#111111";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function replayStrokes() {
+      resetCanvas();
+      state.strokes.forEach(s => drawSegment(s.x1, s.y1, s.x2, s.y2, s.color));
+    }
+
+    function updateLobbyUI() {
+      $("lobby-code").textContent = roomCode;
+      $("players-count").textContent = state.players.length;
+      const list = $("players-list");
+      list.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const li = document.createElement("li");
+        li.className = "player-item";
+        li.innerHTML = `<span>${p.name}${p.id === myId ? " (أنت)" : ""}</span>` +
+          (idx === 0 ? `<span class="badge">صاحب الغرفة</span>` : "");
+        list.appendChild(li);
+      });
+
+      $("host-settings").classList.toggle("hidden", !isHost);
+      $("btn-start-game").classList.toggle("hidden", !isHost);
+      $("lobby-status").textContent = isHost
+        ? (state.players.length < 3 ? "يُفضّل 3 لاعبين على الأقل للبدء" : "جاهزون لبدء الجولة!")
+        : "بانتظار صاحب الغرفة لبدء اللعبة...";
+    }
+
+    function syncState() {
+      if (!isHost) return;
+      broadcast({ type: "state", state });
+      handleStateUpdate();
+    }
+
+    function handleStateUpdate() {
+      if (state.phase === "lobby") {
+        showScreen("lobby");
+        updateLobbyUI();
+      } else if (state.phase === "role") {
+        myIsImposter = state.imposterId === myId;
+        const catLabel = WORDS[state.category]?.label || "فئة عامة";
+        myRoleWord = myIsImposter ? `الفئة: ${catLabel}` : state.word;
+        $("role-title").textContent = myIsImposter ? "أنت الدخيل! 🕵️" : state.word;
+        $("role-title").style.color = myIsImposter ? "#ff8e92" : "var(--gold)";
+        $("role-hint").textContent = myIsImposter
+          ? `لا تعرف الكلمة! الفئة هي: (${catLabel}). ارسم وكأنك فاهم!`
+          : `هذه الكلمة السرية (${catLabel}). ارسم بدون ما تفضحها بزيادة!`;
+        showScreen("role");
+      } else if (state.phase === "draw") {
+        showScreen("draw");
+        replayStrokes();
+        updateDrawHUD();
+      } else if (state.phase === "vote") {
+        hasVoted = false;
+        showScreen("vote");
+        renderVoteList();
+      } else if (state.phase === "guess") {
+        showScreen("guess");
+        const imp = state.players.find(p => p.id === state.imposterId);
+        $("guess-desc").textContent = `الأغلبية صوتت ضد (${imp ? imp.name : "الدخيل"}) وهو فعلاً الدخيل! لكن عنده فرصة أخيرة يخمن الكلمة.`;
+        const amImp = state.imposterId === myId;
+        $("imposter-guess-box").classList.toggle("hidden", !amImp);
+        $("guess-wait-status").textContent = amImp ? "" : "بانتظار تخمين الدخيل للكلمة...";
+      } else if (state.phase === "result") {
+        showScreen("result");
+        $("result-title").textContent = state.winnerText;
+        $("result-detail").textContent = state.resultDetail;
+        $("btn-play-again").classList.toggle("hidden", !isHost);
+        $("result-wait").classList.toggle("hidden", isHost);
+      }
+    }
+
+    function updateDrawHUD() {
+      const currentPlayer = state.players[state.turnIndex];
+      const isMyTurn = currentPlayer && currentPlayer.id === myId;
+      $("hud-round").textContent = `${state.round}/${MAX_ROUNDS}`;
+      $("hud-timer").textContent = state.turnTimer;
+      $("hud-word").textContent = myIsImposter ? "الدخيل" : state.word;
+      $("turn-pill").textContent = isMyTurn
+        ? "دورك الآن! ارسم خطاً"
+        : `دور: ${currentPlayer ? currentPlayer.name : "..."}`;
+      $("btn-end-turn").classList.toggle("hidden", !isMyTurn);
+      $("ink-bar").style.width = `${Math.max(0, (inkLeft / MAX_INK) * 100)}%`;
+      $("ink-note").textContent = isMyTurn
+        ? `الحبر المتبقي: ${Math.round(inkLeft)}%`
+        : "شاهد الرسمة وانتظر دورك";
+    }
+
+    function renderVoteList() {
+      const list = $("vote-list");
+      list.innerHTML = "";
+      $("vote-status").textContent = "اضغط على اسم اللاعب للتصويت";
+      state.players.forEach(p => {
+        if (p.id === myId) return;
+        const btn = document.createElement("button");
+        btn.className = "vote-btn";
+        btn.innerHTML = `<span>${p.name}</span><span>تصويت</span>`;
+        btn.onclick = () => {
+          if (hasVoted) return;
+          hasVoted = true;
+          btn.classList.add("selected");
+          $("vote-status").textContent = "تم إرسال صوتك! بانتظار البقية...";
+          if (isHost) {
+            registerVote(myId, p.id);
+          } else {
+            sendToHost({ type: "vote", targetId: p.id });
+          }
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    // --- Host Logic ---
+    function startRound() {
+      if (!isHost) return;
+      state.category = $("category-select").value;
+      const pool = WORDS[state.category].list;
+      state.word = pool[Math.floor(Math.random() * pool.length)];
+      state.imposterId = state.players[Math.floor(Math.random() * state.players.length)].id;
+      state.round = 1;
+      state.turnIndex = 0;
+      state.turnTimer = TURN_SECONDS;
+      state.strokes = [];
+      state.votes = {};
+      state.phase = "role";
+      syncState();
+    }
+
+    function startDrawingPhase() {
+      if (!isHost) return;
+      state.phase = "draw";
+      state.turnTimer = TURN_SECONDS;
+      inkLeft = MAX_INK;
+      syncState();
+      startTurnTimer();
+    }
+
+    function startTurnTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isHost || state.phase !== "draw") {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.turnTimer--;
+        broadcast({ type: "timer", value: state.turnTimer });
+        updateDrawHUD();
+        if (state.turnTimer <= 0) {
+          nextTurn();
+        }
+      }, 1000);
+    }
+
+    function nextTurn() {
+      if (!isHost) return;
+      state.turnIndex++;
+      if (state.turnIndex >= state.players.length) {
+        state.turnIndex = 0;
+        state.round++;
+      }
+      if (state.round > MAX_ROUNDS) {
+        clearInterval(timerInterval);
+        state.phase = "vote";
+        state.votes = {};
+        syncState();
+        return;
+      }
+      state.turnTimer = TURN_SECONDS;
+      broadcast({ type: "next_turn", round: state.round, turnIndex: state.turnIndex, turnTimer: state.turnTimer });
+      inkLeft = MAX_INK;
+      updateDrawHUD();
+    }
+
+    function registerVote(voterId, targetId) {
+      if (!isHost || state.phase !== "vote") return;
+      state.votes[voterId] = targetId;
+      const totalVotes = Object.keys(state.votes).length;
+      if (totalVotes >= state.players.length) {
+        const counts = {};
+        Object.values(state.votes).forEach(t => counts[t] = (counts[t] || 0) + 1);
+        let topId = null, topCount = -1;
+        Object.entries(counts).forEach(([id, c]) => {
+          if (c > topCount) { topCount = c; topId = id; }
+        });
+        const imp = state.players.find(p => p.id === state.imposterId);
+        const topPlayer = state.players.find(p => p.id === topId);
+
+        if (topId === state.imposterId) {
+          state.phase = "guess";
+          syncState();
+        } else {
+          state.phase = "result";
+          state.winnerText = "فاز الدخيل! 😈";
+          state.resultDetail = `تم التصويت ضد (${topPlayer ? topPlayer.name : "لاعب بريء"}). الدخيل كان (${imp ? imp.name : ""}) والكلمة هي: ${state.word}`;
+          syncState();
+        }
+      }
+    }
+
+    function handleImposterGuess(guess) {
+      if (!isHost || state.phase !== "guess") return;
+      const cleanGuess = (guess || "").trim().toLowerCase();
+      const cleanWord = state.word.trim().toLowerCase();
+      const imp = state.players.find(p => p.id === state.imposterId);
+      state.phase = "result";
+      if (cleanGuess && (cleanGuess === cleanWord || cleanWord.includes(cleanGuess) || cleanGuess.includes(cleanWord))) {
+        state.winnerText = "فاز الدخيل بالتخمين! 🔥";
+        state.resultDetail = `رغم انكشافه، خمن (${imp ? imp.name : "الدخيل"}) الكلمة الصحيحة: (${state.word})`;
+      } else {
+        state.winnerText = "فاز الرسّامون! 🎉";
+        state.resultDetail = `تم كشف (${imp ? imp.name : "الدخيل"}) وخمن خطأ (${guess || "بدون تخمين"}). الكلمة كانت: (${state.word})`;
+      }
+      syncState();
+    }
+
+    // --- Canvas Events ---
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function canIDraw() {
+      const cp = state.players[state.turnIndex];
+      return state.phase === "draw" && cp && cp.id === myId && inkLeft > 0;
+    }
+
+    function startDraw(e) {
+      if (!canIDraw()) return;
+      e.preventDefault();
+      isDrawing = true;
+      lastPos = getPos(e);
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing || !canIDraw()) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      const dist = Math.hypot(pos.x - lastPos.x, pos.y - lastPos.y);
+      if (dist < 1.5) return;
+
+      const seg = { x1: lastPos.x, y1: lastPos.y, x2: pos.x, y2: pos.y, color: selectedColor };
+      drawSegment(seg.x1, seg.y1, seg.x2, seg.y2, seg.color);
+      inkLeft = Math.max(0, inkLeft - dist * 0.25);
+      lastPos = pos;
+      updateDrawHUD();
+
+      if (isHost) {
+        state.strokes.push(seg);
+        broadcast({ type: "stroke", seg });
+      } else {
+        sendToHost({ type: "stroke", seg });
+      }
+    }
+
+    function stopDraw() {
+      isDrawing = false;
+      lastPos = null;
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", stopDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", stopDraw);
+
+    // --- UI Actions ---
+    document.querySelectorAll(".color-dot").forEach(dot => {
+      dot.onclick = () => {
+        document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+        dot.classList.add("active");
+        selectedColor = dot.dataset.color;
+      };
+    });
+
+    $("btn-create").onclick = () => {
+      const name = $("player-name").value.trim() || "لاعب 1";
+      myName = name;
+      roomCode = genCode();
+      isHost = true;
+      $("home-status").textContent = "جاري إنشاء الغرفة...";
+
+      peer = new Peer(PEER_PREFIX + roomCode);
+      peer.on("open", (id) => {
+        myId = id;
+        state.players = [{ id: myId, name: myName }];
+        state.phase = "lobby";
+        showScreen("lobby");
+        updateLobbyUI();
+        renderQR();
+      });
+
+      peer.on("connection", (conn) => {
+        conn.on("data", (msg) => {
+          if (msg.type === "join") {
+            clientConns[conn.peer] = conn;
+            if (!state.players.some(p => p.id === conn.peer)) {
+              state.players.push({ id: conn.peer, name: msg.name || "لاعب" });
+            }
+            syncState();
+          } else if (msg.type === "stroke") {
+            state.strokes.push(msg.seg);
+            drawSegment(msg.seg.x1, msg.seg.y1, msg.seg.x2, msg.seg.y2, msg.seg.color);
+            broadcast({ type: "stroke", seg: msg.seg });
+          } else if (msg.type === "end_turn") {
+            const cp = state.players[state.turnIndex];
+            if (cp && cp.id === conn.peer) nextTurn();
+          } else if (msg.type === "vote") {
+            registerVote(conn.peer, msg.targetId);
+          } else if (msg.type === "guess") {
+            if (conn.peer === state.imposterId) handleImposterGuess(msg.guess);
+          }
+        });
+
+        conn.on("close", () => {
+          delete clientConns[conn.peer];
+          state.players = state.players.filter(p => p.id !== conn.peer);
+          if (state.phase === "lobby") syncState();
+        });
+      });
+
+      peer.on("error", (err) => {
+        $("home-status").textContent = "تعذر إنشاء الغرفة، حاول مجدداً (" + err.type + ")";
+      });
+    };
+
+    $("btn-join").onclick = () => {
+      const name = $("player-name").value.trim() || "لاعب";
+      const code = $("room-code-input").value.trim();
+      if (code.length !== 4) {
+        $("home-status").textContent = "أدخل كود الغرفة المكون من 4 أرقام";
+        return;
+      }
+      myName = name;
+      roomCode = code;
+      isHost = false;
+      $("home-status").textContent = "جاري الاتصال بالغرفة...";
+
+      peer = new Peer();
+      peer.on("open", (id) => {
+        myId = id;
+        hostConn = peer.connect(PEER_PREFIX + roomCode);
+        hostConn.on("open", () => {
+          hostConn.send({ type: "join", name: myName });
+          showScreen("lobby");
+          renderQR();
+        });
+        hostConn.on("data", (msg) => {
+          if (msg.type === "state") {
+            state = msg.state;
+            handleStateUpdate();
+          } else if (msg.type === "stroke") {
+            state.strokes.push(msg.seg);
+            drawSegment(msg.seg.x1, msg.seg.y1, msg.seg.x2, msg.seg.y2, msg.seg.color);
+          } else if (msg.type === "timer") {
+            state.turnTimer = msg.value;
+            updateDrawHUD();
+          } else if (msg.type === "next_turn") {
+            state.round = msg.round;
+            state.turnIndex = msg.turnIndex;
+            state.turnTimer = msg.turnTimer;
+            inkLeft = MAX_INK;
+            updateDrawHUD();
+          }
+        });
+        hostConn.on("close", () => {
+          $("lobby-status").textContent = "انقطع الاتصال بصاحب الغرفة";
+        });
+      });
+
+      peer.on("error", () => {
+        $("home-status").textContent = "لم يتم العثور على غرفة بهذا الكود";
+      });
+    };
+
+    $("btn-copy-link").onclick = () => {
+      navigator.clipboard?.writeText(getShareUrl());
+      $("btn-copy-link").textContent = "تم النسخ ✓";
+      setTimeout(() => $("btn-copy-link").textContent = "نسخ رابط الغرفة", 1800);
+    };
+
+    $("btn-toggle-qr").onclick = () => {
+      $("qr-container").classList.toggle("hidden");
+    };
+
+    $("btn-start-game").onclick = () => {
+      startRound();
+    };
+
+    $("btn-role-ready").onclick = () => {
+      if (isHost) {
+        startDrawingPhase();
+      } else {
+        showScreen("draw");
+        replayStrokes();
+        updateDrawHUD();
+      }
+    };
+
+    $("btn-end-turn").onclick = () => {
+      if (isHost) {
+        nextTurn();
+      } else {
+        sendToHost({ type: "end_turn" });
+      }
+    };
+
+    $("btn-submit-guess").onclick = () => {
+      const g = $("guess-input").value.trim();
+      if (!g) return;
+      if (isHost) {
+        handleImposterGuess(g);
+      } else {
+        sendToHost({ type: "guess", guess: g });
+      }
+    };
+
+    $("btn-play-again").onclick = () => {
+      if (isHost) {
+        state.phase = "lobby";
+        syncState();
+      }
+    };
+
+    // قراءة كود الغرفة من الرابط تلقائياً إن وجد
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("room")) {
+      $("room-code-input").value = params.get("room");
+    }
+  </script>
+</body>
+</html>
