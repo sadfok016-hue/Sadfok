@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050811" />
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background: #050811;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 112, 209, 0.16), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.14), transparent 36%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      font-family: 'Cairo', sans-serif;
+    }
+    .glass { background: rgba(12, 18, 34, 0.84); backdrop-filter: blur(14px); border: 1px solid rgba(59, 130, 246, 0.2); }
+    .card { background: linear-gradient(145deg, rgba(16, 24, 46, 0.94), rgba(9, 14, 28, 0.98)); border: 1px solid rgba(255,255,255,0.08); }
+    .ps-btn { background: linear-gradient(135deg, #0070d1 0%, #00439c 100%); box-shadow: 0 6px 20px rgba(0, 112, 209, 0.35); }
+    .badge-pulse { animation: pulseBadge 1.8s infinite; }
+    @keyframes pulseBadge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  </style>
+  <title>لوحة الأدمن | REx Digital Store</title>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="glass sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-black">ADMIN</span>
+        <h1 class="text-base font-black text-white">لوحة تحكم REx Digital</h1>
+        <span id="admin-badge" class="hidden badge-pulse px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black">0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="./" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200">المتجر</a>
+        <button onclick="syncAdmin(true)" class="p-2 rounded-xl bg-slate-800 text-slate-200">
+          <svg id="sync-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+    <section id="pin-gate" class="max-w-md mx-auto card rounded-3xl p-6 text-center space-y-4">
+      <h2 class="text-xl font-black text-white">دخول الأدمن</h2>
+      <form onsubmit="unlockAdmin(event)" class="space-y-3">
+        <input id="pin-input" type="password" inputmode="numeric" required placeholder="••••" class="w-full text-center tracking-[0.5em] text-2xl font-black bg-slate-900 border border-slate-700 rounded-2xl py-3 text-white" />
+        <button type="submit" class="w-full py-3 rounded-2xl bg-amber-500 text-slate-950 font-black text-sm">دخول</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="card rounded-2xl p-4"><p class="text-xs text-slate-400">معلقة</p><p id="s-pending" class="text-2xl font-black text-amber-400">0</p></div>
+        <div class="card rounded-2xl p-4"><p class="text-xs text-slate-400">مسلمة</p><p id="s-delivered" class="text-2xl font-black text-emerald-400">0</p></div>
+        <div class="card rounded-2xl p-4"><p class="text-xs text-slate-400">حسابات متوفرة</p><p id="s-stock" class="text-2xl font-black text-blue-400">0</p></div>
+        <div class="card rounded-2xl p-4"><p class="text-xs text-slate-400">المبيعات (ر.ع)</p><p id="s-rev" class="text-2xl font-black text-white">0.00</p></div>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto pb-1">
+        <button onclick="setTab('orders')" id="t-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white whitespace-nowrap">الطلبات</button>
+        <button onclick="setTab('products')" id="t-products" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 whitespace-nowrap">المنتجات والأسطر</button>
+        <button onclick="setTab('reviews')" id="t-reviews" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 whitespace-nowrap">التقييمات</button>
+        <button onclick="setTab('settings')" id="t-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 whitespace-nowrap">الإعدادات والكوبونات</button>
+      </div>
+
+      <div id="tab-orders" class="space-y-3"></div>
+
+      <div id="tab-products" class="hidden space-y-4">
+        <form onsubmit="saveProd(event)" class="card rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input type="hidden" id="p-id" />
+          <input id="p-title" required placeholder="عنوان المنتج" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="p-price" type="number" step="0.01" required placeholder="السعر" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <select id="p-cat" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="playstation">بلايستيشن</option>
+              <option value="netflix">نتفليكس</option>
+              <option value="other">أخرى</option>
+            </select>
+          </div>
+          <input id="p-desc" placeholder="الوصف" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <div class="md:col-span-2 flex flex-col sm:flex-row gap-2">
+            <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-blue-600/20 text-blue-300 border border-blue-500/40 text-xs font-bold text-center">
+              رفع صورة (ضغط تلقائي)
+              <input type="file" accept="image/*" onchange="compressImg(event)" class="hidden" />
+            </label>
+            <input id="p-img" placeholder="أو رابط صورة مباشر" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <textarea id="p-accounts" rows="5" placeholder="كل سطر = حساب (email:pass)" class="md:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-mono text-emerald-300"></textarea>
+          <button type="submit" class="md:col-span-2 ps-btn py-2.5 rounded-xl text-sm font-black text-white">حفظ المنتج ومزامنة السحابة</button>
+        </form>
+        <div id="admin-prods" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div id="tab-reviews" class="hidden space-y-3"></div>
+
+      <div id="tab-settings" class="hidden">
+        <form onsubmit="saveCfg(event)" class="card rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="c-phone" placeholder="رقم الواتساب" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <input id="c-pin" placeholder="رمز PIN" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <input id="c-broadcast" placeholder="شريط الإعلان العلوي" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          <input id="c-coupons" placeholder='كوبونات الخصم JSON مثل {"CR7":{"pct":10}}' class="md:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-mono text-amber-300" />
+          <textarea id="c-payment" rows="3" placeholder="تعليمات الدفع" class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white"></textarea>
+          <button type="submit" class="md:col-span-2 ps-btn py-2.5 rounded-xl text-sm font-black text-white">حفظ الإعدادات</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="fixed top-16 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-[60] space-y-2 pointer-events-none"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    let db = loadLocalDB();
+    let prevPending = 0;
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (document.getElementById('pin-input').value.trim() === String(db.config.pin || STORE_CONFIG.defaultPin)) {
+        sessionStorage.setItem(STORAGE_KEYS.adminAuth, '1');
+        showDash();
+      } else showToast('رمز غير صحيح', 'error');
+    }
+
+    function showDash() {
+      document.getElementById('pin-gate').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      renderDash();
+    }
+
+    function setTab(t) {
+      ['orders', 'products', 'reviews', 'settings'].forEach(x => {
+        document.getElementById('tab-' + x).classList.toggle('hidden', x !== t);
+        document.getElementById('t-' + x).className = 'px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap ' + (x === t ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300');
+      });
+      if (t === 'settings') {
+        document.getElementById('c-phone').value = db.config.phone || '';
+        document.getElementById('c-pin').value = db.config.pin || '1234';
+        document.getElementById('c-broadcast').value = db.config.broadcast || '';
+        document.getElementById('c-coupons').value = db.config.couponsJ || '{"CR7":{"pct":10}}';
+        document.getElementById('c-payment').value = db.config.paymentText || '';
+      }
+    }
+
+    function renderDash() {
+      const pending = db.orders.filter(o => o.status === 'pending').length;
+      const delivered = db.orders.filter(o => o.status === 'delivered');
+      const stock = db.products.reduce((s, p) => s + (p.accounts || []).filter(Boolean).length, 0);
+      const rev = delivered.reduce((s, o) => s + Number(o.price || 0), 0);
+      document.getElementById('s-pending').textContent = pending;
+      document.getElementById('s-delivered').textContent = delivered.length;
+      document.getElementById('s-stock').textContent = stock;
+      document.getElementById('s-rev').textContent = rev.toFixed(2);
+      const badge = document.getElementById('admin-badge');
+      badge.textContent = pending;
+      badge.classList.toggle('hidden', pending === 0);
+
+      document.getElementById('tab-orders').innerHTML = db.orders.length ? db.orders.map(o => `
+        <div class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-mono text-slate-400">${escapeHtml(o.id)} • ${o.status}${o.coupon ? ` • كوبون: ${escapeHtml(o.coupon)}` : ''}</p>
+            <h3 class="text-sm font-black text-white">${escapeHtml(o.productTitle)} — ${Number(o.price).toFixed(2)} ر.ع</h3>
+            <p class="text-xs text-slate-300">${escapeHtml(o.customerName)} | ${escapeHtml(o.customerPhone)}</p>
+            ${o.deliveredAccount ? `<code class="text-xs text-emerald-300">${escapeHtml(o.deliveredAccount)}</code>` : ''}
+          </div>
+          <div class="flex gap-2">
+            ${o.status !== 'delivered' ? `<button onclick="deliver('${o.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-black">تسليم تلقائي</button>` : ''}
+            <button onclick="delOrder('${o.id}')" class="px-3 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('') : '<div class="card rounded-2xl p-6 text-center text-slate-400 text-sm">لا توجد طلبات.</div>';
+
+      document.getElementById('admin-prods').innerHTML = db.products.map(p => `
+        <div class="card rounded-2xl p-4 flex items-center justify-between gap-2">
+          <div>
+            <h4 class="text-sm font-black text-white">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-slate-400">${Number(p.price).toFixed(2)} ر.ع • ${(p.accounts || []).filter(Boolean).length} سطر</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="editProd('${p.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-300 text-xs font-bold">تعديل</button>
+            <button onclick="delProd('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+
+      const revs = db.reviews || [];
+      document.getElementById('tab-reviews').innerHTML = revs.length ? revs.map(r => `
+        <div class="card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-black ${r.verified ? 'text-emerald-400' : 'text-white'}">${escapeHtml(r.name)} ${r.verified ? '🎖️' : ''} — ${'⭐'.repeat(r.rating || 5)}</p>
+            <p class="text-xs text-slate-300 mt-0.5">${escapeHtml(r.comment)}</p>
+          </div>
+          <button onclick="delReview('${r.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">حذف</button>
+        </div>
+      `).join('') : '<div class="card rounded-2xl p-6 text-center text-slate-400 text-sm">لا توجد تقييمات.</div>';
+    }
+
+    async function deliver(id) {
+      const o = db.orders.find(x => x.id === id);
+      const p = db.products.find(x => x.id === o.productId);
+      if (!o || !p || !(p.accounts || []).filter(Boolean).length) return showToast('المخزون فارغ', 'error');
+      p.accounts = p.accounts.map(x => x.trim()).filter(Boolean);
+      o.deliveredAccount = p.accounts.shift();
+      o.status = 'delivered';
+      saveLocalDB(db);
+      playChime();
+      renderDash();
+      await pushCloudDB(db, showToast);
+    }
+
+    async function delOrder(id) {
+      db.orders = db.orders.filter(x => x.id !== id);
+      saveLocalDB(db);
+      renderDash();
+      await pushCloudDB(db, showToast);
+    }
+
+    async function delReview(id) {
+      db.reviews = (db.reviews || []).filter(x => x.id !== id);
+      saveLocalDB(db);
+      renderDash();
+      await pushCloudDB(db, showToast);
+    }
+
+    function compressImg(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const max = 640;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          document.getElementById('p-img').value = c.toDataURL('image/jpeg', 0.72);
+          showToast('تم ضغط الصورة', 'success');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    function editProd(id) {
+      const p = db.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('p-id').value = p.id;
+      document.getElementById('p-title').value = p.title;
+      document.getElementById('p-price').value = p.price;
+      document.getElementById('p-cat').value = p.category;
+      document.getElementById('p-desc').value = p.desc || '';
+      document.getElementById('p-img').value = p.image || '';
+      document.getElementById('p-accounts').value = (p.accounts || []).join('\n');
+      setTab('products');
+    }
+
+    async function saveProd(e) {
+      e.preventDefault();
+      const id = document.getElementById('p-id').value || ('prod-' + Date.now());
+      const item = {
+        id,
+        title: document.getElementById('p-title').value.trim(),
+        price: Number(document.getElementById('p-price').value),
+        category: document.getElementById('p-cat').value,
+        desc: document.getElementById('p-desc').value.trim(),
+        image: document.getElementById('p-img').value.trim(),
+        accounts: document.getElementById('p-accounts').value.split('\n').map(x => x.trim()).filter(Boolean)
+      };
+      const i = db.products.findIndex(x => x.id === id);
+      if (i >= 0) db.products[i] = item; else db.products.unshift(item);
+      e.target.reset();
+      document.getElementById('p-id').value = '';
+      saveLocalDB(db);
+      renderDash();
+      showToast('تم حفظ المنتج', 'success');
+      await pushCloudDB(db, showToast);
+    }
+
+    async function delProd(id) {
+      db.products = db.products.filter(x => x.id !== id);
+      saveLocalDB(db);
+      renderDash();
+      await pushCloudDB(db, showToast);
+    }
+
+    async function saveCfg(e) {
+      e.preventDefault();
+      db.config.phone = document.getElementById('c-phone').value.trim();
+      db.config.pin = document.getElementById('c-pin').value.trim() || '1234';
+      db.config.broadcast = document.getElementById('c-broadcast').value.trim();
+      db.config.couponsJ = document.getElementById('c-coupons').value.trim() || '{"CR7":{"pct":10}}';
+      db.config.paymentText = document.getElementById('c-payment').value.trim();
+      saveLocalDB(db);
+      showToast('تم حفظ الإعدادات', 'success');
+      await pushCloudDB(db, showToast);
+    }
+
+    async function syncAdmin(notify = false) {
+      db = await pullCloudDB(db, notify ? showToast : null);
+      const pending = db.orders.filter(o => o.status === 'pending').length;
+      if (sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1' && pending > prevPending) {
+        playChime();
+        showToast(`🔔 طلب جديد (${pending} معلق)`, 'success');
+      }
+      prevPending = pending;
+      if (sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1') renderDash();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      registerSW();
+      prevPending = db.orders.filter(o => o.status === 'pending').length;
+      if (sessionStorage.getItem(STORAGE_KEYS.adminAuth) === '1') showDash();
+      syncAdmin(false);
+      setInterval(() => syncAdmin(false), 8000);
+    });
+  </script>
+</body>
+</html>
