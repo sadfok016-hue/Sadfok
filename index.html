@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>مجلس الألعاب: الرسّام الدخيل & الكل ضد الكل | WAJDI ALMOOT</title>
+  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-2: #12151f;
+      --card: #151924;
+      --card-2: #1d2332;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --text: #f7f4ec;
+      --muted: #9aa3b2;
+      --danger: #e5484d;
+      --success: #30a46c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input[type="text"], input[type="number"] {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(212,175,55,0.14), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(48,164,108,0.10), transparent 35%),
+        linear-gradient(180deg, #10141f 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 2px 0;
+    }
+
+    .badge-gulf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .audio-btn.playing {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background: var(--gold-soft);
+    }
+
+    .header {
+      text-align: center;
+      padding: 2px 0 4px;
+    }
+
+    .hero-emoji {
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 6px 16px rgba(212,175,55,0.35));
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: var(--gold);
+      margin: 0;
+      text-shadow: 0 2px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(25,30,43,0.96) 0%, rgba(16,20,29,0.98) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .hidden { display: none !important; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0c0f16;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+    }
+
+    .avatar-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .avatar-pick {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0d1017;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .avatar-pick.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      transform: scale(1.08);
+    }
+
+    /* بطاقات اختيار اللعبة */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-card {
+      background: var(--card-2);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .mode-card:active { transform: scale(0.97); }
+    .mode-card.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 18px rgba(212,175,55,0.18);
+    }
+
+    .mode-emoji { font-size: 1.9rem; margin-bottom: 4px; }
+    .mode-title { font-size: 0.96rem; font-weight: 900; color: var(--gold-light); }
+    .mode-desc { font-size: 0.72rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d778 0%, #c69a24 100%);
+      color: #111;
+      box-shadow: 0 6px 20px rgba(212,175,55,0.22);
+    }
+
+    .btn-outline {
+      background: rgba(212,175,55,0.06);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .row > * { flex: 1; }
+
+    .divider {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 12px 0;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    .divider::before { right: 0; }
+    .divider::after { left: 0; }
+
+    .status {
+      font-size: 0.86rem;
+      color: var(--gold-light);
+      text-align: center;
+      min-height: 20px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .code-box {
+      background: #0b0e14;
+      border: 1.5px dashed var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .code-value {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: 7px;
+      color: var(--gold-light);
+      direction: ltr;
+    }
+
+    .qr-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 4px;
+    }
+
+    #qrcode {
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .players-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-avatar { font-size: 1.35rem; }
+
+    .badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+    }
+
+    .secret-box {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.12), var(--card-2));
+      border: 1px solid var(--gold-border);
+      margin-bottom: 12px;
+    }
+
+    .secret-emoji { font-size: 3rem; margin-bottom: 6px; }
+
+    .secret-word {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin: 6px 0 8px;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .hud-item {
+      background: #0c0f16;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+
+    .hud-label { font-size: 0.7rem; color: var(--muted); }
+    .hud-val { font-size: 1rem; font-weight: 900; color: var(--gold-light); }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fdfaf3;
+      touch-action: none;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.08);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .turn-pill {
+      background: rgba(11, 13, 18, 0.88);
+      color: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .ink-bar-wrap {
+      margin-top: 10px;
+      background: #0c0f16;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .ink-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #b8911e, var(--gold-light));
+      transition: width 0.08s linear;
+    }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .palette {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.active {
+      border-color: var(--gold-light);
+      transform: scale(1.14);
+      box-shadow: 0 0 8px rgba(212,175,55,0.5);
+    }
+
+    .brush-sizes {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .size-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #0c0f16;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .size-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+    }
+
+    .vote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .vote-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .vote-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+    }
+
+    /* تنسيقات لعبة الكل ضد الكل */
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 12px;
+      justify-content: center;
+    }
+
+    .cat-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #0c0f16;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-light);
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, rgba(212,175,55,0.14), var(--card-2));
+      border: 1.5px solid var(--gold-border);
+      margin-bottom: 12px;
+    }
+
+    .question-cat {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .answer-feedback {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      min-height: 24px;
+      margin-top: 8px;
+    }
+
+    .leaderboard-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-item {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .lb-item.top1 {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.14);
+    }
+
+    .lb-rank {
+      min-width: 28px;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .lb-score {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .footer-sig {
+      margin-top: auto;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .footer-sig strong {
+      color: var(--gold-light);
+      letter-spacing: 0.6px;
+      display: block;
+      margin-top: 3px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="badge-gulf">☕ النسخة الخليجية</div>
+      <button id="btn-audio" class="audio-btn" type="button">🔇 شغّل الموسيقى</button>
+    </div>
+
+    <div class="header">
+      <div class="hero-emoji">🎮🎨⚡</div>
+      <h1 class="logo">مجلس الألعاب</h1>
+      <p class="subtitle">الرسّام الدخيل • الكل ضد الكل</p>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="screen-home" class="card">
+      <label for="player-name">اسمك يا بطل</label>
+      <input type="text" id="player-name" placeholder="مثال: خالد / سالم / مريم" maxlength="16" />
+
+      <label>اختر رمزك (الأفاتار)</label>
+      <div class="avatar-row" id="avatar-picker">
+        <div class="avatar-pick active" data-avatar="😎">😎</div>
+        <div class="avatar-pick" data-avatar="🤠">🤠</div>
+        <div class="avatar-pick" data-avatar="🦁">🦁</div>
+        <div class="avatar-pick" data-avatar="☕">☕</div>
+        <div class="avatar-pick" data-avatar="🦅">🦅</div>
+        <div class="avatar-pick" data-avatar="🎭">🎭</div>
+      </div>
+
+      <label>اختر اللعبة</label>
+      <div class="mode-grid">
+        <div class="mode-card active" data-mode="painter" id="mode-painter">
+          <div class="mode-emoji">🎨🕵️</div>
+          <div class="mode-title">الرسّام الدخيل</div>
+          <div class="mode-desc">ارسم بحذر واكشف الدخيل بينكم</div>
+        </div>
+        <div class="mode-card" data-mode="ffa" id="mode-ffa">
+          <div class="mode-emoji">⚡🏆</div>
+          <div class="mode-title">الكل ضد الكل</div>
+          <div class="mode-desc">أسرع إيد تكتب الجواب الصح (حتى 16 لاعب)</div>
+        </div>
+      </div>
+
+      <button id="btn-create" class="btn btn-gold">✨ سوّ غرفة جديدة</button>
+
+      <div class="divider">أو ادخل بكود الغرفة</div>
+
+      <label for="room-code-input">كود الغرفة (4 أرقام)</label>
+      <input type="text" id="room-code-input" placeholder="4821" inputmode="numeric" maxlength="4" style="direction:ltr; text-align:center; letter-spacing:5px; font-weight:900;" />
+      <button id="btn-join" class="btn btn-outline">🚪 ادخل الغرفة</button>
+
+      <div id="home-status" class="status"></div>
+      <p class="small-note">تشتغل مباشرة على GitHub Pages بتزامن لحظي عبر PeerJS بدون سيرفر.</p>
+    </div>
+
+    <!-- غرفة الانتظار (مشتركة للعبتين) -->
+    <div id="screen-lobby" class="card hidden">
+      <div class="code-box">
+        <div id="lobby-mode-badge" class="badge" style="margin-bottom:6px;">🎨 الرسّام الدخيل</div>
+        <div style="font-size:0.82rem; color:var(--muted);">كود غرفة الجلسة</div>
+        <div id="lobby-code" class="code-value">----</div>
+        <div class="row" style="margin-top:8px;">
+          <button id="btn-copy-link" class="btn btn-outline" style="padding:9px; font-size:0.85rem;">📋 نسخ الرابط</button>
+          <button id="btn-toggle-qr" class="btn btn-outline" style="padding:9px; font-size:0.85rem;">📱 عرض QR</button>
+        </div>
+        <div id="qr-container" class="qr-wrap hidden">
+          <div id="qrcode"></div>
+        </div>
+      </div>
+
+      <!-- إعدادات راعي الغرفة -->
+      <div id="host-settings" class="hidden">
+        <label>تبديل اللعبة (قبل البدء)</label>
+        <div class="mode-grid" style="margin-bottom:10px;">
+          <div class="mode-card" id="lobby-mode-painter" data-mode="painter">
+            <div class="mode-emoji" style="font-size:1.4rem;">🎨</div>
+            <div class="mode-title" style="font-size:0.86rem;">الرسّام الدخيل</div>
+          </div>
+          <div class="mode-card" id="lobby-mode-ffa" data-mode="ffa">
+            <div class="mode-emoji" style="font-size:1.4rem;">⚡</div>
+            <div class="mode-title" style="font-size:0.86rem;">الكل ضد الكل</div>
+          </div>
+        </div>
+
+        <!-- خيار فئة الرسّام الدخيل -->
+        <div id="painter-settings">
+          <label for="category-select">اختر فئة الكلمات</label>
+          <select id="category-select">
+            <option value="gulf_food">🍽️ أكلات خليجية</option>
+            <option value="gulf_vibe">☕ قعدة ومجلس</option>
+            <option value="cartoons">📺 كرتون وذكريات الطيبين</option>
+            <option value="animals">🐪 حيوانات البر والبحر</option>
+            <option value="objects">🎒 أغراض يومية</option>
+          </select>
+        </div>
+
+        <!-- خيارات فئات الكل ضد الكل -->
+        <div id="ffa-settings" class="hidden">
+          <label>اختر فئات الأسئلة (الكل ضد الكل)</label>
+          <div class="cat-chips" id="ffa-cat-chips"></div>
+          <label for="ffa-rounds-select">عدد الأسئلة</label>
+          <select id="ffa-rounds-select">
+            <option value="6">6 أسئلة سريعة</option>
+            <option value="8" selected>8 أسئلة</option>
+            <option value="12">12 سؤال</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="font-size:0.88rem; color:var(--muted); margin-bottom:4px;">الربع الموجودين (<span id="players-count">0</span>/<span id="players-max">16</span>)</div>
+      <ul id="players-list" class="players-list"></ul>
+
+      <button id="btn-start-game" class="btn btn-gold hidden">🚀 يلا نبدأ الجولة!</button>
+      <div id="lobby-status" class="status">ننتظر راعي الغرفة يبدأ اللعب...</div>
+    </div>
+
+    <!-- ============== شاشات لعبة 1: الرسّام الدخيل ============== -->
+    <div id="screen-role" class="card hidden">
+      <div class="secret-box">
+        <div id="role-emoji" class="secret-emoji">🤫</div>
+        <div style="font-size:0.88rem; color:var(--muted);">سرك في هالجولة</div>
+        <div id="role-title" class="secret-word">---</div>
+        <div id="role-hint" style="font-size:0.95rem; color:var(--text); line-height:1.55;"></div>
+      </div>
+      <button id="btn-role-ready" class="btn btn-gold">تم، ودّني للوحة الرسم 🎨</button>
+    </div>
+
+    <div id="screen-draw" class="card hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <div class="hud-label">الجولة</div>
+          <div id="hud-round" class="hud-val">1/2</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">الوقت</div>
+          <div id="hud-timer" class="hud-val">20</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">كلمتك</div>
+          <div id="hud-word" class="hud-val" style="font-size:0.82rem;">---</div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="board" width="500" height="500"></canvas>
+        <div class="canvas-overlay">
+          <div id="turn-pill" class="turn-pill">بانتظار الدور...</div>
+        </div>
+      </div>
+
+      <div class="ink-bar-wrap">
+        <div id="ink-bar" class="ink-bar"></div>
+      </div>
+      <div class="small-note" id="ink-note">الحبر المتبقي في دورك</div>
+
+      <div class="tools-row">
+        <div class="palette" id="palette">
+          <div class="color-dot active" data-color="#111111" style="background:#111111;"></div>
+          <div class="color-dot" data-color="#c92a2a" style="background:#c92a2a;"></div>
+          <div class="color-dot" data-color="#1864ab" style="background:#1864ab;"></div>
+          <div class="color-dot" data-color="#2b8a3e" style="background:#2b8a3e;"></div>
+          <div class="color-dot" data-color="#d4af37" style="background:#d4af37;"></div>
+        </div>
+        <div class="brush-sizes" id="brush-sizes">
+          <button class="size-btn" data-size="3" type="button">ر</button>
+          <button class="size-btn active" data-size="5" type="button">و</button>
+          <button class="size-btn" data-size="9" type="button">ع</button>
+        </div>
+      </div>
+
+      <button id="btn-end-turn" class="btn btn-outline hidden" style="margin-top:12px;">✅ خلّصت رسمي</button>
+    </div>
+
+    <div id="screen-vote" class="card hidden">
+      <div style="text-align:center; font-size:2.2rem; margin-bottom:4px;">🗣️🤔</div>
+      <h3 style="margin:0 0 6px; color:var(--gold-light); text-align:center;">وقت السوالف والتصويت!</h3>
+      <p style="margin:0 0 10px; font-size:0.88rem; color:var(--muted); text-align:center;">مين اللي حسّيتوه يرسم وهو مو فاهم السالفة؟ صوّت على <strong>الدخيل</strong></p>
+
+      <div id="vote-list" class="vote-list"></div>
+      <div id="vote-status" class="status"></div>
+    </div>
+
+    <div id="screen-guess" class="card hidden">
+      <div style="text-align:center; font-size:2.4rem; margin-bottom:4px;">🚨🕵️‍♂️</div>
+      <h3 style="margin:0 0 8px; color:#ff8e92; text-align:center;">قفطتوا الدخيل!</h3>
+      <p id="guess-desc" style="text-align:center; font-size:0.93rem; color:var(--text); line-height:1.6;"></p>
+
+      <div id="imposter-guess-box" class="hidden">
+        <label for="guess-input">يا دخيل، آخر فرصة لك... وش الكلمة السرية؟</label>
+        <input type="text" id="guess-input" placeholder="اكتب تخمينك هنا..." />
+        <button id="btn-submit-guess" class="btn btn-gold">🎯 إرسال التخمين</button>
+      </div>
+      <div id="guess-wait-status" class="status"></div>
+    </div>
+
+    <!-- ============== شاشات لعبة 2: الكل ضد الكل ============== -->
+    <div id="screen-ffa-countdown" class="card hidden">
+      <div class="secret-box">
+        <div style="font-size:0.9rem; color:var(--muted);">السؤال رقم <span id="ffa-cd-num">1</span></div>
+        <div id="ffa-cd-val" class="secret-word" style="font-size:4rem; margin:14px 0;">3</div>
+        <div style="font-size:0.92rem; color:var(--gold-light);">جهّز يدك... أسرع واحد يكتب الجواب الصح! ⚡</div>
+      </div>
+    </div>
+
+    <div id="screen-ffa-question" class="card hidden">
+      <div class="hud">
+        <div class="hud-item">
+          <div class="hud-label">السؤال</div>
+          <div id="ffa-hud-q" class="hud-val">1/8</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">الوقت</div>
+          <div id="ffa-hud-timer" class="hud-val">15</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label">نقاطك</div>
+          <div id="ffa-hud-score" class="hud-val">0</div>
+        </div>
+      </div>
+
+      <div class="ink-bar-wrap" style="margin-top:0; margin-bottom:12px;">
+        <div id="ffa-time-bar" class="ink-bar"></div>
+      </div>
+
+      <div class="question-box">
+        <div id="ffa-q-cat" class="question-cat">🌍 عواصم</div>
+        <div id="ffa-q-text" class="question-text">شو عاصمة اليابان؟</div>
+      </div>
+
+      <div id="ffa-answer-area">
+        <input type="text" id="ffa-answer-input" placeholder="اكتب الجواب بسرعة..." autocomplete="off" />
+        <button id="btn-ffa-submit" class="btn btn-gold">⚡ إرسال الجواب</button>
+      </div>
+
+      <div id="ffa-feedback" class="answer-feedback"></div>
+      <div id="ffa-answered-count" class="small-note">أجاب: 0/0</div>
+    </div>
+
+    <div id="screen-ffa-standings" class="card hidden">
+      <div style="text-align:center; font-size:2rem; margin-bottom:4px;">📊🔥</div>
+      <h3 style="margin:0 0 4px; color:var(--gold-light); text-align:center;">الترتيب بعد السؤال</h3>
+      <div id="ffa-reveal-answer" style="text-align:center; font-size:0.9rem; color:var(--success); font-weight:800; margin-bottom:8px;"></div>
+      <ul id="ffa-lb-list" class="leaderboard-list"></ul>
+      <button id="btn-ffa-next" class="btn btn-gold hidden">السؤال التالي ➡️</button>
+      <div id="ffa-lb-wait" class="status hidden">ننتظر راعي الغرفة للسؤال التالي...</div>
+    </div>
+
+    <!-- شاشة النتيجة النهائية (مشتركة) -->
+    <div id="screen-result" class="card hidden">
+      <div class="secret-box">
+        <div id="result-emoji" class="secret-emoji">🏆</div>
+        <div id="result-title" class="secret-word" style="font-size:1.55rem;">---</div>
+        <div id="result-detail" style="font-size:0.96rem; line-height:1.65;"></div>
+      </div>
+      <ul id="result-lb-list" class="leaderboard-list hidden"></ul>
+      <button id="btn-play-again" class="btn btn-gold hidden">🔁 جولة ثانية يا شباب</button>
+      <button id="btn-back-lobby" class="btn btn-outline hidden" style="margin-top:8px;">🏠 الرجوع للغرفة واختيار لعبة</button>
+      <div id="result-wait" class="status hidden">ننتظر راعي الغرفة يفتح جولة جديدة...</div>
+    </div>
+
+    <div class="footer-sig">
+      تصميم وتطوير
+      <strong>WAJDI ALMOOT | SadFoK</strong>
+    </div>
+  </div>
+
+  <script>
+    // ============== بيانات لعبة 1: الرسّام الدخيل ==============
+    const WORDS = {
+      gulf_food: {
+        label: "أكلات خليجية 🍽️",
+        list: ["مجبوس دجاج", "شوارما", "هريس", "لقيمات", "سمبوسة", "قهوة عربية", "شاي كرك", "مندي", "مرقوق", "بسبوسة"]
+      },
+      gulf_vibe: {
+        label: "قعدة ومجلس ☕",
+        list: ["دلة قهوة", "مبخرة", "عود كمبودي", "خيمة البر", "حطب وشبة نار", "فنجان", "تلفزيون", "بلايستيشن", "مكيف", "سجادة"]
+      },
+      cartoons: {
+        label: "كرتون وذكريات الطيبين 📺",
+        list: ["سبونج بوب", "توم وجيري", "ناروتو", "غامبول", "ميكي ماوس", "سندريلا", "كونان", "سبايدرمان", "سلاحف النينجا", "بوكيمون"]
+      },
+      animals: {
+        label: "حيوانات البر والبحر 🐪",
+        list: ["جمل", "صقر", "مها", "بطريق", "أسد", "زرافة", "أخطبوط", "تمساح", "فيل", "قنفذ"]
+      },
+      objects: {
+        label: "أغراض يومية 🎒",
+        list: ["غترة وعقال", "شماغ", "نظارة شمسية", "ساعة يد", "مفتاح سيارة", "سماعات", "جوال", "مظلة", "شمعة", "حقيبة"]
+      }
+    };
+
+    // ============== بيانات لعبة 2: الكل ضد الكل ==============
+    const FFA_CATEGORIES = {
+      capitals: {
+        label: "🌍 عواصم ودول",
+        qs: [
+          { q: "شو عاصمة اليابان؟", a: ["طوكيو"] },
+          { q: "شو عاصمة سلطنة عُمان؟", a: ["مسقط"] },
+          { q: "شو عاصمة مصر؟", a: ["القاهرة", "القاهره", "قاهرة"] },
+          { q: "شو عاصمة فرنسا؟", a: ["باريس"] },
+          { q: "شو عاصمة الإمارات؟", a: ["ابوظبي", "أبوظبي", "ابو ظبي", "أبو ظبي"] },
+          { q: "شو عاصمة السعودية؟", a: ["الرياض", "رياض"] },
+          { q: "شو عاصمة إيطاليا؟", a: ["روما"] },
+          { q: "شو عاصمة إسبانيا؟", a: ["مدريد"] },
+          { q: "شو عاصمة الكويت؟", a: ["الكويت", "مدينة الكويت"] },
+          { q: "شو عاصمة قطر؟", a: ["الدوحة", "الدوحه", "دوحة"] }
+        ]
+      },
+      gulf_culture: {
+        label: "☕ سوالف وخليج",
+        qs: [
+          { q: "اسم الإناء التقليدي لتقديم القهوة العربية؟", a: ["دلة", "دله", "الدلة", "الدله"] },
+          { q: "أكلة خليجية مشهورة من القمح واللحم تُضرب حتى تنعم؟", a: ["هريس", "الهريس"] },
+          { q: "أشهر نوع بخور فاخر يُستخدم في المجالس الخليجية؟", a: ["عود", "العود", "عود كمبودي", "لبان"] },
+          { q: "ما هو لباس الرأس الأبيض المربع في الخليج؟", a: ["غترة", "غتره", "الغترة", "شماغ", "الشماغ", "مصر"] },
+          { q: "مشروب شاي ساخن بالحليب والهيل والزعفران مشهور بالخليج؟", a: ["كرك", "شاي كرك", "الكرك", "جاي كرك"] },
+          { q: "حلوى خليجية دائرية مقلية تُسقى بالدبس؟", a: ["لقيمات", "اللقيمات", "عوامة", "لقمة القاضي"] }
+        ]
+      },
+      sports: {
+        label: "⚽ رياضة وكورة",
+        qs: [
+          { q: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", a: ["11", "احد عشر", "احداشر", "إحدى عشر"] },
+          { q: "ما الدولة التي فازت بكأس العالم 2022؟", a: ["الارجنتين", "الأرجنتين", "ارجنتين"] },
+          { q: "كم مدة شوط واحد في كرة القدم بالدقائق؟", a: ["45", "خمسة واربعين", "خمس واربعين"] },
+          { q: "البطاقة التي تعني الطرد المباشر في كرة القدم؟", a: ["حمراء", "الحمراء", "احمر", "أحمر", "كرت احمر"] },
+          { q: "ما اسم البطولة الأوروبية الأقوى للأندية؟", a: ["دوري ابطال اوروبا", "دوري الأبطال", "الشامبيونزليج", "أبطال أوروبا", "ابطال اوروبا"] }
+        ]
+      },
+      science: {
+        label: "🔬 علوم وذكاء",
+        qs: [
+          { q: "كم عدد كواكب المجموعة الشمسية؟", a: ["8", "ثمانية", "ثمانيه", "ثمان"] },
+          { q: "ما هو أكبر كوكب في المجموعة الشمسية؟", a: ["المشتري", "مشتري"] },
+          { q: "ما هو الرمز الكيميائي للماء؟", a: ["h2o"] },
+          { q: "أسرع حيوان بري في العالم؟", a: ["الفهد", "فهد"] },
+          { q: "كم عدد قارات العالم؟", a: ["7", "سبعة", "سبعه", "سبع"] },
+          { q: "الكوكب المعروف باسم الكوكب الأحمر؟", a: ["المريخ", "مريخ"] }
+        ]
+      },
+      food: {
+        label: "🍔 أكل ومطبخ",
+        qs: [
+          { q: "ما المكون الرئيسي في طبق الحمص؟", a: ["حمص", "الحمص", "نخي"] },
+          { q: "أكلة إيطالية مشهورة دائرية بالجبن والصلصة؟", a: ["بيتزا", "البيتزا", "بيزا"] },
+          { q: "ما الفاكهة الصفراء المنحنية المحبوبة عند القرود؟", a: ["موز", "الموز", "موزة", "موزه"] },
+          { q: "ما السائل الذي يصنعه النحل؟", a: ["عسل", "العسل"] },
+          { q: "أكلة يابانية شهيرة من الأرز والسمك النيء؟", a: ["سوشي", "السوشي"] }
+        ]
+      },
+      general: {
+        label: "🧠 ثقافة عامة",
+        qs: [
+          { q: "كم عدد أيام السنة العادية؟", a: ["365"] },
+          { q: "كم عدد ألوان قوس قزح؟", a: ["7", "سبعة", "سبعه", "سبع"] },
+          { q: "ما هو الحيوان الملقب بسفينة الصحراء؟", a: ["الجمل", "جمل", "الناقة", "البعير"] },
+          { q: "ما اللغة الرسمية في البرازيل؟", a: ["البرتغالية", "برتغالية", "برتغالي", "البرتغاليه"] },
+          { q: "كم دقيقة في الساعة الواحدة؟", a: ["60", "ستين", "ستون"] },
+          { q: "أطول نهر في العالم (غالباً يُذكر)؟", a: ["النيل", "نيل", "نهر النيل", "الأمازون", "الامازون"] }
+        ]
+      }
+    };
+
+    const PEER_PREFIX = "majlis-games-gulf-";
+    const TURN_SECONDS = 20;
+    const MAX_ROUNDS = 2;
+    const MAX_INK = 100;
+    const FFA_Q_SECONDS = 15;
+
+    let peer = null;
+    let isHost = false;
+    let roomCode = "";
+    let myId = "";
+    let myName = "";
+    let myAvatar = "😎";
+    let selectedHomeMode = "painter";
+    let hostConn = null;
+    let clientConns = {};
+
+    let state = {
+      gameMode: "painter", // "painter" | "ffa"
+      phase: "home",
+      players: [], // { id, name, avatar, score }
+      // Painter state
+      category: "gulf_food",
+      word: "",
+      imposterId: "",
+      round: 1,
+      turnIndex: 0,
+      turnTimer: TURN_SECONDS,
+      strokes: [],
+      votes: {},
+      // FFA state
+      ffaSelectedCats: Object.keys(FFA_CATEGORIES),
+      ffaTotalQs: 8,
+      ffaQuestions: [],
+      ffaCurrentIdx: 0,
+      ffaTimer: FFA_Q_SECONDS,
+      ffaQuestionStartTs: 0,
+      ffaAnswers: {}, // playerId -> { correct, points, text, timeMs }
+      // Result
+      winnerText: "",
+      resultDetail: "",
+      resultEmoji: "🏆"
+    };
+
+    let timerInterval = null;
+    let ffaCdInterval = null;
+    let myIsImposter = false;
+    let selectedColor = "#111111";
+    let selectedSize = 5;
+    let inkLeft = MAX_INK;
+    let isDrawing = false;
+    let lastPos = null;
+    let hasVoted = false;
+    let ffaAnsweredThisQ = false;
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("board");
+    const ctx = canvas.getContext("2d");
+
+    // --- موسيقى خلفية خليجية خفيفة ---
+    let audioCtx = null;
+    let musicInterval = null;
+    let musicOn = false;
+    const HIJAZ_NOTES = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 554.37, 587.33];
+    const MELODY = [0, 2, 3, 4, 3, 2, 1, 0, 4, 5, 4, 3, 2, 1, 0, 2];
+    let noteStep = 0;
+
+    function playNote(freq, dur = 0.28, vol = 0.045, type = "triangle") {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playSfx(kind) {
+      if (!audioCtx) return;
+      if (kind === "click") playNote(520, 0.08, 0.06, "sine");
+      if (kind === "start") { playNote(392, 0.14, 0.08, "triangle"); setTimeout(() => playNote(587, 0.22, 0.08, "triangle"), 110); }
+      if (kind === "correct") { playNote(523.25, 0.12, 0.09, "triangle"); setTimeout(() => playNote(783.99, 0.2, 0.09, "triangle"), 90); }
+      if (kind === "wrong") { playNote(210, 0.18, 0.08, "sawtooth"); }
+      if (kind === "win") { [392, 493.88, 587.33, 783.99].forEach((f, i) => setTimeout(() => playNote(f, 0.25, 0.07, "triangle"), i * 110)); }
+    }
+
+    function toggleMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      musicOn = !musicOn;
+      const btn = $("btn-audio");
+      if (musicOn) {
+        btn.classList.add("playing");
+        btn.textContent = "🎵 إيقاف الموسيقى";
+        musicInterval = setInterval(() => {
+          const n = HIJAZ_NOTES[MELODY[noteStep % MELODY.length]];
+          playNote(n, 0.34, 0.035, "triangle");
+          if (noteStep % 4 === 0) playNote(n / 2, 0.48, 0.028, "sine");
+          noteStep++;
+        }, 420);
+      } else {
+        btn.classList.remove("playing");
+        btn.textContent = "🔇 شغّل الموسيقى";
+        clearInterval(musicInterval);
+      }
+    }
+    $("btn-audio").onclick = toggleMusic;
+
+    // اختيار الأفاتار
+    document.querySelectorAll(".avatar-pick").forEach(el => {
+      el.onclick = () => {
+        document.querySelectorAll(".avatar-pick").forEach(a => a.classList.remove("active"));
+        el.classList.add("active");
+        myAvatar = el.textContent.trim();
+        playSfx("click");
+      };
+    });
+
+    // اختيار اللعبة من الصفحة الرئيسية
+    document.querySelectorAll("#screen-home .mode-card").forEach(el => {
+      el.onclick = () => {
+        document.querySelectorAll("#screen-home .mode-card").forEach(m => m.classList.remove("active"));
+        el.classList.add("active");
+        selectedHomeMode = el.dataset.mode;
+        playSfx("click");
+      };
+    });
+
+    // تبديل اللعبة داخل اللوبي (لراعي الغرفة)
+    $("lobby-mode-painter").onclick = () => {
+      if (!isHost) return;
+      state.gameMode = "painter";
+      playSfx("click");
+      syncState();
+    };
+    $("lobby-mode-ffa").onclick = () => {
+      if (!isHost) return;
+      state.gameMode = "ffa";
+      playSfx("click");
+      syncState();
+    };
+
+    // بناء شرائح فئات الكل ضد الكل
+    function renderFfaCatChips() {
+      const wrap = $("ffa-cat-chips");
+      wrap.innerHTML = "";
+      Object.entries(FFA_CATEGORIES).forEach(([key, cat]) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "cat-chip" + (state.ffaSelectedCats.includes(key) ? " active" : "");
+        chip.textContent = cat.label;
+        chip.onclick = () => {
+          if (!isHost) return;
+          if (state.ffaSelectedCats.includes(key)) {
+            if (state.ffaSelectedCats.length > 1) {
+              state.ffaSelectedCats = state.ffaSelectedCats.filter(k => k !== key);
+            }
+          } else {
+            state.ffaSelectedCats.push(key);
+          }
+          playSfx("click");
+          renderFfaCatChips();
+        };
+        wrap.appendChild(chip);
+      });
+    }
+
+    function normalizeArabic(s) {
+      return (s || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/[ً-ْ]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showScreen(name) {
+      [
+        "home", "lobby", "role", "draw", "vote", "guess",
+        "ffa-countdown", "ffa-question", "ffa-standings", "result"
+      ].forEach(s => $("screen-" + s).classList.toggle("hidden", s !== name));
+    }
+
+    function genCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("room", roomCode);
+      return url.toString();
+    }
+
+    function renderQR() {
+      const el = $("qrcode");
+      el.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(el, { text: getShareUrl(), width: 150, height: 150 });
+      }
+    }
+
+    function broadcast(msg) {
+      if (!isHost) return;
+      Object.values(clientConns).forEach(conn => {
+        if (conn && conn.open) conn.send(msg);
+      });
+    }
+
+    function sendToHost(msg) {
+      if (hostConn && hostConn.open) hostConn.send(msg);
+    }
+
+    function resetCanvas() {
+      ctx.fillStyle = "#fdfaf3";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function drawSegment(x1, y1, x2, y2, color, size) {
+      ctx.strokeStyle = color || "#111111";
+      ctx.lineWidth = size || 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function replayStrokes() {
+      resetCanvas();
+      state.strokes.forEach(s => drawSegment(s.x1, s.y1, s.x2, s.y2, s.color, s.size));
+    }
+
+    function updateLobbyUI() {
+      $("lobby-code").textContent = roomCode;
+      $("lobby-mode-badge").textContent = state.gameMode === "ffa" ? "⚡ الكل ضد الكل" : "🎨 الرسّام الدخيل";
+      $("players-count").textContent = state.players.length;
+      $("players-max").textContent = "16";
+
+      const list = $("players-list");
+      list.innerHTML = "";
+      state.players.forEach((p, idx) => {
+        const li = document.createElement("li");
+        li.className = "player-item";
+        li.innerHTML = `
+          <div class="player-left">
+            <span class="player-avatar">${p.avatar || "😎"}</span>
+            <span>${p.name}${p.id === myId ? " (أنت)" : ""}</span>
+          </div>
+          ${idx === 0 ? `<span class="badge">راعي الغرفة</span>` : `<span class="badge">جاهز</span>`}
+        `;
+        list.appendChild(li);
+      });
+
+      $("host-settings").classList.toggle("hidden", !isHost);
+      $("lobby-mode-painter").classList.toggle("active", state.gameMode === "painter");
+      $("lobby-mode-ffa").classList.toggle("active", state.gameMode === "ffa");
+      $("painter-settings").classList.toggle("hidden", state.gameMode !== "painter");
+      $("ffa-settings").classList.toggle("hidden", state.gameMode !== "ffa");
+      if (isHost && state.gameMode === "ffa") renderFfaCatChips();
+
+      $("btn-start-game").classList.toggle("hidden", !isHost);
+      $("lobby-status").textContent = isHost
+        ? (state.gameMode === "painter" && state.players.length < 3
+            ? "الرسّام الدخيل يفضّل 3 لاعبين وفوق!"
+            : "الكل جاهز، اضغط ابدأ! 🔥")
+        : "ننتظر راعي الغرفة يبدأ اللعب...";
+    }
+
+    function syncState() {
+      if (!isHost) return;
+      broadcast({ type: "state", state });
+      handleStateUpdate();
+    }
+
+    function renderLeaderboard(ulId) {
+      const ul = $(ulId);
+      ul.innerHTML = "";
+      const sorted = [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+      sorted.forEach((p, idx) => {
+        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1);
+        const li = document.createElement("li");
+        li.className = "lb-item" + (idx === 0 ? " top1" : "");
+        li.innerHTML = `
+          <div class="player-left">
+            <span class="lb-rank">${medal}</span>
+            <span class="player-avatar">${p.avatar || "😎"}</span>
+            <span>${p.name}${p.id === myId ? " (أنت)" : ""}</span>
+          </div>
+          <span class="lb-score">${p.score || 0} نقطة</span>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    function handleStateUpdate() {
+      if (state.phase === "lobby") {
+        clearInterval(timerInterval);
+        clearInterval(ffaCdInterval);
+        showScreen("lobby");
+        updateLobbyUI();
+      } else if (state.phase === "role") {
+        myIsImposter = state.imposterId === myId;
+        const catLabel = WORDS[state.category]?.label || "فئة عامة";
+        $("role-emoji").textContent = myIsImposter ? "🕵️‍♂️" : "🎨";
+        $("role-title").textContent = myIsImposter ? "أنت الدخيل!" : state.word;
+        $("role-title").style.color = myIsImposter ? "#ff8e92" : "var(--gold-light)";
+        $("role-hint").textContent = myIsImposter
+          ? `ما تعرف الكلمة! الفئة هي: (${catLabel}). ارسم وكأنك فاهم السالفة ولا تفضح عمرك!`
+          : `الكلمة السرية من فئة (${catLabel}). ارسم تلميح ذكي بس لا تفضحها للدخيل!`;
+        playSfx("start");
+        showScreen("role");
+      } else if (state.phase === "draw") {
+        showScreen("draw");
+        replayStrokes();
+        updateDrawHUD();
+      } else if (state.phase === "vote") {
+        hasVoted = false;
+        showScreen("vote");
+        renderVoteList();
+      } else if (state.phase === "guess") {
+        showScreen("guess");
+        const imp = state.players.find(p => p.id === state.imposterId);
+        $("guess-desc").textContent = `الأغلبية صوتت ضد (${imp ? imp.avatar + " " + imp.name : "الدخيل"}) وهو فعلاً الدخيل! بس عنده فرصة أخيرة يخمن الكلمة.`;
+        const amImp = state.imposterId === myId;
+        $("imposter-guess-box").classList.toggle("hidden", !amImp);
+        $("guess-wait-status").textContent = amImp ? "" : "ننتظر الدخيل يخمن الكلمة...";
+      } else if (state.phase === "ffa_countdown") {
+        showScreen("ffa-countdown");
+        $("ffa-cd-num").textContent = state.ffaCurrentIdx + 1;
+        $("ffa-cd-val").textContent = "3";
+        playSfx("start");
+      } else if (state.phase === "ffa_question") {
+        ffaAnsweredThisQ = false;
+        showScreen("ffa-question");
+        const qObj = state.ffaQuestions[state.ffaCurrentIdx];
+        $("ffa-hud-q").textContent = `${state.ffaCurrentIdx + 1}/${state.ffaQuestions.length}`;
+        $("ffa-hud-timer").textContent = state.ffaTimer;
+        const me = state.players.find(p => p.id === myId);
+        $("ffa-hud-score").textContent = me ? (me.score || 0) : 0;
+        $("ffa-time-bar").style.width = `${(state.ffaTimer / FFA_Q_SECONDS) * 100}%`;
+        $("ffa-q-cat").textContent = qObj ? qObj.catLabel : "";
+        $("ffa-q-text").textContent = qObj ? qObj.q : "";
+        $("ffa-answer-input").value = "";
+        $("ffa-answer-input").disabled = false;
+        $("btn-ffa-submit").disabled = false;
+        $("ffa-feedback").textContent = "";
+        $("ffa-answered-count").textContent = `أجاب: 0/${state.players.length}`;
+        setTimeout(() => $("ffa-answer-input").focus(), 100);
+      } else if (state.phase === "ffa_standings") {
+        showScreen("ffa-standings");
+        const qObj = state.ffaQuestions[state.ffaCurrentIdx];
+        $("ffa-reveal-answer").textContent = qObj ? `الإجابة الصحيحة: ${qObj.a[0]}` : "";
+        renderLeaderboard("ffa-lb-list");
+        const isLast = state.ffaCurrentIdx >= state.ffaQuestions.length - 1;
+        $("btn-ffa-next").textContent = isLast ? "عرض النتيجة النهائية 🏆" : "السؤال التالي ➡️";
+        $("btn-ffa-next").classList.toggle("hidden", !isHost);
+        $("ffa-lb-wait").classList.toggle("hidden", isHost);
+      } else if (state.phase === "result") {
+        showScreen("result");
+        $("result-emoji").textContent = state.resultEmoji || "🏆";
+        $("result-title").textContent = state.winnerText;
+        $("result-detail").textContent = state.resultDetail;
+        const showLb = state.gameMode === "ffa";
+        $("result-lb-list").classList.toggle("hidden", !showLb);
+        if (showLb) renderLeaderboard("result-lb-list");
+        $("btn-play-again").classList.toggle("hidden", !isHost);
+        $("btn-back-lobby").classList.toggle("hidden", !isHost);
+        $("result-wait").classList.toggle("hidden", isHost);
+        playSfx("win");
+      }
+    }
+
+    // ============== منطق لعبة 1: الرسّام الدخيل ==============
+    function updateDrawHUD() {
+      const currentPlayer = state.players[state.turnIndex];
+      const isMyTurn = currentPlayer && currentPlayer.id === myId;
+      $("hud-round").textContent = `${state.round}/${MAX_ROUNDS}`;
+      $("hud-timer").textContent = state.turnTimer;
+      $("hud-word").textContent = myIsImposter ? "الدخيل 🕵️" : state.word;
+      $("turn-pill").textContent = isMyTurn
+        ? "دورك يا فنان! ارسم الحين"
+        : `دور: ${currentPlayer ? (currentPlayer.avatar + " " + currentPlayer.name) : "..."}`;
+      $("btn-end-turn").classList.toggle("hidden", !isMyTurn);
+      $("ink-bar").style.width = `${Math.max(0, (inkLeft / MAX_INK) * 100)}%`;
+      $("ink-note").textContent = isMyTurn
+        ? `الحبر المتبقي في دورك: ${Math.round(inkLeft)}%`
+        : "تابع الرسمة وركز مع كل خط 👀";
+    }
+
+    function renderVoteList() {
+      const list = $("vote-list");
+      list.innerHTML = "";
+      $("vote-status").textContent = "اضغط على اسم الشخص اللي تشك فيه";
+      state.players.forEach(p => {
+        if (p.id === myId) return;
+        const btn = document.createElement("button");
+        btn.className = "vote-btn";
+        btn.innerHTML = `<span>${p.avatar || "😎"} ${p.name}</span><span>تصويت</span>`;
+        btn.onclick = () => {
+          if (hasVoted) return;
+          hasVoted = true;
+          btn.classList.add("selected");
+          playSfx("click");
+          $("vote-status").textContent = "تم تسجيل صوتك! ننتظر الباقين...";
+          if (isHost) registerVote(myId, p.id);
+          else sendToHost({ type: "vote", targetId: p.id });
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function startPainterRound() {
+      if (!isHost) return;
+      state.category = $("category-select").value;
+      const pool = WORDS[state.category].list;
+      state.word = pool[Math.floor(Math.random() * pool.length)];
+      state.imposterId = state.players[Math.floor(Math.random() * state.players.length)].id;
+      state.round = 1;
+      state.turnIndex = 0;
+      state.turnTimer = TURN_SECONDS;
+      state.strokes = [];
+      state.votes = {};
+      state.phase = "role";
+      syncState();
+    }
+
+    function startDrawingPhase() {
+      if (!isHost) return;
+      state.phase = "draw";
+      state.turnTimer = TURN_SECONDS;
+      inkLeft = MAX_INK;
+      syncState();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isHost || state.phase !== "draw") { clearInterval(timerInterval); return; }
+        state.turnTimer--;
+        broadcast({ type: "timer", value: state.turnTimer });
+        updateDrawHUD();
+        if (state.turnTimer <= 0) nextTurn();
+      }, 1000);
+    }
+
+    function nextTurn() {
+      if (!isHost) return;
+      state.turnIndex++;
+      if (state.turnIndex >= state.players.length) {
+        state.turnIndex = 0;
+        state.round++;
+      }
+      if (state.round > MAX_ROUNDS) {
+        clearInterval(timerInterval);
+        state.phase = "vote";
+        state.votes = {};
+        syncState();
+        return;
+      }
+      state.turnTimer = TURN_SECONDS;
+      broadcast({ type: "next_turn", round: state.round, turnIndex: state.turnIndex, turnTimer: state.turnTimer });
+      inkLeft = MAX_INK;
+      updateDrawHUD();
+    }
+
+    function registerVote(voterId, targetId) {
+      if (!isHost || state.phase !== "vote") return;
+      state.votes[voterId] = targetId;
+      if (Object.keys(state.votes).length >= state.players.length) {
+        const counts = {};
+        Object.values(state.votes).forEach(t => counts[t] = (counts[t] || 0) + 1);
+        let topId = null, topCount = -1;
+        Object.entries(counts).forEach(([id, c]) => { if (c > topCount) { topCount = c; topId = id; } });
+        const imp = state.players.find(p => p.id === state.imposterId);
+        const topPlayer = state.players.find(p => p.id === topId);
+        if (topId === state.imposterId) {
+          state.phase = "guess";
+        } else {
+          state.phase = "result";
+          state.resultEmoji = "😈";
+          state.winnerText = "فاز الدخيل وضيعكم!";
+          state.resultDetail = `صوتتوا ضد (${topPlayer ? topPlayer.name : "لاعب بريء"}). الدخيل كان (${imp ? imp.avatar + " " + imp.name : ""}) والكلمة هي: (${state.word})`;
+        }
+        syncState();
+      }
+    }
+
+    function handleImposterGuess(guess) {
+      if (!isHost || state.phase !== "guess") return;
+      const cleanGuess = normalizeArabic(guess);
+      const cleanWord = normalizeArabic(state.word);
+      const imp = state.players.find(p => p.id === state.imposterId);
+      state.phase = "result";
+      if (cleanGuess && (cleanGuess === cleanWord || cleanWord.includes(cleanGuess) || cleanGuess.includes(cleanWord))) {
+        state.resultEmoji = "🔥";
+        state.winnerText = "فاز الدخيل بالتخمين!";
+        state.resultDetail = `رغم انكشافه، لقط (${imp ? imp.name : "الدخيل"}) الكلمة الصح: (${state.word})`;
+      } else {
+        state.resultEmoji = "🎉";
+        state.winnerText = "فازوا الرسّامين!";
+        state.resultDetail = `قفطتوا (${imp ? imp.name : "الدخيل"}) وخمّن غلط (${guess || "بدون تخمين"}). الكلمة كانت: (${state.word})`;
+      }
+      syncState();
+    }
+
+    // ============== منطق لعبة 2: الكل ضد الكل ==============
+    function startFfaGame() {
+      if (!isHost) return;
+      state.players.forEach(p => p.score = 0);
+      state.ffaTotalQs = Number($("ffa-rounds-select").value) || 8;
+      let pool = [];
+      state.ffaSelectedCats.forEach(key => {
+        const cat = FFA_CATEGORIES[key];
+        if (!cat) return;
+        cat.qs.forEach(q => pool.push({ q: q.q, a: q.a, catLabel: cat.label }));
+      });
+      // خلط عشوائي
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      state.ffaQuestions = pool.slice(0, Math.min(state.ffaTotalQs, pool.length));
+      state.ffaCurrentIdx = 0;
+      startFfaCountdown();
+    }
+
+    function startFfaCountdown() {
+      if (!isHost) return;
+      state.phase = "ffa_countdown";
+      state.ffaAnswers = {};
+      syncState();
+      let c = 3;
+      clearInterval(ffaCdInterval);
+      ffaCdInterval = setInterval(() => {
+        c--;
+        if (c > 0) {
+          broadcast({ type: "ffa_cd", value: c });
+          $("ffa-cd-val").textContent = c;
+          playSfx("click");
+        } else {
+          clearInterval(ffaCdInterval);
+          startFfaQuestion();
+        }
+      }, 900);
+    }
+
+    function startFfaQuestion() {
+      if (!isHost) return;
+      state.phase = "ffa_question";
+      state.ffaTimer = FFA_Q_SECONDS;
+      state.ffaQuestionStartTs = Date.now();
+      state.ffaAnswers = {};
+      syncState();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isHost || state.phase !== "ffa_question") { clearInterval(timerInterval); return; }
+        state.ffaTimer--;
+        broadcast({ type: "ffa_timer", value: state.ffaTimer });
+        $("ffa-hud-timer").textContent = state.ffaTimer;
+        $("ffa-time-bar").style.width = `${Math.max(0, (state.ffaTimer / FFA_Q_SECONDS) * 100)}%`;
+        if (state.ffaTimer <= 0) {
+          clearInterval(timerInterval);
+          state.phase = "ffa_standings";
+          syncState();
+        }
+      }, 1000);
+    }
+
+    function registerFfaAnswer(playerId, rawText) {
+      if (!isHost || state.phase !== "ffa_question") return;
+      if (state.ffaAnswers[playerId]) return; // أجاب من قبل
+
+      const qObj = state.ffaQuestions[state.ffaCurrentIdx];
+      const normInput = normalizeArabic(rawText);
+      const isCorrect = qObj.a.some(ans => normalizeArabic(ans) === normInput);
+      const elapsedSec = Math.max(0, (Date.now() - state.ffaQuestionStartTs) / 1000);
+
+      let points = 0;
+      if (isCorrect) {
+        // كل ثانية تضيعها تاكل من نقاطك (من 1000 نقطة وتنزل حسب السرعة)
+        const speedFactor = Math.max(0.25, 1 - (elapsedSec / FFA_Q_SECONDS) * 0.75);
+        points = Math.round(1000 * speedFactor);
+        const pl = state.players.find(p => p.id === playerId);
+        if (pl) pl.score = (pl.score || 0) + points;
+      }
+
+      state.ffaAnswers[playerId] = { correct: isCorrect, points, text: rawText, timeMs: Date.now() - state.ffaQuestionStartTs };
+
+      // إبلاغ اللاعب بنتيجة إجابته
+      const reply = { type: "ffa_result", correct: isCorrect, points };
+      if (playerId === myId) {
+        showMyFfaFeedback(isCorrect, points);
+      } else if (clientConns[playerId] && clientConns[playerId].open) {
+        clientConns[playerId].send(reply);
+      }
+
+      // تحديث العداد عند الكل
+      const answeredCount = Object.keys(state.ffaAnswers).length;
+      const countMsg = { type: "ffa_count", answered: answeredCount, total: state.players.length };
+      broadcast(countMsg);
+      $("ffa-answered-count").textContent = `أجاب: ${answeredCount}/${state.players.length}`;
+
+      // إذا الكل جاوب ننتقل فوراً للترتيب
+      if (answeredCount >= state.players.length) {
+        clearInterval(timerInterval);
+        setTimeout(() => {
+          state.phase = "ffa_standings";
+          syncState();
+        }, 700);
+      }
+    }
+
+    function showMyFfaFeedback(correct, points) {
+      const fb = $("ffa-feedback");
+      if (correct) {
+        playSfx("correct");
+        fb.style.color = "var(--success)";
+        fb.textContent = `✅ كفووو! إجابة صحيحة (+${points} نقطة)`;
+      } else {
+        playSfx("wrong");
+        fb.style.color = "#ff8e92";
+        fb.textContent = "❌ خطأ! حاول في السؤال الجاي";
+      }
+    }
+
+    $("btn-ffa-submit").onclick = () => {
+      if (ffaAnsweredThisQ) return;
+      const ans = $("ffa-answer-input").value.trim();
+      if (!ans) return;
+      ffaAnsweredThisQ = true;
+      $("ffa-answer-input").disabled = true;
+      $("btn-ffa-submit").disabled = true;
+      if (isHost) registerFfaAnswer(myId, ans);
+      else sendToHost({ type: "ffa_answer", text: ans });
+    };
+
+    $("ffa-answer-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-ffa-submit").click();
+    });
+
+    $("btn-ffa-next").onclick = () => {
+      if (!isHost) return;
+      if (state.ffaCurrentIdx >= state.ffaQuestions.length - 1) {
+        const sorted = [...state.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+        const champ = sorted[0];
+        state.phase = "result";
+        state.resultEmoji = "👑";
+        state.winnerText = `البطل: ${champ ? (champ.avatar + " " + champ.name) : "الجميع"}`;
+        state.resultDetail = `انتهت الجولة بـ ${champ ? (champ.score || 0) : 0} نقطة! أسرع إيد في المجلس 🔥`;
+        syncState();
+      } else {
+        state.ffaCurrentIdx++;
+        startFfaCountdown();
+      }
+    };
+
+    // ============== أحداث لوحة الرسم ==============
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function canIDraw() {
+      const cp = state.players[state.turnIndex];
+      return state.phase === "draw" && cp && cp.id === myId && inkLeft > 0;
+    }
+
+    function startDraw(e) {
+      if (!canIDraw()) return;
+      e.preventDefault();
+      isDrawing = true;
+      lastPos = getPos(e);
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing || !canIDraw()) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      const dist = Math.hypot(pos.x - lastPos.x, pos.y - lastPos.y);
+      if (dist < 1.5) return;
+
+      const seg = { x1: lastPos.x, y1: lastPos.y, x2: pos.x, y2: pos.y, color: selectedColor, size: selectedSize };
+      drawSegment(seg.x1, seg.y1, seg.x2, seg.y2, seg.color, seg.size);
+      inkLeft = Math.max(0, inkLeft - dist * 0.25);
+      lastPos = pos;
+      updateDrawHUD();
+
+      if (isHost) {
+        state.strokes.push(seg);
+        broadcast({ type: "stroke", seg });
+      } else {
+        sendToHost({ type: "stroke", seg });
+      }
+    }
+
+    function stopDraw() { isDrawing = false; lastPos = null; }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", stopDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", stopDraw);
+
+    document.querySelectorAll(".color-dot").forEach(dot => {
+      dot.onclick = () => {
+        document.querySelectorAll(".color-dot").forEach(d => d.classList.remove("active"));
+        dot.classList.add("active");
+        selectedColor = dot.dataset.color;
+        playSfx("click");
+      };
+    });
+
+    document.querySelectorAll(".size-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSize = Number(btn.dataset.size);
+        playSfx("click");
+      };
+    });
+
+    // ============== إنشاء ودخول الغرفة (PeerJS) ==============
+    $("btn-create").onclick = () => {
+      const name = $("player-name").value.trim() || "لاعب 1";
+      myName = name;
+      roomCode = genCode();
+      isHost = true;
+      state.gameMode = selectedHomeMode;
+      playSfx("click");
+      $("home-status").textContent = "جاري تجهيز الغرفة...";
+
+      peer = new Peer(PEER_PREFIX + roomCode);
+      peer.on("open", (id) => {
+        myId = id;
+        state.players = [{ id: myId, name: myName, avatar: myAvatar, score: 0 }];
+        state.phase = "lobby";
+        showScreen("lobby");
+        updateLobbyUI();
+        renderQR();
+      });
+
+      peer.on("connection", (conn) => {
+        conn.on("data", (msg) => {
+          if (msg.type === "join") {
+            if (state.players.length >= 16) return;
+            clientConns[conn.peer] = conn;
+            if (!state.players.some(p => p.id === conn.peer)) {
+              state.players.push({ id: conn.peer, name: msg.name || "لاعب", avatar: msg.avatar || "😎", score: 0 });
+            }
+            syncState();
+          } else if (msg.type === "stroke") {
+            state.strokes.push(msg.seg);
+            drawSegment(msg.seg.x1, msg.seg.y1, msg.seg.x2, msg.seg.y2, msg.seg.color, msg.seg.size);
+            broadcast({ type: "stroke", seg: msg.seg });
+          } else if (msg.type === "end_turn") {
+            const cp = state.players[state.turnIndex];
+            if (cp && cp.id === conn.peer) nextTurn();
+          } else if (msg.type === "vote") {
+            registerVote(conn.peer, msg.targetId);
+          } else if (msg.type === "guess") {
+            if (conn.peer === state.imposterId) handleImposterGuess(msg.guess);
+          } else if (msg.type === "ffa_answer") {
+            registerFfaAnswer(conn.peer, msg.text);
+          }
+        });
+
+        conn.on("close", () => {
+          delete clientConns[conn.peer];
+          state.players = state.players.filter(p => p.id !== conn.peer);
+          if (state.phase === "lobby") syncState();
+        });
+      });
+
+      peer.on("error", (err) => {
+        $("home-status").textContent = "تعذر إنشاء الغرفة، حاول مرة ثانية (" + err.type + ")";
+      });
+    };
+
+    $("btn-join").onclick = () => {
+      const name = $("player-name").value.trim() || "لاعب";
+      const code = $("room-code-input").value.trim();
+      if (code.length !== 4) {
+        $("home-status").textContent = "اكتب كود الغرفة المكون من 4 أرقام";
+        return;
+      }
+      myName = name;
+      roomCode = code;
+      isHost = false;
+      playSfx("click");
+      $("home-status").textContent = "جاري الدخول للغرفة...";
+
+      peer = new Peer();
+      peer.on("open", (id) => {
+        myId = id;
+        hostConn = peer.connect(PEER_PREFIX + roomCode);
+        hostConn.on("open", () => {
+          hostConn.send({ type: "join", name: myName, avatar: myAvatar });
+          showScreen("lobby");
+          renderQR();
+        });
+        hostConn.on("data", (msg) => {
+          if (msg.type === "state") {
+            state = msg.state;
+            handleStateUpdate();
+          } else if (msg.type === "stroke") {
+            state.strokes.push(msg.seg);
+            drawSegment(msg.seg.x1, msg.seg.y1, msg.seg.x2, msg.seg.y2, msg.seg.color, msg.seg.size);
+          } else if (msg.type === "timer") {
+            state.turnTimer = msg.value;
+            updateDrawHUD();
+          } else if (msg.type === "next_turn") {
+            state.round = msg.round;
+            state.turnIndex = msg.turnIndex;
+            state.turnTimer = msg.turnTimer;
+            inkLeft = MAX_INK;
+            updateDrawHUD();
+          } else if (msg.type === "ffa_cd") {
+            $("ffa-cd-val").textContent = msg.value;
+            playSfx("click");
+          } else if (msg.type === "ffa_timer") {
+            state.ffaTimer = msg.value;
+            $("ffa-hud-timer").textContent = msg.value;
+            $("ffa-time-bar").style.width = `${Math.max(0, (msg.value / FFA_Q_SECONDS) * 100)}%`;
+          } else if (msg.type === "ffa_result") {
+            showMyFfaFeedback(msg.correct, msg.points);
+          } else if (msg.type === "ffa_count") {
+            $("ffa-answered-count").textContent = `أجاب: ${msg.answered}/${msg.total}`;
+          }
+        });
+        hostConn.on("close", () => {
+          $("lobby-status").textContent = "انقطع الاتصال براعي الغرفة";
+        });
+      });
+
+      peer.on("error", () => {
+        $("home-status").textContent = "ما لقينا غرفة بهالكود، تأكد منه!";
+      });
+    };
+
+    $("btn-copy-link").onclick = () => {
+      navigator.clipboard?.writeText(getShareUrl());
+      $("btn-copy-link").textContent = "تم النسخ ✓";
+      setTimeout(() => $("btn-copy-link").textContent = "📋 نسخ الرابط", 1800);
+    };
+
+    $("btn-toggle-qr").onclick = () => $("qr-container").classList.toggle("hidden");
+
+    $("btn-start-game").onclick = () => {
+      if (!isHost) return;
+      if (state.gameMode === "ffa") startFfaGame();
+      else startPainterRound();
+    };
+
+    $("btn-role-ready").onclick = () => {
+      if (isHost) startDrawingPhase();
+      else {
+        showScreen("draw");
+        replayStrokes();
+        updateDrawHUD();
+      }
+    };
+
+    $("btn-end-turn").onclick = () => {
+      if (isHost) nextTurn();
+      else sendToHost({ type: "end_turn" });
+    };
+
+    $("btn-submit-guess").onclick = () => {
+      const g = $("guess-input").value.trim();
+      if (!g) return;
+      if (isHost) handleImposterGuess(g);
+      else sendToHost({ type: "guess", guess: g });
+    };
+
+    $("btn-play-again").onclick = () => {
+      if (!isHost) return;
+      if (state.gameMode === "ffa") startFfaGame();
+      else startPainterRound();
+    };
+
+    $("btn-back-lobby").onclick = () => {
+      if (!isHost) return;
+      state.phase = "lobby";
+      syncState();
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("room")) $("room-code-input").value = params.get("room");
+  </script>
+</body>
+</html>
