@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>متجر REx | REx Digital Store</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#070b14',
+            card: '#0f1629',
+            psblue: '#0070d1',
+            pscyan: '#00a8ff',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f1629;
+      --card-hover: #141d35;
+      --ps-blue: #0070d1;
+      --ps-cyan: #00a8ff;
+      --border: rgba(0, 168, 255, 0.16);
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: #f1f5f9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 112, 209, 0.18), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(0, 168, 255, 0.12), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(0, 112, 209, 0.10), transparent 40%);
+      background-attachment: fixed;
+    }
+    .glass {
+      background: rgba(15, 22, 41, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .ps-btn {
+      background: linear-gradient(135deg, #0070d1 0%, #00a8ff 100%);
+      box-shadow: 0 8px 24px rgba(0, 112, 209, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .ps-btn:hover {
+      box-shadow: 0 10px 30px rgba(0, 168, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    .ps-btn:active {
+      transform: scale(0.98);
+    }
+    .ps-card {
+      background: linear-gradient(180deg, rgba(19, 28, 52, 0.9) 0%, rgba(12, 18, 34, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ps-card:hover {
+      border-color: rgba(0, 168, 255, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 112, 209, 0.18);
+      transform: translateY(-3px);
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2d52;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0070d1;
+    }
+    /* Toast animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: slideUp 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-sm pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!--                  CUSTOMER STOREFRONT VIEW                 -->
+  <!-- ========================================================= -->
+  <div id="store-view" class="flex-1 flex flex-col">
+    <!-- Broadcast Announcement Bar -->
+    <div id="broadcast-bar" class="hidden bg-gradient-to-l from-[#0070d1] via-[#0090e6] to-[#0070d1] text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center shadow-lg">
+      <span id="broadcast-text"></span>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0070d1] to-[#00a8ff] flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h1 id="header-store-name" class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">متجر REx</h1>
+            <p class="text-[11px] text-cyan-300/80 font-medium">REx Digital Store</p>
+          </div>
+        </div>
+
+        <!-- My Orders Button (Live Badge) -->
+        <button id="open-orders-btn" class="flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-cyan-400/30 rounded-xl px-3.5 py-2 text-sm font-bold text-white transition active:scale-95">
+          <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+          <span>طلباتي</span>
+          <span id="orders-badge" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-cyan-400 text-[#070b14] text-xs font-black flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Store Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 pt-8 pb-16">
+      <!-- Hero Section -->
+      <section class="relative rounded-3xl overflow-hidden glass p-6 sm:p-10 mb-8 border border-cyan-500/20">
+        <div class="absolute -left-20 -top-20 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -right-16 -bottom-24 w-72 h-72 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold mb-4">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            متجر الحسابات الرقمية المعتمد
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-snug mb-3">
+            حسابات <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 to-blue-400">بلايستيشن ونتفليكس</span><br />بتسليم رقمي فوري ومضمون
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base font-medium leading-relaxed">
+            تسليم رقمي فوري • مضمون • بدون انتظار. اختر الباقة المناسبة لك، أتمم الطلب خلال ثوانٍ، واستلم بيانات حسابك مباشرة في قسم <strong>طلباتي</strong> فور تأكيد الإدارة.
+          </p>
+        </div>
+      </section>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="category-filters">
+        <button data-cat="الكل" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition ps-btn text-white">الكل</button>
+        <button data-cat="بلايستيشن" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">🎮 بلايستيشن</button>
+        <button data-cat="نتفليكس" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">🎬 نتفليكس</button>
+        <button data-cat="ألعاب" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">🕹️ ألعاب</button>
+        <button data-cat="أخرى" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">✨ اشتراكات أخرى</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+
+    <!-- Footer (Clean, NO admin button anywhere) -->
+    <footer class="border-t border-white/10 py-6 text-center text-xs text-slate-400">
+      <p id="footer-copy">© 2026 متجر REx | REx Digital Store — جميع الحقوق محفوظة</p>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!--              INSTANT PURCHASE CHECKOUT MODAL              -->
+  <!-- ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-md rounded-3xl p-5 sm:p-6 border border-cyan-500/30 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">إتمام الطلب السريع</h3>
+        <button id="close-checkout-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition">✕</button>
+      </div>
+
+      <!-- Selected Product Summary -->
+      <div id="checkout-product-summary" class="rounded-2xl bg-[#070b14]/80 border border-white/10 p-3.5 mb-4"></div>
+
+      <form id="checkout-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">الاسم الكامل *</label>
+          <input type="text" id="cust-name" required placeholder="مثال: أحمد الهنائي" class="w-full rounded-xl bg-[#070b14] border border-white/15 focus:border-cyan-400 focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم الواتساب / الهاتف *</label>
+          <input type="tel" id="cust-phone" required placeholder="مثال: 9689XXXXXXX" class="w-full rounded-xl bg-[#070b14] border border-white/15 focus:border-cyan-400 focus:outline-none px-3.5 py-2.5 text-sm text-white mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">طريقة الدفع *</label>
+          <select id="cust-payment" class="w-full rounded-xl bg-[#070b14] border border-white/15 focus:border-cyan-400 focus:outline-none px-3.5 py-2.5 text-sm text-white">
+            <option value="تحويل بنكي فوري">🏦 تحويل بنكي فوري</option>
+            <option value="الدفع عند التأكيد عبر واتساب">💬 الدفع عند التأكيد عبر واتساب</option>
+          </select>
+        </div>
+
+        <!-- Payment Instructions Box -->
+        <div id="checkout-payment-info" class="rounded-2xl bg-blue-500/10 border border-cyan-400/25 p-3 text-xs text-cyan-100 leading-relaxed whitespace-pre-line"></div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">ملاحظة إضافية (اختياري)</label>
+          <input type="text" id="cust-note" placeholder="أي تفاصيل أخرى..." class="w-full rounded-xl bg-[#070b14] border border-white/15 focus:border-cyan-400 focus:outline-none px-3.5 py-2.5 text-sm text-white" />
+        </div>
+
+        <button type="submit" class="w-full ps-btn text-white font-extrabold py-3 rounded-xl text-sm mt-2">
+          🚀 إرسال الطلب الآن
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!--               CUSTOMER "MY ORDERS" DRAWER                 -->
+  <!-- ========================================================= -->
+  <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/75 backdrop-blur-sm">
+    <div class="glass w-full max-w-md h-full flex flex-col border-r border-cyan-500/25 shadow-2xl">
+      <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">طلباتي وحساباتي</h3>
+          <p class="text-[11px] text-slate-400">تظهر بيانات الحساب فور تأكيد الإدارة للطلب</p>
+        </div>
+        <button id="close-orders-btn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition">✕</button>
+      </div>
+
+      <!-- Lookup by Ref + Last 4 Digits -->
+      <div class="p-4 border-b border-white/10 bg-[#070b14]/50">
+        <p class="text-xs font-bold text-cyan-300 mb-2">🔍 البحث عن طلب برقم الطلب</p>
+        <form id="lookup-order-form" class="flex gap-2">
+          <input type="text" id="lookup-ref" placeholder="REX-1234" class="flex-1 rounded-xl bg-[#070b14] border border-white/15 px-3 py-2 text-xs text-white mono focus:border-cyan-400 focus:outline-none" />
+          <input type="text" id="lookup-last4" maxlength="4" placeholder="آخر 4 أرقام" class="w-24 rounded-xl bg-[#070b14] border border-white/15 px-2.5 py-2 text-xs text-white mono focus:border-cyan-400 focus:outline-none" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition">بحث</button>
+        </form>
+      </div>
+
+      <!-- Orders List -->
+      <div id="customer-orders-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!--                  HIDDEN ADMIN DASHBOARD                   -->
+  <!--     Opens ONLY when URL contains ?admin or #admin         -->
+  <!-- ========================================================= -->
+  <div id="admin-view" class="hidden min-h-screen flex-col">
+    <!-- Admin PIN Gate -->
+    <div id="admin-pin-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-[#070b14]/95 backdrop-blur-md p-4">
+      <div class="glass w-full max-w-sm rounded-3xl p-6 border border-cyan-500/30 text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#0070d1] to-[#00a8ff] flex items-center justify-center mb-4 shadow-lg shadow-blue-600/30">
+          <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-white mb-1">لوحة إدارة متجر REx</h2>
+        <p class="text-xs text-slate-400 mb-5">أدخل رمز الدخول السري للمتابعة</p>
+        <form id="admin-pin-form" class="space-y-3">
+          <input type="password" id="admin-pin-input" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg rounded-xl bg-[#070b14] border border-white/15 focus:border-cyan-400 focus:outline-none py-3 text-white mono" required />
+          <button type="submit" class="w-full ps-btn text-white font-extrabold py-3 rounded-xl text-sm">دخول للوحة التحكم</button>
+        </form>
+        <a href="?" class="inline-block mt-4 text-xs text-cyan-400 hover:underline">← العودة لمتجر العملاء</a>
+      </div>
+    </div>
+
+    <!-- Admin Main Shell -->
+    <div id="admin-shell" class="hidden flex-1 flex flex-col">
+      <header class="sticky top-0 z-40 glass border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0070d1] to-[#00a8ff] flex items-center justify-center font-black text-white text-sm">RX</div>
+            <div>
+              <h1 class="text-base font-extrabold text-white">لوحة التحكم — متجر REx</h1>
+              <p class="text-[11px] text-cyan-300/80">إدارة الطلبات • المخزون الذكي بالأسطر • الإعدادات</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="admin-sync-btn" class="hidden px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold hover:bg-cyan-500/25 transition">🔄 مزامنة سحابية</button>
+            <a href="?" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white transition">← العودة لمتجر العملاء</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        <!-- Admin Stats Row -->
+        <div id="admin-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+        <!-- Admin Tabs -->
+        <div class="flex items-center gap-2 mb-6 overflow-x-auto pb-1">
+          <button data-tab="orders" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold ps-btn text-white">📦 الطلبات</button>
+          <button data-tab="products" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10">🎮 المنتجات والمخزون الذكي</button>
+          <button data-tab="settings" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10">⚙️ الإعدادات والدفع</button>
+        </div>
+
+        <!-- TAB 1: ORDERS -->
+        <section id="tab-orders" class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-of="all" class="ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">الكل</button>
+            <button data-of="pending" class="ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 border border-white/10">⏳ بانتظار التأكيد</button>
+            <button data-of="delivered" class="ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 border border-white/10">✅ تم التسليم</button>
+            <button data-of="cancelled" class="ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 border border-white/10">❌ ملغي</button>
+          </div>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 2: PRODUCTS & LINE-BASED STOCK -->
+        <section id="tab-products" class="hidden space-y-6">
+          <div class="glass rounded-3xl p-5 border border-cyan-500/20">
+            <h3 id="prod-form-title" class="text-base font-extrabold text-white mb-4">➕ إضافة منتج رقمي جديد</h3>
+            <form id="admin-product-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="hidden" id="prod-id" />
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">عنوان المنتج *</label>
+                <input type="text" id="prod-title" required placeholder="مثال: بلايستيشن بلس إكسترا - شهر" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">الفئة *</label>
+                  <select id="prod-category" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    <option value="بلايستيشن">بلايستيشن</option>
+                    <option value="نتفليكس">نتفليكس</option>
+                    <option value="ألعاب">ألعاب</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">السعر (ر.ع) *</label>
+                  <input type="number" id="prod-price" step="0.001" min="0" required placeholder="2.500" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3 py-2.5 text-sm text-white mono focus:border-cyan-400 focus:outline-none" />
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">الوصف المختصر *</label>
+                <input type="text" id="prod-desc" required placeholder="تسليم فوري • ضمان كامل المدة • يعمل على PS4 & PS5" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div class="md:col-span-2">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-slate-300">الحسابات المتاحة (كل سطر = حساب رقمي واحد)</label>
+                  <span id="live-line-count" class="text-xs font-extrabold text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-full">الكمية المتاحة تلقائياً: 0 حساب</span>
+                </div>
+                <textarea id="prod-accounts" rows="5" placeholder="email1@example.com:Pass1234&#10;email2@example.com:Pass5678" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-cyan-100 mono focus:border-cyan-400 focus:outline-none"></textarea>
+                <p class="text-[11px] text-slate-400 mt-1">لا تحتاج لإدخال الكمية يدوياً؛ النظام يحسب عدد الأسطر غير الفارغة تلقائياً ويسحب أول سطر عند تأكيد الطلب.</p>
+              </div>
+              <div class="md:col-span-2 flex gap-2">
+                <button type="submit" class="ps-btn text-white font-extrabold px-6 py-2.5 rounded-xl text-sm">💾 حفظ المنتج</button>
+                <button type="button" id="prod-cancel-edit" class="hidden px-4 py-2.5 rounded-xl bg-white/10 text-slate-200 text-sm font-bold">إلغاء التعديل</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Products List -->
+          <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- TAB 3: SETTINGS & PAYMENT -->
+        <section id="tab-settings" class="hidden space-y-5">
+          <form id="admin-settings-form" class="glass rounded-3xl p-5 border border-cyan-500/20 space-y-4">
+            <h3 class="text-base font-extrabold text-white">⚙️ إعدادات المتجر والدفع</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">اسم المتجر</label>
+                <input type="text" id="set-store-name" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">رقم واتساب الإدارة (مع رمز الدولة)</label>
+                <input type="tel" id="set-phone" placeholder="9689XXXXXXX" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1.5">رمز دخول الأدمن (PIN)</label>
+                <input type="text" id="set-pin" placeholder="1234" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white mono" />
+              </div>
+              <div class="flex items-center gap-3 pt-5">
+                <input type="checkbox" id="set-broadcast-enabled" class="w-5 h-5 accent-blue-500 rounded" />
+                <label for="set-broadcast-enabled" class="text-sm font-bold text-slate-200">تفعيل شريط الإعلانات العلوي</label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">نص شريط الإعلانات</label>
+              <input type="text" id="set-broadcast-text" placeholder="🔥 عروض خاصة على اشتراكات بلايستيشن بلس ونتفليكس 4K!" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">تعليمات الدفع / رقم الحساب البنكي (يظهر للعميل عند الطلب)</label>
+              <textarea id="set-payment-info" rows="3" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-sm text-white"></textarea>
+            </div>
+
+            <div class="border-t border-white/10 pt-4">
+              <h4 class="text-sm font-extrabold text-cyan-300 mb-2">☁️ مزامنة سحابية اختيارية عبر JSONBin v3</h4>
+              <p class="text-[11px] text-slate-400 mb-3">اترك الحقول فارغة للعمل محلياً عبر المتصفح (localStorage)، أو أدخل بيانات JSONBin لمزامنة المتجر والطلبات بين الأجهزة.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="set-bin-id" placeholder="JSONBin Bin ID" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-xs text-white mono" />
+                <input type="password" id="set-bin-key" placeholder="JSONBin X-Master-Key" class="w-full rounded-xl bg-[#070b14] border border-white/15 px-3.5 py-2.5 text-xs text-white mono" />
+              </div>
+            </div>
+
+            <button type="submit" class="ps-btn text-white font-extrabold px-6 py-2.5 rounded-xl text-sm">💾 حفظ الإعدادات</button>
+          </form>
+
+          <!-- Backup & Danger Zone -->
+          <div class="glass rounded-3xl p-5 border border-white/10 flex flex-wrap items-center gap-3">
+            <button id="export-backup-btn" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition">📤 تصدير نسخة احتياطية JSON</button>
+            <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition cursor-pointer">
+              📥 استيراد نسخة JSON
+              <input type="file" id="import-backup-input" accept=".json" class="hidden" />
+            </label>
+            <button id="reset-data-btn" class="px-4 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-xs font-bold text-red-300 transition">🗑️ تصفير البيانات وإعادة الافتراضي</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (replaces alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-sm rounded-3xl p-5 border border-white/15 text-center">
+      <p id="confirm-message" class="text-sm font-bold text-white mb-5 leading-relaxed"></p>
+      <div class="flex gap-2 justify-center">
+        <button id="confirm-yes" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition">تأكيد</button>
+        <button id="confirm-no" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold transition">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    //  STORAGE KEYS & DEFAULT DATA
+    // =========================================================
+    const STORE_KEY = 'rex_digital_store_db_v1';
+    const MY_REFS_KEY = 'rex_customer_order_refs_v1';
+
+    function getDefaultDB() {
+      return {
+        settings: {
+          storeName: 'متجر REx',
+          phone: '96895573743',
+          pin: '1234',
+          broadcastEnabled: true,
+          broadcastText: '⚡ تسليم رقمي فوري ومضمون لحسابات بلايستيشن بلس ونتفليكس 4K!',
+          paymentInfo: 'التحويل البنكي الفوري (بنك مسقط): 0123-45678901-0011\nيرجى الاحتفاظ برقم الطلب وإرسال الإيصال عبر واتساب لتسريع التسليم.',
+          jsonbinId: '',
+          jsonbinKey: ''
+        },
+        products: [
+          {
+            id: 'prod_ps_plus',
+            title: 'بلايستيشن بلس إكسترا — شهر',
+            category: 'بلايستيشن',
+            description: 'وصول كامل لمكتبة مئات الألعاب + أونلاين PS4 & PS5 بضمان كامل المدة.',
+            price: 3.500,
+            accounts: [
+              'ps_extra_01@rexstore.test:RexPlay#2026',
+              'ps_extra_02@rexstore.test:PlusExtra!99',
+              'ps_extra_03@rexstore.test:SonyPro@77'
+            ]
+          },
+          {
+            id: 'prod_netflix_4k',
+            title: 'نتفليكس 4K UHD — بروفايل خاص',
+            category: 'نتفليكس',
+            description: 'جودة Ultra HD 4K مع ملف شخصي برمز PIN خاص بك لمدة شهر كامل.',
+            price: 1.500,
+            accounts: [
+              'nf_user01@rexstore.test:Stream4K!11 | PIN: 1122',
+              'nf_user02@rexstore.test:CinemaVIP#22 | PIN: 3344',
+              'nf_user03@rexstore.test:NetflixRex@33 | PIN: 5566'
+            ]
+          },
+          {
+            id: 'prod_fc27_gta',
+            title: 'حساب ألعاب (FC27 + GTA V)',
+            category: 'ألعاب',
+            description: 'حساب جاهز ومفعل يحتوي على FC27 و GTA V مع تسليم فوري للبيانات.',
+            price: 6.000,
+            accounts: [
+              'gaming_pack1@rexstore.test:FcGta!2026',
+              'gaming_pack2@rexstore.test:RexGamer#88'
+            ]
+          }
+        ],
+        orders: []
+      };
+    }
+
+    let db = loadLocalDB();
+    let currentCategory = 'الكل';
+    let currentOrderFilter = 'all';
+    let selectedProductId = null;
+
+    function loadLocalDB() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return getDefaultDB();
+        const parsed = JSON.parse(raw);
+        if (!parsed.settings || !Array.isArray(parsed.products) || !Array.isArray(parsed.orders)) {
+          return getDefaultDB();
+        }
+        return parsed;
+      } catch (e) {
+        return getDefaultDB();
+      }
+    }
+
+    function saveLocalDB() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      // Fire-and-forget cloud sync if configured
+      if (db.settings.jsonbinId && db.settings.jsonbinKey) {
+        syncToCloud(true).catch(() => {});
+      }
+    }
+
+    function getMyOrderRefs() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_REFS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function addMyOrderRef(ref) {
+      const list = getMyOrderRefs();
+      if (!list.includes(ref)) {
+        list.unshift(ref);
+        localStorage.setItem(MY_REFS_KEY, JSON.stringify(list));
+      }
+    }
+
+    // =========================================================
+    //  OPTIONAL JSONBIN V3 CLOUD SYNC
+    // =========================================================
+    async function syncFromCloud() {
+      const binId = db.settings.jsonbinId?.trim();
+      const key = db.settings.jsonbinKey?.trim();
+      if (!binId || !key) return false;
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, {
+          headers: { 'X-Master-Key': key, 'X-Bin-Meta': 'false' }
+        });
+        if (!res.ok) throw new Error('Cloud fetch failed');
+        const cloudData = await res.json();
+        const record = cloudData && cloudData.record ? cloudData.record : cloudData;
+        if (record && Array.isArray(record.products) && Array.isArray(record.orders)) {
+          // Keep local cloud credentials
+          db = {
+            settings: Object.assign({}, db.settings, record.settings || {}, { jsonbinId: binId, jsonbinKey: key }),
+            products: record.products,
+            orders: record.orders
+          };
+          localStorage.setItem(STORE_KEY, JSON.stringify(db));
+          return true;
+        }
+      } catch (e) {
+        console.warn('JSONBin sync read error:', e);
+      }
+      return false;
+    }
+
+    async function syncToCloud(silent = false) {
+      const binId = db.settings.jsonbinId?.trim();
+      const key = db.settings.jsonbinKey?.trim();
+      if (!binId || !key) return;
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': key
+          },
+          body: JSON.stringify(db)
+        });
+        if (!res.ok) throw new Error('Cloud save failed');
+        if (!silent) showToast('تمت المزامنة السحابية بنجاح ☁️', 'success');
+      } catch (e) {
+        if (!silent) showToast('تعذر الاتصال بـ JSONBin، تأكد من المفاتيح', 'error');
+      }
+    }
+
+    // =========================================================
+    //  HELPERS & UI FEEDBACK
+    // =========================================================
+    function formatOMR(val) {
+      return Number(val || 0).toFixed(3) + ' ر.ع';
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-400/40 bg-emerald-950/90 text-emerald-100',
+        error: 'border-red-400/40 bg-red-950/90 text-red-100',
+        info: 'border-cyan-400/40 bg-[#0f1629]/95 text-cyan-100'
+      };
+      el.className = `animate-toast pointer-events-auto px-4 py-3 rounded-2xl border text-xs font-bold shadow-2xl text-center ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function askConfirm(message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('confirm-yes').onclick = () => { cleanup(); onConfirm(); };
+      document.getElementById('confirm-no').onclick = cleanup;
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ البيانات بنجاح ✅', 'success');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadReceipt(order) {
+      const text =
+        `=== إيصال طلب رقمي — ${db.settings.storeName} ===\n` +
+        `رقم الطلب: ${order.ref}\n` +
+        `المنتج: ${order.productTitle}\n` +
+        `السعر: ${formatOMR(order.price)}\n` +
+        `العميل: ${order.customerName}\n` +
+        `الهاتف: ${order.customerPhone}\n` +
+        `الحالة: تم التسليم\n` +
+        `----------------------------------\n` +
+        `بيانات الحساب الرقمي:\n${order.deliveredAccount}\n` +
+        `----------------------------------\n` +
+        `شكراً لاختيارك ${db.settings.storeName}!`;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${order.ref}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل الإيصال 📄', 'success');
+    }
+
+    function parseLines(text) {
+      return String(text || '')
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    // =========================================================
+    //  STOREFRONT RENDERING
+    // =========================================================
+    function applyStoreSettings() {
+      const s = db.settings;
+      document.title = `${s.storeName} | REx Digital Store`;
+      document.getElementById('header-store-name').textContent = s.storeName;
+      document.getElementById('footer-copy').textContent = `© 2026 ${s.storeName} | REx Digital Store — جميع الحقوق محفوظة`;
+
+      const bar = document.getElementById('broadcast-bar');
+      if (s.broadcastEnabled && s.broadcastText) {
+        document.getElementById('broadcast-text').textContent = s.broadcastText;
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = currentCategory === 'الكل'
+        ? db.products
+        : db.products.filter(p => p.category === currentCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-14 glass rounded-3xl text-slate-400 font-bold">لا توجد منتجات في هذه الفئة حالياً.</div>`;
+        return;
+      }
+
+      const catIcons = {
+        'بلايستيشن': '🎮',
+        'نتفليكس': '🎬',
+        'ألعاب': '🕹️',
+        'أخرى': '✨'
+      };
+
+      grid.innerHTML = filtered.map(p => {
+        const stock = Array.isArray(p.accounts) ? p.accounts.length : 0;
+        const inStock = stock > 0;
+        return `
+          <div class="ps-card rounded-3xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-cyan-300 border border-cyan-400/20">
+                  ${catIcons[p.category] || '✨'} ${escapeHtml(p.category)}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${inStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25' : 'bg-red-500/15 text-red-300 border border-red-400/25'}">
+                  ${inStock ? `متوفر: ${stock} حساب` : 'نفدت الكمية'}
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-2 leading-snug">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-slate-300/90 leading-relaxed mb-5">${escapeHtml(p.description)}</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[10px] text-slate-400 font-semibold">السعر</p>
+                <p class="text-xl font-black text-cyan-300 mono">${formatOMR(p.price)}</p>
+              </div>
+              <button
+                ${inStock ? `onclick="openCheckout('${p.id}')"` : 'disabled'}
+                class="px-5 py-2.5 rounded-xl text-xs font-extrabold transition ${inStock ? 'ps-btn text-white' : 'bg-white/10 text-slate-500 cursor-not-allowed'}"
+              >
+                ${inStock ? 'شراء فوري' : 'غير متوفر'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrdersBadge() {
+      const refs = getMyOrderRefs();
+      const myOrders = db.orders.filter(o => refs.includes(o.ref));
+      const badge = document.getElementById('orders-badge');
+      if (myOrders.length > 0) {
+        badge.textContent = myOrders.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // Category filter click handler
+    document.querySelectorAll('.cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.className = 'cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+        });
+        btn.className = 'cat-pill shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition ps-btn text-white';
+        renderProducts();
+      });
+    });
+
+    // =========================================================
+    //  CHECKOUT MODAL FLOW
+    // =========================================================
+    window.openCheckout = function(productId) {
+      const product = db.products.find(p => p.id === productId);
+      if (!product) return;
+      selectedProductId = productId;
+      document.getElementById('checkout-product-summary').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-cyan-300 font-bold">${escapeHtml(product.category)}</p>
+            <h4 class="text-sm font-extrabold text-white">${escapeHtml(product.title)}</h4>
+          </div>
+          <p class="text-base font-black text-cyan-300 mono shrink-0">${formatOMR(product.price)}</p>
+        </div>
+      `;
+      document.getElementById('checkout-payment-info').textContent = db.settings.paymentInfo || 'تواصل معنا عبر واتساب لإتمام الدفع.';
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    document.getElementById('close-checkout-btn').onclick = () => {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('checkout-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const product = db.products.find(p => p.id === selectedProductId);
+      if (!product || !product.accounts || product.accounts.length === 0) {
+        showToast('عذراً، نفدت كمية هذا المنتج للتو', 'error');
+        return;
+      }
+
+      const ref = 'REX-' + Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        ref,
+        productId: product.id,
+        productTitle: product.title,
+        price: product.price,
+        customerName: document.getElementById('cust-name').value.trim(),
+        customerPhone: document.getElementById('cust-phone').value.trim(),
+        paymentMethod: document.getElementById('cust-payment').value,
+        note: document.getElementById('cust-note').value.trim(),
+        status: 'pending', // HIDDEN credentials until admin confirms
+        deliveredAccount: null,
+        createdAt: Date.now()
+      };
+
+      db.orders.unshift(newOrder);
+      saveLocalDB();
+      addMyOrderRef(ref);
+      updateOrdersBadge();
+
+      document.getElementById('checkout-form').reset();
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('flex');
+      showToast(`تم إرسال طلبك بنجاح! رقم الطلب: ${ref}`, 'success');
+      openOrdersDrawer();
+    });
+
+    // =========================================================
+    //  CUSTOMER "MY ORDERS" DRAWER
+    // =========================================================
+    function openOrdersDrawer() {
+      renderCustomerOrders();
+      const modal = document.getElementById('orders-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('open-orders-btn').onclick = openOrdersDrawer;
+    document.getElementById('close-orders-btn').onclick = () => {
+      const modal = document.getElementById('orders-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('lookup-order-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const ref = document.getElementById('lookup-ref').value.trim().toUpperCase();
+      const last4 = document.getElementById('lookup-last4').value.replace(/\D/g, '').slice(-4);
+      const found = db.orders.find(o => {
+        const pDigits = String(o.customerPhone || '').replace(/\D/g, '');
+        return o.ref.toUpperCase() === ref && pDigits.endsWith(last4);
+      });
+      if (!found) {
+        showToast('لم يتم العثور على طلب مطابق للبيانات', 'error');
+        return;
+      }
+      addMyOrderRef(found.ref);
+      updateOrdersBadge();
+      renderCustomerOrders();
+      showToast('تم العثور على الطلب وإضافته لقائمتك ✅', 'success');
+    });
+
+    function renderCustomerOrders() {
+      const refs = getMyOrderRefs();
+      const myOrders = db.orders.filter(o => refs.includes(o.ref));
+      const listEl = document.getElementById('customer-orders-list');
+
+      if (!myOrders.length) {
+        listEl.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs font-bold">لا توجد طلبات مسجلة على هذا الجهاز بعد.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = myOrders.map(o => {
+        let badge = '';
+        let bodyHtml = '';
+        if (o.status === 'pending') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25">⏳ بانتظار تأكيد الإدارة</span>`;
+          bodyHtml = `<div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-400/20 text-[11px] text-amber-200/90">🔒 بيانات الحساب الرقمي مخفية حالياً وستظهر هنا تلقائياً فور تأكيد الإدارة لطلبك.</div>`;
+        } else if (o.status === 'delivered') {
+          badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">✅ تم التسليم</span>`;
+          const safeAcc = escapeHtml(o.deliveredAccount || '');
+          bodyHtml = `
+            <div class="mt-3 p-3 rounded-xl bg-[#070b14] border border-cyan-400/35">
+              <p class="text-[11px] text-cyan-300 font-bold mb-1.5">🔑 بيانات حسابك الرقمي:</p>
+              <div class="mono text-xs text-white break-all bg-white/5 p-2.5 rounded-lg border border-white/10 mb-2.5">${safeAcc}</div>
+              <div class="flex gap-2">
+                <button onclick='copyText(${JSON.stringify(o.deliveredAccount || "")})' class="flex-1 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/30 text-cyan-200 text-xs font-bold transition">📋 نسخ البيانات</button>
+                <button onclick='downloadReceipt(${JSON.stringify(o).replace(/'/g, "&#39;")})' class="flex-1 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">📄 تحميل إيصال</button>
+              </div>
+            </div>
+          `;
+        } else {
+          badge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/15 text-red-300 border border-red-400/25">❌ ملغي</span>`;
+        }
+
+        return `
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="mono text-xs font-bold text-cyan-300">${escapeHtml(o.ref)}</span>
+              ${badge}
+            </div>
+            <h4 class="text-sm font-extrabold text-white">${escapeHtml(o.productTitle)}</h4>
+            <p class="text-xs text-slate-400 mt-0.5">${formatOMR(o.price)} • ${escapeHtml(o.paymentMethod)}</p>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    //  HIDDEN ADMIN MODE (?admin or #admin)
+    // =========================================================
+    function checkAdminMode() {
+      const isAdminUrl = window.location.search.includes('admin') || window.location.hash.includes('admin');
+      if (isAdminUrl) {
+        document.getElementById('store-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        document.getElementById('admin-view').classList.add('flex');
+      }
+    }
+
+    document.getElementById('admin-pin-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === String(db.settings.pin || '1234')) {
+        document.getElementById('admin-pin-gate').classList.add('hidden');
+        document.getElementById('admin-shell').classList.remove('hidden');
+        document.getElementById('admin-shell').classList.add('flex');
+        initAdminDashboard();
+      } else {
+        showToast('رمز الدخول غير صحيح', 'error');
+      }
+    });
+
+    function initAdminDashboard() {
+      renderAdminStats();
+      renderAdminOrders();
+      renderAdminProducts();
+      fillAdminSettingsForm();
+      if (db.settings.jsonbinId && db.settings.jsonbinKey) {
+        document.getElementById('admin-sync-btn').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('admin-sync-btn').onclick = async () => {
+      const ok = await syncFromCloud();
+      if (ok) {
+        showToast('تم تحديث البيانات من السحابة ☁️', 'success');
+        initAdminDashboard();
+      } else {
+        await syncToCloud(false);
+      }
+    };
+
+    // Admin Tabs
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll('.admin-tab').forEach(t => {
+          t.className = 'admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10';
+        });
+        tab.className = 'admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold ps-btn text-white';
+        ['orders', 'products', 'settings'].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+        });
+      });
+    });
+
+    function renderAdminStats() {
+      const pending = db.orders.filter(o => o.status === 'pending').length;
+      const delivered = db.orders.filter(o => o.status === 'delivered').length;
+      const revenue = db.orders
+        .filter(o => o.status === 'delivered')
+        .reduce((s, o) => s + Number(o.price || 0), 0);
+      const totalStock = db.products.reduce((s, p) => s + (Array.isArray(p.accounts) ? p.accounts.length : 0), 0);
+
+      document.getElementById('admin-stats').innerHTML = `
+        <div class="glass rounded-2xl p-4"><p class="text-[11px] text-slate-400">بانتظار التأكيد</p><p class="text-2xl font-black text-amber-300">${pending}</p></div>
+        <div class="glass rounded-2xl p-4"><p class="text-[11px] text-slate-400">طلبات مسلمة</p><p class="text-2xl font-black text-emerald-300">${delivered}</p></div>
+        <div class="glass rounded-2xl p-4"><p class="text-[11px] text-slate-400">إجمالي المبيعات</p><p class="text-xl font-black text-cyan-300 mono">${formatOMR(revenue)}</p></div>
+        <div class="glass rounded-2xl p-4"><p class="text-[11px] text-slate-400">الحسابات المتاحة</p><p class="text-2xl font-black text-white">${totalStock}</p></div>
+      `;
+    }
+
+    // Order Filters
+    document.querySelectorAll('.ord-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentOrderFilter = btn.dataset.of;
+        document.querySelectorAll('.ord-filter').forEach(b => {
+          b.className = 'ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/5 text-slate-300 border border-white/10';
+        });
+        btn.className = 'ord-filter px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white';
+        renderAdminOrders();
+      });
+    });
+
+    function renderAdminOrders() {
+      const list = currentOrderFilter === 'all'
+        ? db.orders
+        : db.orders.filter(o => o.status === currentOrderFilter);
+      const el = document.getElementById('admin-orders-list');
+
+      if (!list.length) {
+        el.innerHTML = `<div class="glass rounded-2xl p-8 text-center text-slate-400 text-sm font-bold">لا توجد طلبات في هذا القسم.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(o => {
+        const wa = String(o.customerPhone || '').replace(/\D/g, '');
+        const statusBadge = o.status === 'pending'
+          ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300">⏳ بانتظار التأكيد</span>'
+          : o.status === 'delivered'
+            ? '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300">✅ تم التسليم</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/15 text-red-300">❌ ملغي</span>';
+
+        return `
+          <div class="glass rounded-2xl p-4 border border-white/10 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="mono text-xs font-black text-cyan-300">${escapeHtml(o.ref)}</span>
+                ${statusBadge}
+              </div>
+              <span class="text-sm font-black text-white mono">${formatOMR(o.price)}</span>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1">
+              <p><strong class="text-white">المنتج:</strong> ${escapeHtml(o.productTitle)}</p>
+              <p><strong class="text-white">العميل:</strong> ${escapeHtml(o.customerName)} — <span class="mono text-cyan-300">${escapeHtml(o.customerPhone)}</span></p>
+              <p><strong class="text-white">الدفع:</strong> ${escapeHtml(o.paymentMethod)} ${o.note ? `• <em>(${escapeHtml(o.note)})</em>` : ''}</p>
+              ${o.deliveredAccount ? `<p class="mt-2 p-2 rounded-lg bg-[#070b14] mono text-emerald-300 border border-emerald-500/30">🔑 ${escapeHtml(o.deliveredAccount)}</p>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-white/10">
+              ${o.status === 'pending' ? `
+                <button onclick="deliverOrderInstant('${o.ref}')" class="ps-btn text-white text-xs font-extrabold px-4 py-2 rounded-xl">⚡ تأكيد وتسليم الحساب فوري</button>
+                <button onclick="cancelAdminOrder('${o.ref}')" class="px-4 py-2 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-red-300 text-xs font-bold">❌ إلغاء الطلب</button>
+              ` : ''}
+              ${wa ? `<a href="https://wa.me/${wa}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold">💬 تواصل واتساب</a>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Automatically pops the FIRST account line and delivers to customer!
+    window.deliverOrderInstant = function(ref) {
+      const order = db.orders.find(o => o.ref === ref);
+      if (!order || order.status !== 'pending') return;
+      const product = db.products.find(p => p.id === order.productId);
+      if (!product || !Array.isArray(product.accounts) || product.accounts.length === 0) {
+        showToast('لا توجد حسابات متاحة في مخزون هذا المنتج! أضف سطراً جديداً أولاً.', 'error');
+        return;
+      }
+
+      const accountLine = product.accounts.shift();
+      order.status = 'delivered';
+      order.deliveredAccount = accountLine;
+      order.deliveredAt = Date.now();
+      saveLocalDB();
+
+      renderAdminStats();
+      renderAdminOrders();
+      renderAdminProducts();
+      showToast(`تم تسليم الحساب للطلب ${ref} فوريًا ✅`, 'success');
+    };
+
+    window.cancelAdminOrder = function(ref) {
+      askConfirm(`هل أنت متأكد من إلغاء الطلب ${ref}؟`, () => {
+        const order = db.orders.find(o => o.ref === ref);
+        if (order) {
+          order.status = 'cancelled';
+          saveLocalDB();
+          renderAdminStats();
+          renderAdminOrders();
+          showToast(`تم إلغاء الطلب ${ref}`, 'info');
+        }
+      });
+    };
+
+    // Live line counter in product form
+    const prodAccountsEl = document.getElementById('prod-accounts');
+    function updateLiveLineCount() {
+      const count = parseLines(prodAccountsEl.value).length;
+      document.getElementById('live-line-count').textContent = `الكمية المتاحة تلقائياً: ${count} حساب`;
+    }
+    prodAccountsEl.addEventListener('input', updateLiveLineCount);
+
+    document.getElementById('admin-product-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value;
+      const title = document.getElementById('prod-title').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const price = parseFloat(document.getElementById('prod-price').value) || 0;
+      const description = document.getElementById('prod-desc').value.trim();
+      const accounts = parseLines(prodAccountsEl.value);
+
+      if (id) {
+        const existing = db.products.find(p => p.id === id);
+        if (existing) {
+          existing.title = title;
+          existing.category = category;
+          existing.price = price;
+          existing.description = description;
+          existing.accounts = accounts;
+        }
+        showToast('تم تحديث المنتج بنجاح ✅', 'success');
+      } else {
+        db.products.unshift({
+          id: 'prod_' + Date.now(),
+          title,
+          category,
+          price,
+          description,
+          accounts
+        });
+        showToast('تمت إضافة المنتج وحساباته بنجاح 🎉', 'success');
+      }
+
+      saveLocalDB();
+      resetProductForm();
+      renderAdminProducts();
+      renderAdminStats();
+    });
+
+    function resetProductForm() {
+      document.getElementById('admin-product-form').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-form-title').textContent = '➕ إضافة منتج رقمي جديد';
+      document.getElementById('prod-cancel-edit').classList.add('hidden');
+      updateLiveLineCount();
+    }
+    document.getElementById('prod-cancel-edit').onclick = resetProductForm;
+
+    window.editProduct = function(id) {
+      const p = db.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-title').value = p.title;
+      document.getElementById('prod-category').value = p.category;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-desc').value = p.description;
+      prodAccountsEl.value = (p.accounts || []).join('\n');
+      document.getElementById('prod-form-title').textContent = `✏️ تعديل المنتج: ${p.title}`;
+      document.getElementById('prod-cancel-edit').classList.remove('hidden');
+      updateLiveLineCount();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteProduct = function(id) {
+      askConfirm('هل أنت متأكد من حذف هذا المنتج وجميع حساباته المتاحة؟', () => {
+        db.products = db.products.filter(p => p.id !== id);
+        saveLocalDB();
+        renderAdminProducts();
+        renderAdminStats();
+        showToast('تم حذف المنتج', 'info');
+      });
+    };
+
+    function renderAdminProducts() {
+      const el = document.getElementById('admin-products-list');
+      if (!db.products.length) {
+        el.innerHTML = `<div class="col-span-full glass rounded-2xl p-6 text-center text-slate-400 text-sm">لا توجد منتجات بعد.</div>`;
+        return;
+      }
+      el.innerHTML = db.products.map(p => {
+        const count = Array.isArray(p.accounts) ? p.accounts.length : 0;
+        return `
+          <div class="glass rounded-2xl p-4 border border-white/10 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-cyan-300">${escapeHtml(p.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${count > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300'}">${count} حساب متاح</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-white">${escapeHtml(p.title)}</h4>
+              <p class="text-xs text-slate-400 mt-1">${escapeHtml(p.description)}</p>
+              <p class="text-base font-black text-cyan-300 mono mt-2">${formatOMR(p.price)}</p>
+            </div>
+            <div class="flex gap-2 pt-3 border-t border-white/10">
+              <button onclick="editProduct('${p.id}')" class="flex-1 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-cyan-400/25 text-cyan-200 text-xs font-bold">✏️ تعديل / إضافة أسطر</button>
+              <button onclick="deleteProduct('${p.id}')" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-bold">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Settings Form
+    function fillAdminSettingsForm() {
+      const s = db.settings;
+      document.getElementById('set-store-name').value = s.storeName || '';
+      document.getElementById('set-phone').value = s.phone || '';
+      document.getElementById('set-pin').value = s.pin || '1234';
+      document.getElementById('set-broadcast-enabled').checked = !!s.broadcastEnabled;
+      document.getElementById('set-broadcast-text').value = s.broadcastText || '';
+      document.getElementById('set-payment-info').value = s.paymentInfo || '';
+      document.getElementById('set-bin-id').value = s.jsonbinId || '';
+      document.getElementById('set-bin-key').value = s.jsonbinKey || '';
+    }
+
+    document.getElementById('admin-settings-form').addEventListener('submit', e => {
+      e.preventDefault();
+      db.settings.storeName = document.getElementById('set-store-name').value.trim() || 'متجر REx';
+      db.settings.phone = document.getElementById('set-phone').value.trim();
+      db.settings.pin = document.getElementById('set-pin').value.trim() || '1234';
+      db.settings.broadcastEnabled = document.getElementById('set-broadcast-enabled').checked;
+      db.settings.broadcastText = document.getElementById('set-broadcast-text').value.trim();
+      db.settings.paymentInfo = document.getElementById('set-payment-info').value.trim();
+      db.settings.jsonbinId = document.getElementById('set-bin-id').value.trim();
+      db.settings.jsonbinKey = document.getElementById('set-bin-key').value.trim();
+      saveLocalDB();
+      if (db.settings.jsonbinId && db.settings.jsonbinKey) {
+        document.getElementById('admin-sync-btn').classList.remove('hidden');
+      }
+      showToast('تم حفظ الإعدادات بنجاح ✅', 'success');
+    });
+
+    // Export / Import / Reset
+    document.getElementById('export-backup-btn').onclick = () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rex-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية 📤', 'success');
+    };
+
+    document.getElementById('import-backup-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.products || !parsed.orders) throw new Error('Invalid');
+          db = parsed;
+          saveLocalDB();
+          initAdminDashboard();
+          showToast('تم استيراد النسخة الاحتياطية بنجاح 📥', 'success');
+        } catch (err) {
+          showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('reset-data-btn').onclick = () => {
+      askConfirm('هل أنت متأكد من تصفير جميع البيانات وإعادتها للوضع الافتراضي؟', () => {
+        db = getDefaultDB();
+        saveLocalDB();
+        initAdminDashboard();
+        showToast('تمت إعادة ضبط المتجر للوضع الافتراضي', 'info');
+      });
+    };
+
+    // =========================================================
+    //  INIT
+    // =========================================================
+    window.addEventListener('load', async () => {
+      checkAdminMode();
+      await syncFromCloud();
+      applyStoreSettings();
+      renderProducts();
+      updateOrdersBadge();
+    });
+  </script>
+</body>
+</html>
