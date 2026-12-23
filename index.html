@@ -2629,5 +2629,277 @@
     const params=new URLSearchParams(window.location.search);
     if(params.get("room"))$("room-code-input").value=params.get("room");
   </script>
+<!-- ===== طبقة الفخامة: حركة وأصوات ===== -->
+<style>
+#lux-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+[id^="screen-"]:not(.hidden){animation:luxIn .25s var(--ease-out) both}
+[id^="screen-"]:not(.hidden) .mode-card,[id^="screen-"]:not(.hidden) .avatar-pick{animation:luxPop .5s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes luxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes luxPop{from{opacity:0;transform:scale(.8) translateY(10px)}}
+.logo{background-size:220% 100%!important;animation:luxShine 5s linear infinite}
+@keyframes luxShine{from{background-position:220% 0}to{background-position:0 0}}
+.mode-card.active{animation:luxGlow 2s ease-in-out infinite alternate!important}
+@keyframes luxGlow{from{box-shadow:0 0 6px var(--gold-soft)}to{box-shadow:0 0 22px var(--gold-border)}}
+.lux-ripple{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid var(--gold-light);pointer-events:none;z-index:9998;animation:luxRip .6s ease-out forwards}
+@keyframes luxRip{to{transform:scale(7);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<canvas id="lux-fx"></canvas>
+<script>
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let muted = false;
+  function ready() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+  }
+  function tone(f, at = 0, d = .25, v = .05, type = "sine") {
+    if (!audioCtx || muted) return;
+    const t = audioCtx.currentTime + at, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + .015);
+    g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d + .02);
+  }
+  const SOUNDS = {
+    click:  () => { tone(880, 0, .09, .05); tone(1320, .03, .1, .03); },
+    screen: () => [392, 587, 784].forEach((f, i) => tone(f, i * .05, .35, .025, "triangle")),
+    join:   () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .08, .3, .05)),
+    leave:  () => [494, 370].forEach((f, i) => tone(f, i * .12, .25, .04)),
+    win:    () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => { tone(f, i * .11, .4, .06, "triangle"); tone(f / 2, i * .11, .4, .03); })
+  };
+  playSfx = k => { ready(); (SOUNDS[k] || SOUNDS.click)(); if (k === "win") burst(140); };
+
+  // الجزيئات والاحتفال
+  const cv = document.getElementById("lux-fx"), cx = cv.getContext("2d");
+  let W, H, confetti = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const dust = Array.from({ length: calm ? 0 : 16 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 1.8 + .4, s: Math.random() * .35 + .1, p: Math.random() * 6 }));
+  function burst(n) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) confetti.push({ x: W / 2, y: H * .4, vx: (Math.random() - .5) * 13, vy: -Math.random() * 12 - 2, life: 150, c: ["#f6e08b", "#d4af37", "#ffffff", "#2dd48f"][i % 4], a: Math.random() * 6 });
+  }
+  (function draw(t) {
+    cx.clearRect(0, 0, W, H);
+    const gold = "#f6e08b";
+    for (const d of dust) {
+      d.y -= d.s; if (d.y < -5) { d.y = H + 5; d.x = Math.random() * W; }
+      cx.globalAlpha = .25 + .25 * Math.sin((t || 0) / 700 + d.p);
+      cx.fillStyle = gold; cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 7); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    confetti = confetti.filter(p => --p.life > 0 && p.y < H + 20);
+    for (const p of confetti) {
+      p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += .2;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-4, -2, 8, 4 * Math.abs(Math.sin(p.a)) + 1); cx.restore();
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  // تفاعل اللمس
+  addEventListener("pointerdown", e => {
+    ready();
+    const el = e.target.closest("button, .mode-card, .avatar-pick");
+    if (!el || el.disabled) return;
+    tone(660, 0, .07, .03);
+    if (navigator.vibrate) navigator.vibrate(12);
+    if (!calm) { const r = document.createElement("span"); r.className = "lux-ripple"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; document.body.appendChild(r); setTimeout(() => r.remove(), 650); }
+  }, true);
+  document.querySelectorAll(".mode-grid-6, .avatar-row").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+
+  // أصوات جماعية: انتقال الشاشة ودخول وخروج اللاعبين
+  const original = showScreen;
+  let current = "home";
+  showScreen = name => { original(name); if (name !== current) { current = name; SOUNDS.screen(); } };
+  let count = 0;
+  setInterval(() => {
+    const n = (state.players || []).length;
+    if (count && n > count) { SOUNDS.join(); burst(30); } else if (n && n < count) SOUNDS.leave();
+    count = n;
+  }, 600);
+
+  // زر كتم المؤثرات
+  const btn = document.createElement("button");
+  btn.className = "icon-btn"; btn.textContent = "🔔 المؤثرات";
+  btn.onclick = () => { muted = !muted; btn.textContent = muted ? "🔕 مكتومة" : "🔔 المؤثرات"; };
+  document.getElementById("btn-audio").after(btn);
+})();
+</script>
+<!-- ===== التصميم الجديد: شخصيات مرسومة وبطاقات ===== -->
+<style>
+body{background:radial-gradient(circle at 50% -10%,#3b2a6e,transparent 55%),linear-gradient(170deg,#141033,#07060f)!important}
+.card{border-radius:30px!important;border:1px solid #ffffff22!important;background:linear-gradient(180deg,#211c45ee,#100d25f5)!important}
+.header{padding:14px 0!important}.logo{font-size:2.2rem!important}
+.btn{border-radius:999px!important}.btn-gold{box-shadow:0 5px 0 var(--gold-deep),0 14px 28px #0007!important}.btn-gold:active{translate:0 4px}
+.avatar-row{display:grid!important;grid-template-columns:repeat(3,1fr)}
+.avatar-pick{width:100%!important;height:auto!important;aspect-ratio:1;font-size:0!important;border-radius:22px!important;background-size:cover!important;border:3px solid #ffffff22!important}
+.avatar-pick.active{border-color:var(--gold-light)!important;box-shadow:0 0 22px var(--gold-border)!important}
+.mode-grid-6 .mode-card{padding:0 0 10px!important;overflow:hidden;border-radius:18px!important;border:2px solid #ffffff26!important;background:#171333!important}
+.mode-grid-6 .mode-card.active{border-color:var(--gold-light)!important;scale:1.03}
+.mode-card .mode-emoji{position:relative;height:104px;margin:0 0 8px!important;display:flex;align-items:flex-end;justify-content:center;font-size:0!important}
+.mode-card .mode-emoji img{height:100px}.mode-card .mode-emoji b{position:absolute;top:6px;right:8px;font-size:1.6rem;filter:drop-shadow(0 3px 4px #0008)}
+.av{display:inline-block;width:1.7em;height:1.7em;vertical-align:middle;border-radius:50%;background-size:cover;color:transparent;overflow:hidden;white-space:nowrap}
+.secret-box{position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:22px!important;border:3px solid var(--gold)!important;outline:1px solid var(--gold-light);outline-offset:-10px;background:linear-gradient(160deg,#2a2352,#120e28)!important;box-shadow:0 18px 40px #000a}
+.secret-emoji{font-size:4.6rem!important}
+.lux-back{position:absolute;inset:0;z-index:3;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;cursor:pointer;background:repeating-linear-gradient(45deg,#7a1f3d 0 12px,#8f2a4b 12px 24px);border:8px solid #f6e08b;transition:transform .6s,opacity .6s;backface-visibility:hidden}
+.lux-back span{background:#0009;padding:10px 18px;border-radius:999px}
+.lux-back.open{transform:rotateY(180deg);opacity:0;pointer-events:none}
+</style>
+<script>
+(() => {
+  const svg = inner => "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + inner + "</svg>");
+  const bg = c => `<rect width="100" height="100" fill="${c}"/><circle cx="50" cy="46" r="38" fill="#fff" opacity=".14"/>`;
+  const eyes = (y = 46) => `<g fill="#2b1a12"><circle cx="40" cy="${y}" r="3.6"/><circle cx="60" cy="${y}" r="3.6"/></g><g fill="#fff"><circle cx="41" cy="${y - 1}" r="1.2"/><circle cx="61" cy="${y - 1}" r="1.2"/></g>`;
+  const smile = y => `<path d="M41 ${y}q9 8 18 0" stroke="#7a2e22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const human = `<path d="M18 100q4-30 32-30t32 30z" fill="#fff"/><path d="M50 72v16" stroke="#c9a13b" stroke-width="3"/><ellipse cx="50" cy="48" rx="24" ry="26" fill="#d9a06b"/>`;
+  const ART = {
+    "😎": bg("#1f8a9e") + human + '<path d="M25 36q25-30 50 0z" fill="#7a1f3d"/><g fill="#111"><rect x="30" y="41" width="17" height="11" rx="5"/><rect x="53" y="41" width="17" height="11" rx="5"/></g><path d="M47 45h6" stroke="#111" stroke-width="3"/>' + smile(60),
+    "🤠": bg("#c46b2d") + human + '<ellipse cx="50" cy="31" rx="38" ry="8" fill="#6b4226"/><path d="M32 31q2-24 18-19 16-5 18 19z" fill="#8a5a32"/>' + eyes() + '<path d="M36 58q14-8 28 0-14 9-28 0z" fill="#4a2c18"/>',
+    "🦁": bg("#5a3ea6") + '<circle cx="50" cy="50" r="38" fill="#a85a18"/><circle cx="26" cy="24" r="10" fill="#e8a33a"/><circle cx="74" cy="24" r="10" fill="#e8a33a"/><circle cx="50" cy="52" r="28" fill="#f2b84b"/>' + eyes() + '<ellipse cx="50" cy="65" rx="15" ry="11" fill="#fce3b0"/><path d="M43 58h14l-7 7z" fill="#5a2d14"/>' + smile(68),
+    "☕": bg("#8e2f45") + '<path d="M34 92q-10-24 8-40l-4-14h24l-4 14q18 16 8 40z" fill="#e6b84a"/><path d="M62 52q30-16 26-32-8 18-30 20" fill="#e6b84a"/><path d="M36 54q-22 2-14 26" stroke="#e6b84a" stroke-width="6" fill="none"/><path d="M38 38q12-24 24 0z" fill="#c9902a"/><circle cx="50" cy="18" r="4" fill="#c9902a"/>' + eyes(66) + smile(76),
+    "🦅": bg("#2b6cb0") + '<path d="M14 100q6-36 36-36t36 36z" fill="#4a2f1c"/><circle cx="50" cy="46" r="28" fill="#8a5a32"/><ellipse cx="50" cy="55" rx="17" ry="14" fill="#f4e4c4"/>' + eyes(42) + '<path d="M31 33l16 6M69 33l-16 6" stroke="#2b1a12" stroke-width="3"/><path d="M42 50h16q0 16-10 20 3-10-6-20z" fill="#f2b21f"/>',
+    "🎭": bg("#14806a") + '<path d="M20 22q30-12 60 0 2 52-30 66-32-14-30-66z" fill="#fdf3e0"/><path d="M28 40q10-10 18 0-9 7-18 0zM54 40q8-10 18 0-9 7-18 0z" fill="#2b1a12"/><path d="M34 60q16 22 32 0-16 8-32 0z" fill="#b3202a"/>',
+    "🤖": bg("#475569") + '<path d="M22 100q2-26 28-26t28 26z" fill="#94a3b8"/><rect x="24" y="26" width="52" height="46" rx="14" fill="#cbd5e1"/><path d="M50 26V12" stroke="#cbd5e1" stroke-width="4"/><circle cx="50" cy="11" r="5" fill="#ff4d57"/><g fill="#22d3ee"><circle cx="38" cy="46" r="7"/><circle cx="62" cy="46" r="7"/></g><rect x="38" y="60" width="24" height="5" rx="2" fill="#334155"/>'
+  };
+  const URLS = Object.fromEntries(Object.entries(ART).map(([k, v]) => [k, svg(v)]));
+  const paint = (el, k) => el.style.backgroundImage = `url("${URLS[k]}")`;
+  document.querySelectorAll(".avatar-pick").forEach(el => URLS[el.dataset.avatar] && paint(el, el.dataset.avatar));
+
+  const MODES = { painter: ["🎭", "🎨"], ffa: ["🦁", "⚡"], mafia: ["🎭", "🩸"], barra: ["😎", "🤔"], fruits: ["🤠", "🍌"], xo: ["🤖", "❌"], feud: ["☕", "🎤"], chars: ["🦅", "❓"] };
+  document.querySelectorAll(".mode-card[data-mode]").forEach(c => {
+    const m = MODES[c.dataset.mode], box = c.querySelector(".mode-emoji");
+    if (m && box) box.innerHTML = `<img alt="" src="${URLS[m[0]]}" style="width:100%;height:104px;object-fit:cover"><b>${m[1]}</b>`;
+  });
+
+  // استبدال الإيموجي بالشخصيات في القوائم
+  const RE = new RegExp("(" + Object.keys(URLS).join("|") + ")", "u");
+  function swap(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    if (root.nodeType === 3) list.push(root); else while (w.nextNode()) list.push(w.currentNode);
+    for (const n of list) {
+      const p = n.parentElement;
+      if (!p || !RE.test(n.nodeValue) || p.closest("script,style,option,select,textarea,.av,.avatar-pick,.mode-emoji,.hero-emoji,.secret-emoji")) continue;
+      const f = document.createDocumentFragment();
+      n.nodeValue.split(RE).forEach(part => {
+        if (!URLS[part]) return f.append(part);
+        const s = document.createElement("span"); s.className = "av"; s.textContent = part; paint(s, part); f.append(s);
+      });
+      n.replaceWith(f);
+    }
+  }
+  swap(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(swap))).observe(document.body, { childList: true, subtree: true });
+
+  // بطاقات الأدوار: مقلوبة حتى تضغط عليها
+  const roles = ["role", "mafia-role", "barra-role"];
+  const cover = name => {
+    const box = document.querySelector("#screen-" + name + " .secret-box");
+    if (!box) return;
+    box.querySelector(".lux-back")?.remove();
+    const b = document.createElement("div"); b.className = "lux-back"; b.innerHTML = "<span>اضغط لكشف بطاقتك</span>";
+    b.onclick = () => { b.classList.add("open"); playSfx("click"); };
+    box.appendChild(b);
+  };
+  const prev = showScreen;
+  let last = "";
+  showScreen = name => { prev(name); if (name !== last && roles.includes(name)) cover(name); last = name; };
+
+  if (typeof Peer === "undefined") document.getElementById("home-status").textContent = "تعذر تحميل مكتبة اللعب الجماعي. افتح الملف في كروم أو سفاري مع إنترنت.";
+})();
+</script>
+<style>
+html{scroll-behavior:smooth}
+button,.mode-card,.avatar-pick,.vote-item{touch-action:manipulation}
+.card,.home-tabs,.badge-gulf,.icon-btn{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body::before,body::after{display:none}
+.mode-card,.avatar-pick,.btn{transition:transform .12s ease,border-color .12s ease!important}
+.mode-card:active,.avatar-pick:active,.btn:active{transform:scale(.96)}
+</style>
+<script>
+(() => {
+  const say = m => { const e = document.getElementById("home-status"); if (e) { e.textContent = m; e.scrollIntoView({ block: "center" }); } };
+  // النسخ قد يكون ممنوعاً داخل المعاينة
+  if (navigator.clipboard) {
+    const copy = navigator.clipboard.writeText.bind(navigator.clipboard);
+    try { navigator.clipboard.writeText = t => copy(t).catch(() => prompt("انسخ الرابط:", t)); } catch (e) {}
+  }
+  // لو ما تحمّلت مكتبة اللعب الجماعي: رسالة واضحة بدل الخطأ
+  if (typeof window.Peer === "undefined") {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js"; s.crossOrigin = "anonymous";
+    s.onload = () => say("");
+    s.onerror = () => say("تعذر الاتصال. افتح الملف في كروم أو سفاري مع إنترنت.");
+    document.head.appendChild(s);
+    addEventListener("error", e => { if (/Peer/.test(e.message)) { e.preventDefault(); say("مكتبة اللعب الجماعي ما تحمّلت، تأكد من الإنترنت."); } });
+  }
+  // تنقل سلس: كل شاشة جديدة تبدأ من الأعلى
+  const prev = showScreen; let last = "home";
+  showScreen = n => { prev(n); if (n !== last) { last = n; scrollTo({ top: 0, behavior: "smooth" }); } };
+})();
+</script>
+<!-- ===== المقدّم: ترحيب ورسائل وأصوات لكل مشهد ===== -->
+<style>
+#lux-intro{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#3b2a6e,#07060f 70%);color:#f6e08b;text-align:center;transition:opacity .45s}
+#lux-intro.out{opacity:0;pointer-events:none}
+#lux-intro .row2{display:flex;gap:8px;flex:none}
+#lux-intro i{width:72px;height:72px;border-radius:22px;background-size:cover;border:3px solid #f6e08b;animation:hop 1.2s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-14px)}}
+#lux-intro h1{margin:0;font-size:2.4rem}#lux-intro p{margin:0;color:#fff;opacity:.85}
+#lux-intro button{border:0;border-radius:999px;padding:15px 44px;font:900 1.1rem inherit;background:#f6e08b;color:#1a1433}
+#lux-host{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:450px;margin:auto;z-index:9990;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:20px;background:#fffdf5;color:#1a1433;font-weight:800;box-shadow:0 12px 30px #0009;pointer-events:none;transform:translateY(160%);visibility:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),visibility .35s}
+#lux-host.on{transform:none;visibility:visible}
+#lux-host i{flex:none;width:46px;height:46px;border-radius:50%;background-size:cover}
+</style>
+<script>
+(() => {
+  const art = e => document.querySelector(`.avatar-pick[data-avatar="${e}"]`)?.style.backgroundImage || "";
+  const intro = document.createElement("div");
+  intro.id = "lux-intro";
+  intro.innerHTML = '<div class="row2"></div><h1>مجلس الألعاب</h1><p>حيّاكم! القهوة جاهزة والتحدي بدأ</p><button>ادخل المجلس</button>';
+  ["😎", "🤠", "🦁", "🦅"].forEach((e, i) => { const x = document.createElement("i"); x.style.backgroundImage = art(e); x.style.animationDelay = i * .15 + "s"; intro.firstChild.appendChild(x); });
+  document.body.appendChild(intro);
+  intro.querySelector("button").onclick = () => { playSfx("win"); intro.classList.add("out"); setTimeout(() => intro.remove(), 500); };
+
+  const MSG = {
+    lobby: ["☕", "اجمعوا الربع، المجلس ما يحلى إلا بكم"],
+    role: ["🎭", "بطاقتك سرّية، لا يشوفها اللي جنبك"],
+    draw: ["😎", "ارسم بذكاء، ولا تفضح السالفة"],
+    vote: ["🦅", "دقّق زين قبل ما تصوّت"],
+    "ffa-countdown": ["🦁", "استعدوا يا أبطال!"],
+    "ffa-standings": ["🤠", "المنافسة حامية، مين يتصدّر؟"],
+    "mafia-role": ["🎭", "الليلة طويلة… اكشف دورك بهدوء"],
+    "mafia-night": ["🦅", "المدينة نايمة، والعيون مفتّحة"],
+    "mafia-report": ["🤠", "طلع الصبح، وعندنا أخبار"],
+    "barra-role": ["😎", "شوف بطاقتك، ولا تبيّن على وجهك"],
+    "barra-qa": ["☕", "اسأل بذكاء وجاوب بحذر"],
+    fruits: ["🤠", "سرعة يدك هي الفيصل"],
+    xo: ["🤖", "فكّر خطوتين قدّام"],
+    feud: ["🦁", "العائلة كلها على المسرح!"],
+    chars: ["🦅", "مين الشخصية؟ اسأل وخمّن"],
+    result: ["☕", "كفو والله! جولة تنحسب"]
+  };
+  const host = document.createElement("div");
+  host.id = "lux-host"; host.setAttribute("role", "status"); host.innerHTML = "<i></i><span></span>";
+  document.body.appendChild(host);
+  let timer, last = "home";
+  const prev = showScreen;
+  showScreen = name => {
+    prev(name);
+    if (name === last) return;
+    last = name; clearTimeout(timer); host.classList.remove("on");
+    const m = MSG[name];
+    if (!m) return;
+    host.firstChild.style.backgroundImage = art(m[0]);
+    host.lastChild.textContent = m[1];
+    host.classList.add("on");
+    timer = setTimeout(() => host.classList.remove("on"), 2600);
+    if (name === "result") playSfx("win");
+  };
+})();
+</script>
 </body>
 </html>
