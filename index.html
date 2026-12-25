@@ -1,3 +1,5 @@
+index.html
+100‎%‎
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -955,12 +957,25 @@
       touch-action: none;
     }
 
+
+    @media (max-width: 900px) {
+      .modal-backdrop, .splash-top-pill, .reaction-drawer, .float-toast, .install-banner, .card, .icon-btn, .badge-gulf, .home-tabs {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .hero-emoji, .btn-gold::after, .splash-avatar {
+        animation: none !important;
+      }
+    }
+
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#07090e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="مجلس الألعاب" />
+  <link rel="icon" type="image/jpeg" href="avatar1.jpg" />
   <link rel="apple-touch-icon" href="avatar1.jpg" />
 </head>
 <body>
@@ -2864,7 +2879,7 @@
     }
     function genCode() { return String(Math.floor(1000 + Math.random() * 9000)); }
     function getShareUrl() { const u = new URL(window.location.href); u.searchParams.set("room", roomCode); return u.toString(); }
-    function renderQR() { const el = $("qrcode"); el.innerHTML = ""; if (typeof QRCode !== "undefined") new QRCode(el, { text: getShareUrl(), width: 150, height: 150 }); }
+    function renderQR() { const wrap = $("qr-container"); const el = $("qrcode"); if (!wrap || wrap.classList.contains("hidden") || !el) return; el.innerHTML = ""; if (typeof QRCode !== "undefined") new QRCode(el, { text: getShareUrl(), width: 150, height: 150 }); }
     function broadcast(m) { if (isHost) Object.values(clientConns).forEach(c => { if (c && c.open) c.send(m); }); }
     function sendToHost(m) { if (hostConn && hostConn.open) hostConn.send(m); }
 
@@ -4202,7 +4217,7 @@
       $("btn-copy-link").textContent="تم النسخ ✓";
       setTimeout(()=>$("btn-copy-link").textContent="📋 نسخ الرابط",1500);
     };
-    $("btn-toggle-qr").onclick=()=>$("qr-container").classList.toggle("hidden");
+    $("btn-toggle-qr").onclick=()=>{ const wrap=$("qr-container"); wrap.classList.toggle("hidden"); if(!wrap.classList.contains("hidden")) renderQR(); };
 
     // Family Feud
     const FEUD_SECONDS = 90;
@@ -5282,6 +5297,30 @@
   
       window.__majlisReady = true;
 
+    (function bindMajlisDelegation() {
+      if (window.__majlisDelegationBound) return;
+      window.__majlisDelegationBound = true;
+      document.addEventListener("click", function(e) {
+        const av = e.target.closest && e.target.closest("#avatar-picker .avatar-pick");
+        if (av) {
+          document.querySelectorAll("#avatar-picker .avatar-pick").forEach(a => a.classList.remove("active"));
+          av.classList.add("active");
+          myAvatar = av.dataset.avatar || "avatar1.jpg";
+          return;
+        }
+        const mc = e.target.closest && e.target.closest("#screen-home .mode-card");
+        if (mc && mc.dataset.mode) {
+          document.querySelectorAll("#screen-home .mode-card").forEach(m => m.classList.remove("active"));
+          mc.classList.add("active");
+          selectedHomeMode = mc.dataset.mode;
+          const xoBox = $("home-xo-solo-box");
+          if (xoBox) xoBox.classList.toggle("hidden", selectedHomeMode !== "xo");
+          applyTheme();
+        }
+      }, false);
+    })();
+
+
     // === دعم التثبيت على سطح المكتب (الكمبيوتر) وأندرويد وآيفون + منع تعليق اللمس ===
     (function setupUniversalInstallAndAndroidGuard() {
       let deferredInstallPrompt = null;
@@ -5373,3 +5412,4 @@
 </script>
 </body>
 </html>
+جارٍ عرض index.html.
