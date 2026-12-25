@@ -1,4 +1,4 @@
-const CACHE_NAME = "majlis-games-v37";
+const CACHE_NAME = "majlis-games-v38";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
