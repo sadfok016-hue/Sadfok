@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>مجلس الألعاب | WAJDI ALMOOT</title>
+  <title>SadFoK | مجلس الألعاب</title>
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -1083,68 +1083,174 @@
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
+  
 
-
-    /* SADFOK ROYAL MAJLIS — stable visual redesign (CSS only) */
+    /* ===== SADFoK ROYAL EXPERIENCE : visual redesign layer ===== */
     :root {
-      --bg:#090a0b; --bg-2:#11110f;
-      --card:rgba(22,20,16,.88); --card-2:rgba(32,28,21,.94); --card-solid:#171510;
-      --gold:#c9a45a; --gold-light:#f0d79c; --gold-deep:#85632f;
-      --gold-soft:rgba(201,164,90,.13); --gold-border:rgba(201,164,90,.30);
-      --text:#f7f1e6; --muted:#b6aa96;
-      --radius-lg:25px; --radius-md:19px; --radius-sm:14px;
-      --shadow-lux:0 22px 58px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045);
+      --bg:#080907; --bg-2:#11120f; --gold:#c9a65b; --gold-light:#f3dfaa;
+      --gold-deep:#886b32; --gold-soft:rgba(201,166,91,.13);
+      --gold-border:rgba(201,166,91,.30); --text:#f7f2e8; --muted:#a9a18f;
+      --card:rgba(17,18,15,.88); --card-2:rgba(27,26,20,.92);
+      --shadow-lux:0 26px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.055);
     }
-    html,body { background-color:#090a0b; }
     body {
-      font-family:Tahoma,"Segoe UI",Arial,sans-serif;
-      background-image:linear-gradient(180deg,rgba(9,9,8,.82),rgba(8,9,9,.94)),url("majlis-bg.jpg");
-      background-position:center top;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+      background-color:#080907;
+      background-image:linear-gradient(180deg,rgba(5,7,6,.78),rgba(5,7,6,.94)),url("majlis-bg.jpg");
+      background-position:center; background-size:cover; background-attachment:fixed;
     }
-    .app { width:min(100%,1040px); max-width:1040px; gap:17px; padding: max(15px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) max(30px,env(safe-area-inset-bottom)) max(15px,env(safe-area-inset-left)); }
-    .topbar { position:sticky;top:7px;z-index:80;padding:10px 12px;border:1px solid rgba(201,164,90,.20);border-radius:19px;background:rgba(13,13,11,.82);box-shadow:0 12px 32px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px); }
-    .badge-gulf { background:rgba(201,164,90,.10);border-color:rgba(201,164,90,.26);color:var(--gold-light); }
-    .icon-btn { min-height:38px;border-radius:13px;border-color:rgba(255,255,255,.11);background:rgba(255,255,255,.045); }
-    .icon-btn:hover { border-color:var(--gold-border);background:var(--gold-soft); }
-    .header { position:relative;overflow:hidden;isolation:isolate;padding:30px 20px 27px;border:1px solid rgba(201,164,90,.24);border-radius:27px;background:linear-gradient(135deg,rgba(38,31,20,.91),rgba(13,14,12,.91) 58%,rgba(29,23,15,.91));box-shadow:var(--shadow-lux); }
-    .header::before { content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(45deg,transparent 47%,rgba(201,164,90,.32) 50%,transparent 53%),linear-gradient(-45deg,transparent 47%,rgba(201,164,90,.22) 50%,transparent 53%);background-size:32px 32px;mask-image:linear-gradient(90deg,transparent,#000 50%,transparent); }
-    .header::after { content:"صَـدْفُـوك";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font-size:clamp(4rem,16vw,8rem);font-weight:900;color:rgba(240,215,156,.045); }
-    .logo { font-size:clamp(2rem,6vw,2.8rem);letter-spacing:0;text-shadow:0 8px 30px rgba(201,164,90,.16); }
-    .subtitle { max-width:760px;margin:10px auto 0;color:#c5b9a4;line-height:1.9; }
-    .home-tabs { padding:6px;gap:7px;border-radius:17px;background:rgba(15,14,12,.82);border-color:rgba(201,164,90,.18); }
-    .tab-btn { min-height:46px;border-radius:13px; }
-    .tab-btn.active { background:linear-gradient(135deg,rgba(201,164,90,.20),rgba(201,164,90,.06));border-color:rgba(201,164,90,.34); }
-    .card { padding:clamp(16px,3vw,25px);border-radius:24px;border-color:rgba(201,164,90,.20);background:linear-gradient(145deg,rgba(25,23,18,.95),rgba(13,14,12,.94));box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.035); }
-    .mode-grid-6 { gap:12px; }
-    .mode-card { min-height:125px;padding:16px 11px;border-radius:19px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.10);transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease; }
-    .mode-card::after { content:"";position:absolute;inset:auto 17% 0;height:1px;background:linear-gradient(90deg,transparent,rgba(240,215,156,.7),transparent);opacity:0;transition:opacity .2s ease; }
-    .mode-card:hover { transform:translateY(-3px);border-color:rgba(201,164,90,.48);background:linear-gradient(145deg,rgba(201,164,90,.13),rgba(255,255,255,.025)); }
-    .mode-card:hover::after,.mode-card.active::after { opacity:1; }
-    .mode-card.active { border-color:rgba(240,215,156,.72);background:linear-gradient(145deg,rgba(201,164,90,.19),rgba(201,164,90,.045));box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07); }
-    .mode-emoji { font-size:1.9rem;margin-bottom:8px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.28)); }
-    .mode-title { color:#f0d79c;line-height:1.5; }
-    .mode-desc { color:#b7ad9d;line-height:1.5; }
-    .btn { border-radius:14px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
-    .btn:active,.icon-btn:active,.tab-btn:active { transform:scale(.98); }
-    .btn-gold,.splash-btn { background:linear-gradient(135deg,#f1dba7 0%,#c9a45a 54%,#98713a 100%);border:1px solid rgba(255,235,190,.68);color:#17130c;box-shadow:0 10px 25px rgba(156,119,55,.22),inset 0 1px 0 rgba(255,255,255,.52); }
-    .btn-outline { border-color:rgba(201,164,90,.34); }
-    .install-banner { border-color:rgba(201,164,90,.22);background:rgba(20,19,16,.84);border-radius:17px; }
-    .room-card,.player-item,.friend-card,.profile-card,.stat-card { border-color:rgba(201,164,90,.19); }
-    .modal-card { border:1px solid rgba(201,164,90,.28);background:linear-gradient(145deg,#211d15,#11110f);box-shadow:0 25px 80px rgba(0,0,0,.55); }
-    #screen-splash { background:radial-gradient(ellipse at 50% 24%,rgba(201,164,90,.22),transparent 44%),linear-gradient(180deg,rgba(9,10,10,.60),rgba(8,9,9,.92)),url("majlis-bg.jpg") center/cover no-repeat; }
-    #screen-splash::before { content:"";position:absolute;inset:17px;border:1px solid rgba(201,164,90,.26);border-radius:26px;pointer-events:none; }
-    .splash-top-pill { background:rgba(13,13,11,.68);border-color:rgba(201,164,90,.34);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px); }
-    .splash-title { letter-spacing:0;filter:drop-shadow(0 10px 28px rgba(201,164,90,.22)); }
-    .splash-sub { color:#d5c8b1; }
-    .splash-btn { min-height:54px;border-radius:15px; }
-    input[type="text"],input[type="password"],select,textarea { border-radius:13px; }
-    input:focus,select:focus,textarea:focus { border-color:rgba(201,164,90,.68)!important;box-shadow:0 0 0 3px rgba(201,164,90,.10); }
-    ::selection { background:rgba(201,164,90,.34);color:#fff; }
-    :focus-visible { outline:2px solid var(--gold-light);outline-offset:3px; }
-    @media (min-width:680px) { .app{gap:19px}.mode-grid-6{grid-template-columns:repeat(3,minmax(0,1fr))}.header{padding:35px 25px 31px} }
-    @media (min-width:980px) { .mode-grid-6{grid-template-columns:repeat(4,minmax(0,1fr))} }
-    @media (max-width:520px) { .app{padding-left:12px;padding-right:12px;gap:13px}.topbar{top:4px;padding:8px}.topbar-left,.topbar-right{gap:5px}.icon-btn{padding:7px 9px;font-size:.73rem}.header{padding:23px 13px;border-radius:22px}.mode-grid-6{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mode-card{min-height:112px;padding:13px 8px}.mode-title{font-size:.86rem}.mode-desc{font-size:.72rem} }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} }
+    body::before { background:radial-gradient(circle,rgba(201,166,91,.22),transparent 70%); opacity:.34; }
+    body::after { background:radial-gradient(circle,rgba(118,91,47,.18),transparent 70%); opacity:.28; }
+    .app { max-width:1180px; gap:18px; padding:clamp(14px,2.5vw,28px); }
+    .topbar {
+      padding:11px 14px; border:1px solid rgba(201,166,91,.19); border-radius:20px;
+      background:rgba(10,11,9,.72); backdrop-filter:blur(18px); box-shadow:0 12px 34px rgba(0,0,0,.22);
+    }
+    .badge-gulf { background:linear-gradient(135deg,rgba(201,166,91,.18),rgba(255,255,255,.025)); color:#f0dca9; border-color:rgba(201,166,91,.36); }
+    .icon-btn { border-radius:13px; padding:9px 13px; background:rgba(255,255,255,.045); border-color:rgba(255,255,255,.11); }
+    .header {
+      position:relative; overflow:hidden; padding:26px 20px 24px; border-radius:26px;
+      border:1px solid rgba(201,166,91,.20);
+      background:linear-gradient(110deg,rgba(201,166,91,.09),transparent 42%),linear-gradient(145deg,rgba(22,22,17,.94),rgba(8,10,8,.78));
+      box-shadow:var(--shadow-lux);
+    }
+    .header::before { content:"✦"; position:absolute; left:7%; top:8%; color:rgba(243,223,170,.22); font-size:4rem; }
+    .header::after { content:"S A D F O K"; position:absolute; left:22px; bottom:10px; color:rgba(243,223,170,.075); font-size:clamp(1.3rem,4vw,2.7rem); font-weight:1000; letter-spacing:.18em; direction:ltr; }
+    .hero-emoji { font-size:2.1rem; filter:drop-shadow(0 8px 18px rgba(201,166,91,.3)); }
+    .logo { font-size:clamp(1.9rem,5vw,2.65rem); letter-spacing:.01em; }
+    .subtitle { max-width:720px; margin:9px auto 0; color:#b8b09e; font-size:.9rem; }
+    .home-tabs { padding:6px; border-radius:17px; background:rgba(10,11,9,.76); border-color:rgba(201,166,91,.16); }
+    .tab-btn { border-radius:12px; padding:13px 10px; }
+    .tab-btn.active { background:linear-gradient(135deg,rgba(201,166,91,.22),rgba(255,255,255,.035)); }
+    .card {
+      border:1px solid rgba(201,166,91,.22); border-radius:25px; padding:clamp(16px,2.2vw,25px);
+      background:linear-gradient(145deg,rgba(20,21,17,.96),rgba(9,11,9,.94));
+      box-shadow:0 25px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .home-layout { display:grid; grid-template-columns:minmax(260px,.78fr) minmax(0,1.42fr); grid-template-areas:"profile games" "room games"; gap:16px; align-items:start; }
+    .home-profile-panel { grid-area:profile; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,.075); background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
+    .home-game-panel { grid-area:games; padding:18px; border-radius:20px; border:1px solid rgba(201,166,91,.16); background:linear-gradient(145deg,rgba(201,166,91,.055),rgba(255,255,255,.012)); }
+    .home-room-panel { grid-area:room; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,.075); background:rgba(255,255,255,.022); }
+    .panel-eyebrow { display:flex; align-items:center; gap:9px; margin-bottom:13px; color:var(--gold-light); font-size:.72rem; font-weight:900; letter-spacing:.09em; }
+    .panel-eyebrow::before { content:""; width:22px; height:1px; background:var(--gold); box-shadow:0 0 10px var(--gold); }
+    #screen-home label { color:#c7bdab; font-size:.83rem; }
+    #player-name,#room-code-input,#screen-home select { background:rgba(4,6,5,.72); border-color:rgba(201,166,91,.18); border-radius:13px; padding:14px 15px; }
+    .avatar-row { justify-content:flex-start; gap:10px; }
+    .avatar-pick { width:54px; height:54px; border-color:rgba(255,255,255,.13); background:rgba(255,255,255,.04); }
+    .avatar-pick.active { width:60px; height:60px; border:2px solid #efd79c; box-shadow:0 0 0 4px rgba(201,166,91,.12),0 9px 24px rgba(0,0,0,.4); }
+    .mode-grid-6 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0 0; }
+    .mode-card {
+      --game-accent:#c9a65b; --game-glow:rgba(201,166,91,.17);
+      min-height:154px; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
+      align-items:flex-start; justify-content:flex-end; text-align:right; gap:5px; padding:15px;
+      border:1px solid rgba(255,255,255,.095); border-radius:19px;
+      background:linear-gradient(155deg,var(--game-glow),rgba(255,255,255,.025) 55%,rgba(0,0,0,.18));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.045); transform:translateZ(0);
+    }
+    .mode-card::before { content:""; position:absolute; inset:0; z-index:-2; opacity:.8; background:radial-gradient(circle at 18% 20%,var(--game-glow),transparent 54%); }
+    .mode-card::after { content:""; position:absolute; z-index:-1; width:120px; height:120px; left:-34px; top:-42px; border-radius:50%; border:1px solid color-mix(in srgb,var(--game-accent) 26%,transparent); box-shadow:0 0 0 14px color-mix(in srgb,var(--game-accent) 5%,transparent),0 0 0 30px color-mix(in srgb,var(--game-accent) 3%,transparent); }
+    .mode-card:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--game-accent) 65%,transparent); box-shadow:0 17px 32px rgba(0,0,0,.28),0 0 25px var(--game-glow); }
+    .mode-card:active { transform:scale(.975); }
+    .mode-card.active { border:1px solid var(--game-accent); background:linear-gradient(145deg,var(--game-glow),rgba(255,255,255,.035)); box-shadow:0 0 0 2px color-mix(in srgb,var(--game-accent) 15%,transparent),0 14px 28px rgba(0,0,0,.3); }
+    .mode-emoji { font-size:2.35rem; line-height:1; margin:0 0 auto; filter:drop-shadow(0 8px 13px var(--game-glow)); }
+    .mode-title { color:#f4e7c9; font-size:.88rem; line-height:1.35; position:relative; z-index:1; }
+    .mode-desc { color:#aaa394; font-size:.71rem; position:relative; z-index:1; }
+    .mode-card[data-mode="painter"] { --game-accent:#d6a34b; --game-glow:rgba(214,163,75,.2); }
+    .mode-card[data-mode="ffa"] { --game-accent:#59c7e8; --game-glow:rgba(89,199,232,.19); }
+    .mode-card[data-mode="mafia"] { --game-accent:#d85b61; --game-glow:rgba(216,91,97,.2); }
+    .mode-card[data-mode="barra"] { --game-accent:#5bc9a2; --game-glow:rgba(91,201,162,.18); }
+    .mode-card[data-mode="fruits"] { --game-accent:#e5a65b; --game-glow:rgba(229,166,91,.2); }
+    .mode-card[data-mode="xo"] { --game-accent:#a88be8; --game-glow:rgba(168,139,232,.2); }
+    .mode-card[data-mode="feud"] { --game-accent:#e6c35f; --game-glow:rgba(230,195,95,.19); }
+    .mode-card[data-mode="chars"] { --game-accent:#9d9fe9; --game-glow:rgba(157,159,233,.2); }
+    .mode-card[data-mode="contexto"] { --game-accent:#60c7a2; --game-glow:rgba(96,199,162,.19); }
+    .mode-card[data-mode="auction"] { --game-accent:#d6ad67; --game-glow:rgba(214,173,103,.2); }
+    .privacy-row { gap:9px; }
+    .privacy-btn { border-radius:13px; padding:13px 8px; background:rgba(255,255,255,.035); }
+    .privacy-btn.active { background:rgba(201,166,91,.13); border-color:rgba(243,223,170,.62); color:#f3dfaa; }
+    .btn { border-radius:14px; min-height:46px; font-weight:900; letter-spacing:.01em; }
+    .btn-gold { background:linear-gradient(135deg,#f0d99d,#c6a257 58%,#8e6b2e); color:#17140d; border:1px solid rgba(255,240,196,.72); box-shadow:0 10px 25px rgba(167,128,55,.22),inset 0 1px 0 rgba(255,255,255,.55); }
+    .btn-outline { border-color:rgba(201,166,91,.32); background:rgba(255,255,255,.035); }
+    .divider { color:#9e957f; }
+    .install-banner { border-radius:18px; border-color:rgba(201,166,91,.22); background:rgba(15,16,12,.84); }
+    .footer-sig { border-color:rgba(201,166,91,.17); }
+
+    /* Cinematic welcome / majlis doors */
+    #screen-splash {
+      isolation:isolate; color:#f8f1df;
+      background:linear-gradient(180deg,rgba(4,6,5,.58),rgba(4,6,5,.88)),url("majlis-bg.jpg") center/cover no-repeat,
+        radial-gradient(circle at 50% 25%,#544323,#080907 72%);
+      transition:opacity .72s ease,transform .72s ease;
+    }
+    #screen-splash::before,#screen-splash::after {
+      content:""; position:absolute; z-index:0; top:0; bottom:0; width:50.5%;
+      background:linear-gradient(90deg,rgba(5,7,6,.97),rgba(15,16,12,.88)),repeating-linear-gradient(45deg,transparent 0 18px,rgba(201,166,91,.035) 18px 19px);
+      border-color:rgba(201,166,91,.24); border-style:solid; box-shadow:inset 0 0 55px rgba(0,0,0,.6);
+      transition:transform .82s cubic-bezier(.76,0,.24,1),opacity .55s ease;
+    }
+    #screen-splash::before { right:0; border-width:0 1px 0 0; transform-origin:right center; }
+    #screen-splash::after { left:0; border-width:0 0 0 1px; transform-origin:left center; }
+    #screen-splash.leaving::before { transform:perspective(900px) rotateY(-72deg) translateX(12%); opacity:.25; }
+    #screen-splash.leaving::after { transform:perspective(900px) rotateY(72deg) translateX(-12%); opacity:.25; }
+    .splash-content { position:relative; z-index:2; width:min(100%,620px); display:flex; flex-direction:column; align-items:center; padding:22px 20px; animation:splashRise 1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes splashRise { from{opacity:0;transform:translateY(24px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .splash-top-pill { display:flex; align-items:center; gap:9px; margin-bottom:20px; padding:8px 17px; border:1px solid rgba(225,194,127,.42); background:rgba(10,11,8,.62); color:#f2dfb2; font-size:.78rem; letter-spacing:.04em; }
+    .splash-live-dot { width:7px; height:7px; border-radius:50%; background:#75c69b; box-shadow:0 0 12px #75c69b; }
+    .splash-emblem { width:76px; height:76px; display:grid; place-items:center; position:relative; margin:0 0 12px; border:1px solid rgba(231,199,133,.72); border-radius:23px; transform:rotate(45deg); background:linear-gradient(145deg,rgba(207,171,98,.24),rgba(9,10,8,.7)); box-shadow:0 0 45px rgba(201,166,91,.16),inset 0 0 24px rgba(201,166,91,.12); }
+    .splash-emblem span { transform:rotate(-45deg); color:#f4dfa9; font-size:2.2rem; font-weight:1000; }
+    .splash-emblem i { position:absolute; left:-12px; top:-12px; color:#f4dfa9; font-style:normal; transform:rotate(-45deg); }
+    .splash-kicker { color:rgba(239,219,175,.72); font-size:.65rem; font-weight:800; letter-spacing:.32em; direction:ltr; margin:8px 0 4px; }
+    .splash-title { font-size:clamp(3.2rem,13vw,5.3rem); line-height:1; letter-spacing:.12em; margin:0; direction:ltr; background:linear-gradient(180deg,#fff8df 0%,#e8c77f 48%,#9e793d 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 12px 30px rgba(201,166,91,.25)); }
+    .splash-arabic-title { color:#f3e5c5; font-size:1.12rem; font-weight:900; margin-top:8px; letter-spacing:.12em; }
+    .splash-sub { color:#d0c6b1; font-size:clamp(.86rem,3vw,1rem); line-height:1.9; max-width:430px; margin:10px 0 18px; }
+    .splash-avatars { margin:2px 0 15px; gap:9px; }
+    .splash-avatar { width:48px; height:48px; border:1.5px solid rgba(232,203,145,.78); box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(201,166,91,.12); }
+    .splash-amenities { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; color:#c8b995; font-size:.68rem; margin:0 0 23px; }
+    .splash-amenities b { width:3px; height:3px; border-radius:50%; background:#c9a65b; }
+    .splash-btn { display:flex; align-items:center; justify-content:center; gap:28px; width:min(100%,310px); padding:15px 22px; border:1px solid #f6e6bd; border-radius:14px; background:linear-gradient(115deg,#f1dfb0,#c5a15a 58%,#94713b); color:#1b170f; box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 35px rgba(201,166,91,.2),inset 0 1px 0 #fff5d8; font-size:1rem; transition:transform .25s,box-shadow .25s; }
+    .splash-btn:hover { transform:translateY(-3px); box-shadow:0 20px 45px rgba(0,0,0,.45),0 0 45px rgba(201,166,91,.28); }
+    .splash-btn i { font-style:normal; font-size:1.2rem; }
+    .splash-footnote { color:rgba(224,211,183,.55); font-size:.68rem; margin-top:17px; }
+    .splash-door-handle { position:absolute; z-index:1; top:50%; width:7px; height:36px; border-radius:10px; background:linear-gradient(#f2dfad,#9d7739); box-shadow:0 0 15px rgba(201,166,91,.4); }
+    .splash-handle-right { right:calc(50% - 18px); }
+    .splash-handle-left { left:calc(50% - 18px); }
+    #screen-splash.leaving .splash-door-handle { opacity:0; transition:opacity .2s; }
+
+    @media (min-width:900px) {
+      .app { padding-top:24px; }
+      .topbar { order:0; }
+      .header { order:1; }
+      #home-tabs { order:2; }
+      #screen-home,#screen-rooms { order:3; }
+      .mode-grid-6 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:899px) {
+      .app { max-width:680px; }
+      .home-layout { display:flex; flex-direction:column; }
+      .home-profile-panel,.home-game-panel,.home-room-panel { width:100%; }
+      .home-game-panel { order:2; }
+      .home-profile-panel { order:1; }
+      .home-room-panel { order:3; }
+      .mode-grid-6 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .mode-card { min-height:142px; }
+    }
+    @media (max-width:420px) {
+      .app { padding-left:12px; padding-right:12px; gap:13px; }
+      .topbar { padding:9px; }
+      .topbar-right { gap:5px; }
+      .icon-btn { padding:8px 9px; font-size:.72rem; }
+      .header { padding:21px 12px; }
+      .mode-grid-6 { gap:9px; }
+      .mode-card { min-height:132px; padding:12px; }
+      .mode-emoji { font-size:2rem; }
+      .mode-title { font-size:.8rem; }
+      .mode-desc { font-size:.65rem; }
+      .splash-emblem { width:64px; height:64px; }
+      .splash-avatar { width:43px; height:43px; }
+      .splash-amenities { gap:7px; font-size:.61rem; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+    }
 
   </style>
   <link rel="manifest" href="manifest.json" />
@@ -1152,24 +1258,33 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="مجلس الألعاب" />
+  <meta name="apple-mobile-web-app-title" content="SadFoK" />
   <link rel="icon" type="image/jpeg" href="avatar1.jpg" />
   <link rel="apple-touch-icon" href="avatar1.jpg" />
 </head>
 <body>
-  <div id="screen-splash">
-    <div class="splash-top-pill">☕ مجلس الألعاب</div>
-    <div class="splash-avatars" style="max-width:440px; flex-wrap:wrap;">
-      <img src="avatar1.jpg" class="splash-avatar" alt="شخصية 1" onerror="this.style.display='none'" />
-      <img src="avatar2.jpg" class="splash-avatar" alt="شخصية 2" onerror="this.style.display='none'" />
-      <img src="avatar3.jpg" class="splash-avatar" alt="شخصية 3" onerror="this.style.display='none'" />
-      <img src="avatar4.jpg" class="splash-avatar" alt="شخصية 4" onerror="this.style.display='none'" />
-      <img src="girl_avatar1.jpg" class="splash-avatar" alt="بنت 1" onerror="this.style.display='none'" />
-      <img src="girl_avatar2.jpg" class="splash-avatar" alt="بنت 2" onerror="this.style.display='none'" />
+  <div id="screen-splash" aria-label="بوابة الدخول إلى مجلس صدفوك">
+    <div class="splash-content">
+      <div class="splash-top-pill"><span class="splash-live-dot"></span> مجلس صدفوك للألعاب</div>
+      <div class="splash-emblem"><span>ص</span><i>✦</i></div>
+      <div class="splash-kicker">THE ARABIAN GAME LOUNGE</div>
+      <h1 class="splash-title">SADFoK</h1>
+      <div class="splash-arabic-title">مجلس الألعاب</div>
+      <p class="splash-sub">حيّاكم الله… مكانكم محفوظ، والقهوة جاهزة والتحدّي ينتظركم.</p>
+      <div class="splash-avatars" style="max-width:440px; flex-wrap:wrap;">
+        <img src="avatar1.jpg" class="splash-avatar" alt="شخصية 1" onerror="this.style.display='none'" />
+        <img src="avatar2.jpg" class="splash-avatar" alt="شخصية 2" onerror="this.style.display='none'" />
+        <img src="avatar3.jpg" class="splash-avatar" alt="شخصية 3" onerror="this.style.display='none'" />
+        <img src="avatar4.jpg" class="splash-avatar" alt="شخصية 4" onerror="this.style.display='none'" />
+        <img src="girl_avatar1.jpg" class="splash-avatar" alt="بنت 1" onerror="this.style.display='none'" />
+        <img src="girl_avatar2.jpg" class="splash-avatar" alt="بنت 2" onerror="this.style.display='none'" />
+      </div>
+      <div class="splash-amenities"><span>✦ ألعاب جماعية</span><b></b><span>✦ تحديات مباشرة</span><b></b><span>✦ جمعة الأصدقاء</span></div>
+      <button id="btn-enter-majlis" class="splash-btn" type="button"><span>افتح أبواب المجلس</span><i>←</i></button>
+      <div class="splash-footnote">تجربة خليجية تجمعكم… وتحدّي ما ينسى</div>
     </div>
-    <h1 class="splash-title">مجلس الألعاب</h1>
-    <p class="splash-sub">حيّاكم! القهوة جاهزة والتحدي بدأ</p>
-    <button id="btn-enter-majlis" class="splash-btn" type="button">🚪 ادخل المجلس</button>
+    <div class="splash-door-handle splash-handle-right"></div>
+    <div class="splash-door-handle splash-handle-left"></div>
   </div>
 
   <div class="app">
@@ -1204,8 +1319,8 @@
 
     <div class="header">
       <div id="hero-emoji" class="hero-emoji">🎮🎨🕵️</div>
-      <h1 id="main-logo" class="logo">مجلس الألعاب</h1>
-      <p id="main-subtitle" class="subtitle">الرسّام • الكل ضد الكل • مافيا • برا السالفة • جمع الفواكه • XO • Family Feud • معرفة الشخصيات</p>
+      <h1 id="main-logo" class="logo">مجلس صدفوك</h1>
+      <p id="main-subtitle" class="subtitle">مجلس واحد، ألعاب كثيرة، وتحديات تجمع الأصدقاء — اختَر لعبتك وابدأ جلستك.</p>
     </div>
 
     <div id="home-tabs" class="home-tabs">
@@ -1213,11 +1328,13 @@
       <button id="tab-rooms" class="tab-btn" type="button">🟢 الغرف الحية</button>
     </div>
 
-    <div id="screen-home" class="card">
-      <label for="player-name">اسمك يا بطل</label>
-      <input type="text" id="player-name" placeholder="مثال: خالد / حمد / مريم" maxlength="16" />
+    <div id="screen-home" class="card home-layout">
+      <div class="home-profile-panel">
+      <div class="panel-eyebrow">ملف اللاعب</div>
+      <label for="player-name">كيف نناديك في المجلس؟</label>
+      <input type="text" id="player-name" placeholder="اكتب اسمك هنا…" maxlength="16" />
 
-      <label>اختر رمزك (الأفاتار)</label>
+      <label>اختر صورتك الرمزية</label>
       <div class="avatar-row" id="avatar-picker">
         <div class="avatar-pick active" data-avatar="avatar1.jpg"><img src="avatar1.jpg" alt="شخصية 1" onerror="this.parentElement.textContent='😎'" /></div>
         <div class="avatar-pick" data-avatar="avatar2.jpg"><img src="avatar2.jpg" alt="شخصية 2" onerror="this.parentElement.textContent='🤠'" /></div>
@@ -1226,8 +1343,11 @@
         <div class="avatar-pick" data-avatar="girl_avatar1.jpg"><img src="girl_avatar1.jpg" alt="بنت 1" onerror="this.parentElement.textContent='👩'" /></div>
         <div class="avatar-pick" data-avatar="girl_avatar2.jpg"><img src="girl_avatar2.jpg" alt="بنت 2" onerror="this.parentElement.textContent='👩‍🦱'" /></div>
       </div>
+      </div>
 
-      <label>اختر اللعبة</label>
+      <div class="home-game-panel">
+      <div class="panel-eyebrow">اختر مغامرتك</div>
+      <label class="game-section-label">أي لعبة على مزاجك اليوم؟</label>
       <div class="mode-grid-6">
         <div class="mode-card active" data-mode="painter"><div class="mode-emoji">🎨</div><div class="mode-title">الرسّام الدخيل</div><div class="mode-desc">ارسم واكشف الدخيل</div></div>
         <div class="mode-card" data-mode="ffa"><div class="mode-emoji">⚡</div><div class="mode-title">الكل ضد الكل</div><div class="mode-desc">أسرع جواب صح</div></div>
@@ -1250,7 +1370,10 @@
         </select>
         <button id="btn-xo-solo" class="btn btn-outline" type="button">🤖 العب مفرد ضد الكمبيوتر فوراً</button>
       </div>
+      </div>
 
+      <div class="home-room-panel">
+      <div class="panel-eyebrow">جهّز جلستك</div>
       <label>خصوصية الغرفة</label>
       <div class="privacy-row">
         <button id="priv-public" class="privacy-btn active" type="button">🌍 عامة (دخول مباشر)</button>
@@ -1263,6 +1386,7 @@
       <input type="text" id="room-code-input" placeholder="4821" inputmode="numeric" maxlength="4" style="direction:ltr; text-align:center; letter-spacing:5px; font-weight:900;" />
       <button id="btn-join" class="btn btn-outline">🚪 ادخل الغرفة</button>
       <div id="home-status" class="status"></div>
+      </div>
     </div>
 
     <div id="screen-rooms" class="card hidden">
@@ -4661,7 +4785,7 @@
         sp.classList.add("leaving");
         document.body.classList.remove("splash-locked");
         playWelcomeReaction();
-        setTimeout(() => sp.classList.add("hidden"), 480);
+        setTimeout(() => sp.classList.add("hidden"), 860);
       };
     }
 
@@ -5204,7 +5328,7 @@
           if (sp) {
             sp.classList.add("leaving");
             document.body.classList.remove("splash-locked");
-            setTimeout(function() { sp.classList.add("hidden"); }, 220);
+            setTimeout(function() { sp.classList.add("hidden"); }, 900);
           }
         });
       }
