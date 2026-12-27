@@ -1138,6 +1138,642 @@
     .avatar-vip-crown { position:absolute; top:-13px; left:50%; transform:translateX(-50%); font-size:1rem; z-index:4; filter:drop-shadow(0 2px 5px #000); }
     .profile-id-chip {display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.08);font-size:.78rem;color:#f6e08b;direction:ltr;user-select:text}
 
+
+    /* ============================================================
+       SadFoK Royal Redesign v48:
+       Per-Game Ambient Backgrounds, Home, Lobby, Animations,
+       & Contexto Central Vertical Column
+       ============================================================ */
+
+    /* --- Ambient per-game artwork backdrop --- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -24px;
+      z-index: -2;
+      pointer-events: none;
+      background-image: var(--active-bg-art, url('majlis-bg.jpg'));
+      background-size: cover;
+      background-position: center 22%;
+      filter: blur(22px) saturate(1.18) brightness(0.32);
+      transform: scale(1.08);
+      opacity: 0.92;
+      transition: background-image 0.55s ease, filter 0.55s ease, opacity 0.45s ease;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 10%, var(--active-bg-glow, rgba(212,175,55,0.16)), transparent 54%),
+        linear-gradient(180deg, rgba(6,7,11,0.52) 0%, rgba(7,8,12,0.82) 60%, rgba(5,6,9,0.96) 100%);
+      transition: background 0.5s ease;
+    }
+
+    body[data-bg-mode="painter"]  { --active-bg-art: url('cards/painter.webp');  --active-bg-glow: rgba(245,180,65,0.22); }
+    body[data-bg-mode="ffa"]      { --active-bg-art: url('cards/ffa.webp');      --active-bg-glow: rgba(56,189,248,0.24); }
+    body[data-bg-mode="mafia"]    { --active-bg-art: url('cards/mafia.webp');    --active-bg-glow: rgba(220,38,38,0.28); }
+    body[data-bg-mode="barra"]    { --active-bg-art: url('cards/barra.webp');    --active-bg-glow: rgba(16,185,129,0.22); }
+    body[data-bg-mode="fruits"]   { --active-bg-art: url('cards/fruits.webp');   --active-bg-glow: rgba(163,230,53,0.22); }
+    body[data-bg-mode="xo"]       { --active-bg-art: url('cards/xo.webp');       --active-bg-glow: rgba(129,140,248,0.24); }
+    body[data-bg-mode="feud"]     { --active-bg-art: url('cards/feud.webp');     --active-bg-glow: rgba(250,204,21,0.24); }
+    body[data-bg-mode="chars"]    { --active-bg-art: url('cards/chars.webp');    --active-bg-glow: rgba(217,119,6,0.24); }
+    body[data-bg-mode="contexto"] { --active-bg-art: url('cards/contexto.webp'); --active-bg-glow: rgba(45,212,191,0.24); }
+    body[data-bg-mode="auction"]  { --active-bg-art: url('cards/auction.webp');  --active-bg-glow: rgba(192,132,252,0.26); }
+
+    /* --- Smooth screen transitions & micro-animations --- */
+    @keyframes screenEnterRoyal {
+      from { opacity: 0; transform: translateY(14px) scale(0.988); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseGlowGold {
+      0%, 100% { box-shadow: 0 0 18px rgba(212,175,55,0.28), 0 0 0 1px rgba(243,213,139,0.45); }
+      50%      { box-shadow: 0 0 32px rgba(212,175,55,0.52), 0 0 0 2px rgba(243,213,139,0.85); }
+    }
+    .card.screen-enter {
+      animation: screenEnterRoyal 0.34s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    /* Glassy card surface tailored for dynamic game backdrops */
+    .card {
+      background: linear-gradient(165deg, rgba(19,17,22,0.82), rgba(10,10,14,0.9));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226,190,105,0.28);
+      box-shadow: 0 20px 52px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,238,195,0.1);
+    }
+
+    /* --- Enhanced Home Screen (#screen-home) --- */
+    #screen-home {
+      padding: 16px 14px 18px;
+    }
+    #screen-home .avatar-row {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(226,190,105,0.16);
+      border-radius: 16px;
+      padding: 10px 8px;
+      justify-content: center;
+      gap: 10px;
+    }
+    #screen-home .avatar-pick {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    #screen-home .avatar-pick:hover { transform: translateY(-2px) scale(1.04); }
+    #screen-home .avatar-pick.active {
+      transform: scale(1.08);
+      border-color: #f3d58b;
+      box-shadow: 0 0 16px rgba(212,175,55,0.55);
+    }
+    #screen-home .mode-card {
+      transition: transform 0.26s cubic-bezier(.2,.8,.2,1), border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    #screen-home .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(243,213,139,0.65);
+    }
+    #screen-home .mode-card.active::after {
+      background: linear-gradient(180deg, rgba(212,175,55,0.08) 0%, rgba(8,7,6,0.12) 28%, rgba(8,7,6,0.82) 70%, #090807 100%);
+    }
+    #screen-home .mode-card.active .mode-emoji {
+      border: 1px solid rgba(243,213,139,0.65);
+      box-shadow: 0 0 12px rgba(212,175,55,0.4);
+    }
+    .home-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 6px;
+    }
+    .home-section-label label { margin: 0; }
+    .home-selected-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212,175,55,0.14);
+      border: 1px solid rgba(212,175,55,0.4);
+      color: var(--gold-light);
+    }
+
+    /* --- Redesigned Room Lobby (#screen-lobby) --- */
+    #screen-lobby {
+      padding: 12px 12px 16px;
+    }
+    .lobby-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.13), rgba(14,13,18,0.86));
+      border: 1px solid rgba(226,190,105,0.34);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .lobby-topbar-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+    }
+    .lobby-topbar-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .lobby-code-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(243,213,139,0.4);
+      border-radius: 12px;
+      padding: 5px 10px;
+    }
+    .lobby-code-chip .code-value {
+      font-size: 1.32rem;
+      letter-spacing: 4px;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .lobby-code-label {
+      font-size: 0.65rem;
+      color: var(--muted);
+      display: block;
+    }
+    .lobby-topbar-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .lobby-icon-btn {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    /* Lobby tabs (Players / Settings) */
+    .lobby-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0,0,0,0.35);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid rgba(226,190,105,0.2);
+      margin-bottom: 10px;
+    }
+    .lobby-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .lobby-tab-btn.active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(212,175,55,0.12));
+      color: var(--gold-light);
+      box-shadow: inset 0 0 0 1px rgba(243,213,139,0.45);
+    }
+
+    .lobby-quick-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.79rem;
+      color: #efe2c0;
+      margin-bottom: 10px;
+    }
+
+    /* Players avatar grid inside lobby */
+    #screen-lobby .players-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 6px 0 12px;
+    }
+    #screen-lobby .player-item {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 8px 10px;
+      gap: 6px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(15,13,18,0.68));
+      border: 1px solid rgba(226,190,105,0.2);
+      animation: cardPopIn 0.26s ease both;
+      position: relative;
+    }
+    #screen-lobby .player-left {
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    #screen-lobby .player-avatar {
+      width: auto;
+      height: auto;
+      background: transparent;
+      border: none;
+    }
+    #screen-lobby .player-item .avatar-img {
+      width: 48px;
+      height: 48px;
+    }
+    @media (min-width: 560px) {
+      #screen-lobby .players-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Guest waiting banner with active game artwork */
+    .lobby-guest-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(226,190,105,0.22);
+      margin-bottom: 10px;
+    }
+    .lobby-guest-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(243,213,139,0.45);
+      flex-shrink: 0;
+    }
+    .lobby-guest-title { font-weight: 900; color: var(--gold-light); font-size: 0.9rem; }
+    .lobby-guest-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* Horizontal swipeable game carousel inside host settings */
+    #host-settings .lobby-mode-carousel {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    #host-settings .lobby-mode-carousel::-webkit-scrollbar { height: 5px; }
+    #host-settings .lobby-mode-carousel::-webkit-scrollbar-thumb {
+      background: rgba(212,175,55,0.35);
+      border-radius: 99px;
+    }
+    #host-settings .mode-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      flex: 0 0 112px;
+      min-height: 118px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-start;
+      text-align: right;
+      border-radius: 14px;
+      border: 1px solid rgba(226,190,105,0.28);
+      background: #100e0d;
+      scroll-snap-align: start;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    #host-settings .mode-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--game-art);
+      background-size: cover;
+      background-position: center 24%;
+      transition: transform 0.35s ease;
+    }
+    #host-settings .mode-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.82) 100%);
+    }
+    #host-settings .mode-card.active {
+      border: 1.5px solid #f3d58b;
+      box-shadow: 0 0 18px rgba(212,175,55,0.38);
+      transform: translateY(-2px);
+    }
+    #host-settings .mode-card.active::before { transform: scale(1.08); }
+    #host-settings .mode-card .mode-emoji {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 0.95rem !important;
+      padding: 3px 5px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.55);
+    }
+    #host-settings .mode-card .mode-title {
+      font-size: 0.76rem !important;
+      font-weight: 900;
+      color: #fff3cf;
+      text-shadow: 0 1px 6px #000;
+    }
+    #lobby-mode-painter  { --game-art: url('cards/painter.webp'); }
+    #lobby-mode-ffa      { --game-art: url('cards/ffa.webp'); }
+    #lobby-mode-mafia    { --game-art: url('cards/mafia.webp'); }
+    #lobby-mode-barra    { --game-art: url('cards/barra.webp'); }
+    #lobby-mode-fruits   { --game-art: url('cards/fruits.webp'); }
+    #lobby-mode-xo       { --game-art: url('cards/xo.webp'); }
+    #lobby-mode-feud     { --game-art: url('cards/feud.webp'); }
+    #lobby-mode-chars    { --game-art: url('cards/chars.webp'); }
+    #lobby-mode-contexto { --game-art: url('cards/contexto.webp'); }
+    #lobby-mode-auction  { --game-art: url('cards/auction.webp'); }
+
+    /* Bot controls: chips + stepper */
+    .bot-control-card {
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(226,190,105,0.2);
+      margin-bottom: 10px;
+    }
+    .iq-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .iq-chip {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.32);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .iq-chip.active {
+      border-color: #f3d58b;
+      background: rgba(212,175,55,0.22);
+      color: var(--gold-light);
+    }
+    .bot-stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bot-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.38);
+      border: 1px solid rgba(226,190,105,0.32);
+      border-radius: 999px;
+      padding: 4px 6px;
+    }
+    .bot-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(212,175,55,0.2);
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .bot-step-btn:active { transform: scale(0.92); }
+    .bot-step-val {
+      min-width: 58px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff2cf;
+    }
+
+    /* Collapsible rules details */
+    .rules-fold {
+      margin-top: 8px;
+      border-radius: 11px;
+      background: rgba(0,0,0,0.26);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 10px;
+    }
+    .rules-fold summary {
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      list-style: none;
+    }
+    .rules-fold summary::-webkit-details-marker { display: none; }
+    .rules-fold[open] summary { margin-bottom: 6px; }
+
+    /* Sticky bottom lobby action bar */
+    .lobby-sticky-bar {
+      position: sticky;
+      bottom: 8px;
+      z-index: 20;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 15px;
+      background: rgba(10,10,15,0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226,190,105,0.28);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    }
+    .lobby-sticky-bar .btn { margin-bottom: 0; }
+    .lobby-sticky-bar .status { margin-top: 4px; font-size: 0.8rem; }
+
+    /* --- Contexto (تقارب الكلمات) Central Vertical Column --- */
+    .ctx-column-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 4px 20px;
+      margin: 8px 0 12px;
+      max-height: 460px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .ctx-head-node {
+      position: relative;
+      z-index: 3;
+      min-width: 170px;
+      max-width: 86%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(212,175,55,0.26), rgba(14,16,24,0.95));
+      border: 2px solid #f3d58b;
+      color: #fff6da;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+      animation: pulseGlowGold 2.6s ease-in-out infinite;
+    }
+    .ctx-head-node.solved {
+      background: linear-gradient(135deg, #10b981, #d4af37);
+      color: #09120e;
+      border-color: #fff2b2;
+    }
+    .ctx-head-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+    .ctx-spine-list {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 18px;
+      padding-bottom: 8px;
+      min-height: 90px;
+    }
+    .ctx-spine-list::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      transform: translateX(-50%);
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f3d58b 0%, #2dd48f 22%, #f59f00 58%, #ff4d57 100%);
+      box-shadow: 0 0 12px rgba(212,175,55,0.35);
+      pointer-events: none;
+    }
+    .ctx-empty-hint {
+      position: relative;
+      z-index: 2;
+      margin: 18px auto 0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(10,12,18,0.88);
+      border: 1px dashed rgba(226,190,105,0.35);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    @keyframes ctxNodeIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .ctx-branch {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      animation: ctxNodeIn 0.28s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .ctx-branch.ctx-side-right { justify-content: flex-start; padding-right: 0; padding-left: 50%; }
+    .ctx-branch.ctx-side-left  { justify-content: flex-end;   padding-left: 0;  padding-right: 50%; }
+
+    .ctx-spine-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--ctx-c, #ffd43b);
+      border: 2px solid #0b0d13;
+      box-shadow: 0 0 10px var(--ctx-c, #ffd43b);
+      z-index: 3;
+    }
+    .ctx-branch::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 2px;
+      width: 16px;
+      background: var(--ctx-c, #ffd43b);
+      opacity: 0.85;
+      z-index: 1;
+    }
+    .ctx-branch.ctx-side-right::after { left: 50%; transform: translateY(-50%); }
+    .ctx-branch.ctx-side-left::after  { right: 50%; transform: translateY(-50%); }
+
+    .ctx-node-card {
+      position: relative;
+      z-index: 2;
+      width: calc(100% - 16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--ctx-bg, rgba(255,255,255,0.06)), rgba(10,11,16,0.92));
+      border: 1px solid var(--ctx-c, rgba(255,255,255,0.2));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.36);
+    }
+    .ctx-side-right .ctx-node-card { margin-left: 16px; margin-right: 0; }
+    .ctx-side-left  .ctx-node-card { margin-right: 16px; margin-left: 0; }
+
+    .ctx-node-word-wrap { min-width: 0; display: flex; flex-direction: column; text-align: right; }
+    .ctx-node-word { font-weight: 900; font-size: 0.86rem; color: #fff7e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ctx-node-player { font-size: 0.66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ctx-node-rank {
+      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 0.74rem;
+      direction: ltr;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid var(--ctx-c, #fff);
+      color: var(--ctx-c, #fff);
+    }
+    .ctx-tier-win  { --ctx-c: #f6e08b; --ctx-bg: rgba(212,175,55,0.28); }
+    .ctx-tier-near { --ctx-c: #2dd48f; --ctx-bg: rgba(45,212,143,0.2); }
+    .ctx-tier-mid  { --ctx-c: #f59f00; --ctx-bg: rgba(245,159,0,0.2); }
+    .ctx-tier-far  { --ctx-c: #ff4d57; --ctx-bg: rgba(255,77,87,0.2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#07090e" />
@@ -1276,142 +1912,192 @@
     </div>
 
     <div id="screen-lobby" class="card hidden">
-      <div class="code-box">
-        <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-          <span id="lobby-mode-badge" class="badge">🎨 الرسّام الدخيل</span>
-          <span id="lobby-privacy-badge" class="badge badge-public">🌍 عامة</span>
+      <!-- Compact Room Header Bar -->
+      <div class="lobby-topbar">
+        <div class="lobby-topbar-meta">
+          <div class="lobby-topbar-badges">
+            <span id="lobby-mode-badge" class="badge">🎨 الرسّام الدخيل</span>
+            <span id="lobby-privacy-badge" class="badge badge-public">🌍 عامة</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--muted);">المجلس جاهز • شارك الكود مع ربعك</div>
         </div>
-        <div style="font-size:0.82rem; color:var(--muted);">كود غرفة الجلسة</div>
-        <div id="lobby-code" class="code-value">----</div>
-        <div class="row" style="margin-top:8px;">
-          <button id="btn-copy-link" class="btn btn-outline" style="padding:9px; font-size:0.84rem;">📋 نسخ الرابط</button>
-          <button id="btn-toggle-qr" class="btn btn-outline" style="padding:9px; font-size:0.84rem;">📱 عرض QR</button>
+        <div class="lobby-code-chip">
+          <div>
+            <span class="lobby-code-label">كود الغرفة</span>
+            <div id="lobby-code" class="code-value">----</div>
+          </div>
         </div>
-        <div id="qr-container" class="qr-wrap hidden"><div id="qrcode"></div></div>
+        <div class="lobby-topbar-actions">
+          <button id="btn-copy-link" class="btn btn-outline lobby-icon-btn" type="button">📋 نسخ</button>
+          <button id="btn-toggle-qr" class="btn btn-outline lobby-icon-btn" type="button">📱 QR</button>
+        </div>
       </div>
+      <div id="qr-container" class="qr-wrap hidden" style="margin-bottom:10px;"><div id="qrcode"></div></div>
 
       <div id="pending-requests-box" class="pending-box hidden">
         <div style="font-size:0.84rem; font-weight:800; color:#ffd43b; margin-bottom:6px;">🔔 طلبات الانضمام للغرفة الخاصة</div>
         <div id="pending-requests-list" style="display:flex; flex-direction:column; gap:6px;"></div>
       </div>
 
-      <div id="host-settings" class="hidden">
-        <label>تبديل اللعبة (قبل البدء)</label>
-        <div class="mode-grid-6" style="margin-bottom:10px;">
-          <div class="mode-card" id="lobby-mode-painter"><div class="mode-emoji" style="font-size:1.2rem;">🎨</div><div class="mode-title" style="font-size:0.75rem;">الرسّام</div></div>
-          <div class="mode-card" id="lobby-mode-ffa"><div class="mode-emoji" style="font-size:1.2rem;">⚡</div><div class="mode-title" style="font-size:0.75rem;">الكل ضد الكل</div></div>
-          <div class="mode-card" id="lobby-mode-mafia"><div class="mode-emoji" style="font-size:1.2rem;">🩸</div><div class="mode-title" style="font-size:0.75rem;">مافيا</div></div>
-          <div class="mode-card" id="lobby-mode-barra"><div class="mode-emoji" style="font-size:1.2rem;">🤔</div><div class="mode-title" style="font-size:0.75rem;">برا السالفة</div></div>
-          <div class="mode-card" id="lobby-mode-fruits"><div class="mode-emoji" style="font-size:1.2rem;">🍌</div><div class="mode-title" style="font-size:0.75rem;">جمع الفواكه</div></div>
-          <div class="mode-card" id="lobby-mode-xo"><div class="mode-emoji" style="font-size:1.2rem;">❌⭕</div><div class="mode-title" style="font-size:0.75rem;">إكس أو (XO)</div></div>
-          <div class="mode-card" id="lobby-mode-feud"><div class="mode-emoji" style="font-size:1.2rem;">🎤</div><div class="mode-title" style="font-size:0.75rem;">Family Feud</div></div>
-          <div class="mode-card" id="lobby-mode-chars"><div class="mode-emoji" style="font-size:1.2rem;">👤</div><div class="mode-title" style="font-size:0.75rem;">الشخصيات</div></div>
-          <div class="mode-card" id="lobby-mode-contexto"><div class="mode-emoji" style="font-size:1.2rem;">🧭</div><div class="mode-title" style="font-size:0.75rem;">تقارب</div></div>
-          <div class="mode-card" id="lobby-mode-auction"><div class="mode-emoji" style="font-size:1.2rem;">🎰</div><div class="mode-title" style="font-size:0.75rem;">المزاد</div></div>
-        </div>
-
-        
-        <div id="lobby-auc-cat-box" class="hidden" style="margin-bottom:10px;">
-          <label for="lobby-auc-cat-select">🎰 فئة أسئلة المزاد المجهول (من اللوبي)</label>
-          <select id="lobby-auc-cat-select">
-            <option value="general" selected>🌍 ثقافة عامة</option>
-            <option value="science">🔬 علوم وتاريخ</option>
-            <option value="sports">⚽ رياضة</option>
-            <option value="games">🎮 ترفيه وألعاب</option>
-            <option value="gulf">☕ خليجيات</option>
-          </select>
-        </div>
-    
-        <div id="shared-bot-count-box" style="margin-bottom:10px;">
-          <label for="bot-iq-select">🧠 نسبة ذكاء البوتات</label>
-          <select id="bot-iq-select" style="margin-bottom:10px;">
-            <option value="low">عشوائي / بسيط (30% IQ)</option>
-            <option value="medium">متوسط (65% IQ)</option>
-            <option value="smart" selected>ذكي جداً (90% IQ)</option>
-          </select>
-          <label for="shared-bot-count">🤖 عدد لاعبي الكمبيوتر (حتى 15 ليصبح الإجمالي 16)</label>
-          <select id="shared-bot-count">
-            <option value="auto" selected>تلقائي (يكمّل الحد الأدنى)</option>
-            <option value="0">0 (بدون كمبيوتر)</option>
-            <option value="1">1 كمبيوتر</option>
-            <option value="2">2 كمبيوتر</option>
-            <option value="3">3 كمبيوتر</option>
-            <option value="4">4 كمبيوتر</option>
-            <option value="5">5 كمبيوتر</option>
-            <option value="6">6 كمبيوتر</option>
-            <option value="7">7 كمبيوتر</option>
-            <option value="8">8 كمبيوتر</option>
-            <option value="9">9 كمبيوتر</option>
-            <option value="10">10 كمبيوتر</option>
-            <option value="11">11 كمبيوتر</option>
-            <option value="12">12 كمبيوتر</option>
-            <option value="13">13 كمبيوتر</option>
-            <option value="14">14 كمبيوتر</option>
-            <option value="15">15 كمبيوتر</option>
-          </select>
-        </div>
-
-        <div id="painter-settings"><label for="category-select">اختر فئة الكلمات</label><select id="category-select"><option value="gulf_food">🍽️ أكلات خليجية</option><option value="gulf_vibe">☕ قعدة ومجلس</option><option value="cartoons">📺 كرتون وذكريات الطيبين</option><option value="animals">🐪 حيوانات البر والبحر</option><option value="objects">🎒 أغراض يومية</option></select></div>
-        <div id="ffa-settings" class="hidden"><label>اختر فئات الأسئلة</label><div class="cat-chips" id="ffa-cat-chips"></div><label for="ffa-rounds-select">عدد الأسئلة</label><select id="ffa-rounds-select"><option value="6">6 أسئلة سريعة</option><option value="8" selected>8 أسئلة</option><option value="12">12 سؤال</option></select></div>
-        <div id="mafia-settings" class="hidden">
-          <label for="mafia-submode-select">اختر نظام اللعب (قبل البدء)</label>
-          <select id="mafia-submode-select">
-            <option value="multi" selected>القسم الأول: كل مافيا/شرطي يختار ضحية (2 قتلى / 2 قبض عند أكثر من 6)</option>
-            <option value="consensus">القسم الثاني: اتفاق الفريق على شخص واحد فقط (قتل 1 / قبض 1)</option>
-          </select>
-          <p class="small-note" style="text-align:right; color:var(--text);">• تدعم من 4 وحتى <strong>16 لاعباً</strong>.<br>• 6 لاعبين أو أقل: <strong>1 مافيا</strong>، <strong>1 شرطي</strong>، <strong>1 طبيب</strong>.<br>• أكثر من 6 لاعبين: <strong>2 مافيا</strong>، <strong>2 شرطي</strong>، <strong>1 طبيب</strong>.<br>• اختيارات الكمبيوتر عشوائية بالكامل في كل جولة.</p>
-        </div>
-        <div id="barra-settings" class="hidden"><label for="barra-category-select">اختر فئة برا السالفة</label><select id="barra-category-select"><option value="animals">🦁 حيوانات</option><option value="gulf_food">🍽️ أكلات خليجية</option><option value="places">📍 أماكن</option><option value="objects">🎒 أغراض يومية</option></select></div>
-        <div id="fruits-settings" class="hidden"><p class="small-note" style="text-align:right;">طاولة دائرية: لكل لاعب كرتان، وعند دورك تستلم الكرت الثالث وتبدّل كرتاً للي على يمينك بالدور. أول من يجمع 3 متشابهة يضغط <strong>بينجوو!</strong></p></div>
-        <div id="xo-settings" class="hidden"><p class="small-note" style="text-align:right;">تحتاج لاعبين للعب أونلاين (أول لاعبين في الغرفة يلعبان ضد بعض).</p></div>
-        <div id="chars-settings" class="hidden">
-          <label for="chars-submode-select">اختر نمط اللعب (من اللوبي)</label>
-          <select id="chars-submode-select">
-            <option value="hints" selected>1️⃣ تلميحات متدرجة (الصورة تتوضح تدريجياً)</option>
-            <option value="yesno">2️⃣ أسئلة نعم / لا (تحدي 20 سؤال)</option>
-            <option value="speed">3️⃣ الكل ضد الكل (أسرع جواب صح)</option>
-          </select>
-          <label for="chars-cat-select">اختر الفئة</label>
-          <select id="chars-cat-select">
-            <option value="all" selected>🌍 الكل (ملوك، رؤساء، سياسيون، قضاة)</option>
-            <option value="kings">👑 ملوك وحكام وسلاطين</option>
-            <option value="presidents">🏛️ رؤساء</option>
-            <option value="politicians">🤝 سياسيون ودبلوماسيون</option>
-            <option value="judges">⚖️ قضاة وشخصيات قانونية</option>
-          </select>
-          <label for="chars-rounds-select">عدد الشخصيات في الجولة</label>
-          <select id="chars-rounds-select">
-            <option value="5" selected>5 شخصيات</option>
-            <option value="8">8 شخصيات</option>
-            <option value="10">10 شخصيات</option>
-          </select>
-          <p class="small-note" style="text-align:right; color:var(--text);">تُعرض صور حقيقية عبر Wikimedia Commons عند توفر الاتصال بالإنترنت.</p>
-        </div>
-        <div id="feud-settings" class="hidden">
-          <label for="feud-opponent-mode">نوع المنافسة (قبل البدء)</label>
-          <select id="feud-opponent-mode">
-            <option value="online" selected>👥 جماعي أونلاين (بشر حقيقيون — فريقين)</option>
-            <option value="ai">🤖 ضد فريق الكمبيوتر (فريقك ضد فريق كمبيوتر مستقل)</option>
-          </select>
-          <label for="feud-cat-select">اختر الموضوع (Family Feud)</label>
-          <select id="feud-cat-select">
-            <option value="general" selected>🌍 معلومات عامة</option>
-            <option value="games">🎮 ألعاب</option>
-            <option value="sports">⚽ كورة ورياضة</option>
-            <option value="fashion">👗 موضة وستايل</option>
-          </select>
-          <p class="small-note" style="text-align:right; color:var(--text);">• <strong>لعبة مجموعات:</strong> يتم تقسيم اللاعبين تلقائياً إلى فريقين (الفريق أ / الفريق ب).<br>• <strong>قائد متغير:</strong> في كل جولة/لعبة يتغير القائد الذي يكتب إجابة فريقه.<br>• <strong>مؤقت 90 ثانية (01:30)</strong> و<strong>3 أخطاء (X)</strong> لكل فريق.</p>
-        </div>
-        <div id="auction-settings" class="hidden"><label for="auc-cat-select">اختر نوع الأسئلة (130 سؤال)</label><select id="auc-cat-select"><option value="general" selected>🌍 ثقافة عامة</option><option value="science">🔬 علوم وتاريخ</option><option value="sports">⚽ رياضة</option><option value="games">🎮 ترفيه وألعاب</option><option value="gulf">☕ خليجيات</option></select><p class="small-note" style="text-align:right; color:var(--text);">• يبدأ الكل بـ <strong>10 نقاط</strong> وتُحجز نقاط الرهان فوراً.<br>• يظهر السؤال كـ <strong>كرت مخبش</strong> بالإصبع مع مطرقة مزاد.<br>• كرت <strong>مضاعفة x2</strong> نادر ويظهر مرة واحدة في اللعبة.</p></div>
-        <div id="contexto-settings" class="hidden">
-          <p class="small-note" style="text-align:right; color:var(--text);">• <strong>لعب بالأدوار:</strong> كل لاعب يكتب تخمينه بالترتيب ثم ينتقل الدور للي بعده.<br>• <strong>ألوان التقارب:</strong> أخضر (قريب جداً) • أصفر (متوسط) • أحمر (بعيد) • ذهبي (#1 فوز).</p>
-        </div>
+      <!-- Two Clean Tabs -->
+      <div class="lobby-tabs" id="lobby-tabs">
+        <button id="lobby-tab-players" class="lobby-tab-btn active" type="button">👥 اللاعبون (<span id="players-count">0</span>/16)</button>
+        <button id="lobby-tab-settings" class="lobby-tab-btn" type="button">⚙️ إعدادات الجولة</button>
       </div>
 
-      <div style="font-size:0.86rem; color:var(--muted); margin-bottom:4px;">الربع الموجودين (<span id="players-count">0</span>/16)</div>
-      <ul id="players-list" class="players-list"></ul>
-      <button id="btn-start-game" class="btn btn-gold hidden">🚀 يلا نبدأ الجولة!</button>
-      <div id="lobby-status" class="status">ننتظر راعي الغرفة يبدأ اللعب...</div>
+      <!-- TAB 1: Players (default) -->
+      <div id="lobby-panel-players">
+        <div id="lobby-quick-summary" class="lobby-quick-summary">
+          <span>🎮 اختر اللعبة واضبط البوتات من تبويب الإعدادات</span>
+        </div>
+        <div id="lobby-guest-banner" class="lobby-guest-banner hidden">
+          <div id="lobby-guest-art" class="lobby-guest-art" style="background-image:url('cards/painter.webp');"></div>
+          <div style="min-width:0;">
+            <div id="lobby-guest-title" class="lobby-guest-title">🎨 الرسّام الدخيل</div>
+            <div id="lobby-guest-sub" class="lobby-guest-sub">بانتظار راعي الغرفة لبدء الجولة...</div>
+          </div>
+        </div>
+        <ul id="players-list" class="players-list"></ul>
+      </div>
+
+      <!-- TAB 2: Host Settings -->
+      <div id="lobby-panel-settings" class="hidden">
+        <div id="host-settings" class="hidden">
+          <label>تبديل اللعبة (اسحب أفقياً)</label>
+          <div class="lobby-mode-carousel">
+            <div class="mode-card" id="lobby-mode-painter"><div class="mode-emoji">🎨</div><div class="mode-title">الرسّام</div></div>
+            <div class="mode-card" id="lobby-mode-ffa"><div class="mode-emoji">⚡</div><div class="mode-title">الكل ضد الكل</div></div>
+            <div class="mode-card" id="lobby-mode-mafia"><div class="mode-emoji">🩸</div><div class="mode-title">مافيا</div></div>
+            <div class="mode-card" id="lobby-mode-barra"><div class="mode-emoji">🤔</div><div class="mode-title">برا السالفة</div></div>
+            <div class="mode-card" id="lobby-mode-fruits"><div class="mode-emoji">🍌</div><div class="mode-title">جمع الفواكه</div></div>
+            <div class="mode-card" id="lobby-mode-xo"><div class="mode-emoji">❌⭕</div><div class="mode-title">إكس أو (XO)</div></div>
+            <div class="mode-card" id="lobby-mode-feud"><div class="mode-emoji">🎤</div><div class="mode-title">Family Feud</div></div>
+            <div class="mode-card" id="lobby-mode-chars"><div class="mode-emoji">👤</div><div class="mode-title">الشخصيات</div></div>
+            <div class="mode-card" id="lobby-mode-contexto"><div class="mode-emoji">🧭</div><div class="mode-title">تقارب</div></div>
+            <div class="mode-card" id="lobby-mode-auction"><div class="mode-emoji">🎰</div><div class="mode-title">المزاد</div></div>
+          </div>
+
+          <div id="lobby-auc-cat-box" class="hidden" style="margin-bottom:10px;">
+            <label for="lobby-auc-cat-select">🎰 فئة أسئلة المزاد المجهول</label>
+            <select id="lobby-auc-cat-select">
+              <option value="general" selected>🌍 ثقافة عامة</option>
+              <option value="science">🔬 علوم وتاريخ</option>
+              <option value="sports">⚽ رياضة</option>
+              <option value="games">🎮 ترفيه وألعاب</option>
+              <option value="gulf">☕ خليجيات</option>
+            </select>
+          </div>
+
+          <div id="shared-bot-count-box" class="bot-control-card">
+            <label>🧠 ذكاء البوتات</label>
+            <div class="iq-chips" id="bot-iq-chips">
+              <button type="button" class="iq-chip" data-iq="low">بسيط 30%</button>
+              <button type="button" class="iq-chip" data-iq="medium">متوسط 65%</button>
+              <button type="button" class="iq-chip active" data-iq="smart">ذكي 90%</button>
+            </div>
+            <div class="bot-stepper-row">
+              <span style="font-size:0.8rem; font-weight:800; color:#f2e4c2;">🤖 عدد البوتات</span>
+              <div class="bot-stepper">
+                <button type="button" id="bot-step-minus" class="bot-step-btn">−</button>
+                <span id="bot-step-val" class="bot-step-val">تلقائي</span>
+                <button type="button" id="bot-step-plus" class="bot-step-btn">+</button>
+              </div>
+            </div>
+            <!-- Original selects kept hidden and synced for full JS compatibility -->
+            <select id="bot-iq-select" class="hidden">
+              <option value="low">عشوائي / بسيط (30% IQ)</option>
+              <option value="medium">متوسط (65% IQ)</option>
+              <option value="smart" selected>ذكي جداً (90% IQ)</option>
+            </select>
+            <select id="shared-bot-count" class="hidden">
+              <option value="auto" selected>تلقائي (يكمّل الحد الأدنى)</option>
+              <option value="0">0 (بدون كمبيوتر)</option>
+              <option value="1">1 كمبيوتر</option>
+              <option value="2">2 كمبيوتر</option>
+              <option value="3">3 كمبيوتر</option>
+              <option value="4">4 كمبيوتر</option>
+              <option value="5">5 كمبيوتر</option>
+              <option value="6">6 كمبيوتر</option>
+              <option value="7">7 كمبيوتر</option>
+              <option value="8">8 كمبيوتر</option>
+              <option value="9">9 كمبيوتر</option>
+              <option value="10">10 كمبيوتر</option>
+              <option value="11">11 كمبيوتر</option>
+              <option value="12">12 كمبيوتر</option>
+              <option value="13">13 كمبيوتر</option>
+              <option value="14">14 كمبيوتر</option>
+              <option value="15">15 كمبيوتر</option>
+            </select>
+          </div>
+
+          <div id="painter-settings"><label for="category-select">اختر فئة الكلمات</label><select id="category-select"><option value="gulf_food">🍽️ أكلات خليجية</option><option value="gulf_vibe">☕ قعدة ومجلس</option><option value="cartoons">📺 كرتون وذكريات الطيبين</option><option value="animals">🐪 حيوانات البر والبحر</option><option value="objects">🎒 أغراض يومية</option></select></div>
+          <div id="ffa-settings" class="hidden"><label>اختر فئات الأسئلة</label><div class="cat-chips" id="ffa-cat-chips"></div><label for="ffa-rounds-select">عدد الأسئلة</label><select id="ffa-rounds-select"><option value="6">6 أسئلة سريعة</option><option value="8" selected>8 أسئلة</option><option value="12">12 سؤال</option></select></div>
+          <div id="mafia-settings" class="hidden">
+            <label for="mafia-submode-select">اختر نظام اللعب (قبل البدء)</label>
+            <select id="mafia-submode-select">
+              <option value="multi" selected>القسم الأول: كل مافيا/شرطي يختار ضحية (2 قتلى / 2 قبض عند أكثر من 6)</option>
+              <option value="consensus">القسم الثاني: اتفاق الفريق على شخص واحد فقط (قتل 1 / قبض 1)</option>
+            </select>
+            <details class="rules-fold"><summary>ℹ️ القوانين وتوزيع الأدوار</summary><p class="small-note" style="text-align:right; color:var(--text); margin:0;">• تدعم من 4 وحتى <strong>16 لاعباً</strong>.<br>• 6 لاعبين أو أقل: <strong>1 مافيا</strong>، <strong>1 شرطي</strong>، <strong>1 طبيب</strong>.<br>• أكثر من 6 لاعبين: <strong>2 مافيا</strong>، <strong>2 شرطي</strong>، <strong>1 طبيب</strong>.<br>• اختيارات الكمبيوتر عشوائية بالكامل في كل جولة.</p></details>
+          </div>
+          <div id="barra-settings" class="hidden"><label for="barra-category-select">اختر فئة برا السالفة</label><select id="barra-category-select"><option value="animals">🦁 حيوانات</option><option value="gulf_food">🍽️ أكلات خليجية</option><option value="places">📍 أماكن</option><option value="objects">🎒 أغراض يومية</option></select></div>
+          <div id="fruits-settings" class="hidden"><details class="rules-fold" open><summary>ℹ️ طريقة اللعب</summary><p class="small-note" style="text-align:right; margin:0;">طاولة دائرية: لكل لاعب كرتان، وعند دورك تستلم الكرت الثالث وتبدّل كرتاً للي على يمينك بالدور. أول من يجمع 3 متشابهة يضغط <strong>بينجوو!</strong></p></details></div>
+          <div id="xo-settings" class="hidden"><details class="rules-fold" open><summary>ℹ️ ملاحظة</summary><p class="small-note" style="text-align:right; margin:0;">تحتاج لاعبين للعب أونلاين (أول لاعبين في الغرفة يلعبان ضد بعض).</p></details></div>
+          <div id="chars-settings" class="hidden">
+            <label for="chars-submode-select">اختر نمط اللعب</label>
+            <select id="chars-submode-select">
+              <option value="hints" selected>1️⃣ تلميحات متدرجة (الصورة تتوضح تدريجياً)</option>
+              <option value="yesno">2️⃣ أسئلة نعم / لا (تحدي 20 سؤال)</option>
+              <option value="speed">3️⃣ الكل ضد الكل (أسرع جواب صح)</option>
+            </select>
+            <label for="chars-cat-select">اختر الفئة</label>
+            <select id="chars-cat-select">
+              <option value="all" selected>🌍 الكل (ملوك، رؤساء، سياسيون، قضاة)</option>
+              <option value="kings">👑 ملوك وحكام وسلاطين</option>
+              <option value="presidents">🏛️ رؤساء</option>
+              <option value="politicians">🤝 سياسيون ودبلوماسيون</option>
+              <option value="judges">⚖️ قضاة وشخصيات قانونية</option>
+            </select>
+            <label for="chars-rounds-select">عدد الشخصيات في الجولة</label>
+            <select id="chars-rounds-select">
+              <option value="5" selected>5 شخصيات</option>
+              <option value="8">8 شخصيات</option>
+              <option value="10">10 شخصيات</option>
+            </select>
+            <details class="rules-fold"><summary>ℹ️ ملاحظة الصور</summary><p class="small-note" style="text-align:right; color:var(--text); margin:0;">تُعرض صور حقيقية عبر Wikimedia Commons عند توفر الاتصال بالإنترنت.</p></details>
+          </div>
+          <div id="feud-settings" class="hidden">
+            <label for="feud-opponent-mode">نوع المنافسة</label>
+            <select id="feud-opponent-mode">
+              <option value="online" selected>👥 جماعي أونلاين (بشر حقيقيون — فريقين)</option>
+              <option value="ai">🤖 ضد فريق الكمبيوتر (فريقك ضد فريق كمبيوتر مستقل)</option>
+            </select>
+            <label for="feud-cat-select">اختر الموضوع (Family Feud)</label>
+            <select id="feud-cat-select">
+              <option value="general" selected>🌍 معلومات عامة</option>
+              <option value="games">🎮 ألعاب</option>
+              <option value="sports">⚽ كورة ورياضة</option>
+              <option value="fashion">👗 موضة وستايل</option>
+            </select>
+            <details class="rules-fold"><summary>ℹ️ القوانين والنظام</summary><p class="small-note" style="text-align:right; color:var(--text); margin:0;">• <strong>لعبة مجموعات:</strong> يتم تقسيم اللاعبين تلقائياً إلى فريقين (الفريق أ / الفريق ب).<br>• <strong>قائد متغير:</strong> في كل جولة/لعبة يتغير القائد الذي يكتب إجابة فريقه.<br>• <strong>مؤقت 90 ثانية (01:30)</strong> و<strong>3 أخطاء (X)</strong> لكل فريق.</p></details>
+          </div>
+          <div id="auction-settings" class="hidden">
+            <label for="auc-cat-select" class="hidden">اختر نوع الأسئلة</label>
+            <select id="auc-cat-select" class="hidden"><option value="general" selected>🌍 ثقافة عامة</option><option value="science">🔬 علوم وتاريخ</option><option value="sports">⚽ رياضة</option><option value="games">🎮 ترفيه وألعاب</option><option value="gulf">☕ خليجيات</option></select>
+            <details class="rules-fold" open><summary>ℹ️ قوانين المزاد المجهول</summary><p class="small-note" style="text-align:right; color:var(--text); margin:0;">• يبدأ الكل بـ <strong>10 نقاط</strong> وتُحجز نقاط الرهان فوراً.<br>• يظهر السؤال كـ <strong>كرت مخبش</strong> بالإصبع مع مطرقة مزاد.<br>• كرت <strong>مضاعفة x2</strong> نادر ويظهر مرة واحدة في اللعبة.</p></details>
+          </div>
+          <div id="contexto-settings" class="hidden">
+            <details class="rules-fold" open><summary>ℹ️ قوانين تقارب الكلمات</summary><p class="small-note" style="text-align:right; color:var(--text); margin:0;">• <strong>عمود التقارب:</strong> الكلمة الرئيسية في رأس العمود وتصطف التخمينات يميناً ويساراً حسب القرب.<br>• <strong>ألوان التقارب:</strong> أخضر (قريب جداً) • أصفر (متوسط) • أحمر (بعيد) • ذهبي (#1 فوز).</p></details>
+          </div>
+        </div>
+        <div id="lobby-guest-settings-note" class="small-note hidden" style="padding:18px 8px; text-align:center;">🔒 إعدادات الجولة يتحكم بها راعي الغرفة فقط.</div>
+      </div>
+
+      <!-- Sticky Bottom Start / Status Bar -->
+      <div class="lobby-sticky-bar">
+        <button id="btn-start-game" class="btn btn-gold hidden">🚀 يلا نبدأ الجولة!</button>
+        <div id="lobby-status" class="status">ننتظر راعي الغرفة يبدأ اللعب...</div>
+      </div>
     </div>
 
     <div id="screen-spectate" class="card hidden">
@@ -1587,7 +2273,7 @@
       </div>
     </div>
 
-    <!-- تقارب الكلمات (Contexto بالأدوار) -->
+    <!-- تقارب الكلمات (عمود التقارب المركزي) -->
     <div id="screen-contexto" class="card hidden">
       <div class="hud">
         <div class="hud-item"><div class="hud-label">التخمينات</div><div id="ctx-hud-count" class="hud-val">0</div></div>
@@ -1601,7 +2287,16 @@
       </div>
       <div id="ctx-status" class="status"></div>
       <div id="ctx-latest-box" class="ctx-latest-card hidden"></div>
-      <div id="ctx-list" class="ctx-list"></div>
+
+      <!-- Central Vertical Column Stage -->
+      <div class="ctx-column-stage">
+        <div id="ctx-head-node" class="ctx-head-node">
+          <span id="ctx-head-word">؟؟؟</span>
+          <span id="ctx-head-sub" class="ctx-head-sub">الكلمة الرئيسية (#1)</span>
+        </div>
+        <div id="ctx-list" class="ctx-spine-list"></div>
+      </div>
+
       <div class="row" style="gap:6px;">
         <button id="btn-ctx-hint" class="btn btn-outline btn-sm hidden" type="button">💡 تلميح (<span id="ctx-hud-hints">0</span>)</button>
         <button id="btn-ctx-new-word" class="btn btn-gold btn-sm hidden" type="button">🔁 كلمة جديدة</button>
@@ -2023,7 +2718,7 @@
     };
 
     function applyTheme() {
-      document.body.classList.remove("theme-painter","theme-ffa","theme-mafia","theme-barra","theme-fruits","theme-xo","theme-feud","theme-chars","theme-contexto");
+      document.body.classList.remove("theme-painter","theme-ffa","theme-mafia","theme-barra","theme-fruits","theme-xo","theme-feud","theme-chars","theme-contexto","theme-auction");
       const inHome = state.phase === "home" || state.phase === "rooms";
       const mode = inHome ? selectedHomeMode : state.gameMode;
       const map = {
@@ -2036,10 +2731,12 @@
         feud:    ["theme-feud","🎤🏆","Family Feud"],
         chars:   ["theme-chars","👤📸","معرفة الشخصيات"],
         contexto:["theme-contexto","🧭🔢","تقارب الكلمات"],
-        auction:["theme-auction","🎰🃏","المزاد المجهول"]
+        auction: ["theme-auction","🎰🃏","المزاد المجهول"]
       };
       const [cls, em, title] = map[mode] || ["","🎮","مجلس الألعاب"];
       if (!inHome && cls) document.body.classList.add(cls);
+      if (mode && map[mode]) document.body.setAttribute("data-bg-mode", mode);
+      else document.body.removeAttribute("data-bg-mode");
       $("hero-emoji").textContent = em;
       $("main-logo").textContent = inHome ? "مجلس الألعاب" : title;
     }
@@ -2130,7 +2827,18 @@
 
     function showScreen(name) {
       ["home","rooms","waiting-approval","lobby","spectate","role","draw","vote","guess","ffa-countdown","ffa-question","ffa-standings","mafia-role","mafia-night","mafia-report","barra-role","barra-qa","barra-vote","barra-reveal","barra-guess","fruits","xo","feud-captains","feud","chars","contexto","auction","result"]
-        .forEach(s => $("screen-" + s).classList.toggle("hidden", s !== name));
+        .forEach(s => {
+          const el = $("screen-" + s);
+          if (!el) return;
+          const show = s === name;
+          const wasHidden = el.classList.contains("hidden");
+          el.classList.toggle("hidden", !show);
+          if (show && wasHidden) {
+            el.classList.remove("screen-enter");
+            void el.offsetWidth;
+            el.classList.add("screen-enter");
+          }
+        });
       applyTheme(); updateTopAndFab();
     }
     function genCode() { return String(Math.floor(1000 + Math.random() * 9000)); }
@@ -2181,7 +2889,7 @@
 
     function updateLobbyUI() {
       $("lobby-code").textContent = roomCode;
-      const modeNames = { painter:"🎨 الرسّام الدخيل", ffa:"⚡ الكل ضد الكل", mafia:"🩸 مافيا", barra:"🤔 برا السالفة", fruits:"🍌🍎 جمع الفواكه", xo:"❌⭕ XO", feud:"🎤 Family Feud", chars:"👤 معرفة الشخصيات", contexto:"🧭 تقارب الكلمات" };
+      const modeNames = { painter:"🎨 الرسّام الدخيل", ffa:"⚡ الكل ضد الكل", mafia:"🩸 مافيا", barra:"🤔 برا السالفة", fruits:"🍌🍎 جمع الفواكه", xo:"❌⭕ XO", feud:"🎤 Family Feud", chars:"👤 معرفة الشخصيات", contexto:"🧭 تقارب الكلمات", auction:"🎰 المزاد المجهول" };
       $("lobby-mode-badge").textContent = modeNames[state.gameMode] || "لعبة";
       const priv = $("lobby-privacy-badge"); priv.textContent = state.roomPrivacy === "private" ? "🔒 خاصة" : "🌍 عامة"; priv.className = "badge " + (state.roomPrivacy === "private" ? "badge-private" : "badge-public");
       $("players-count").textContent = state.players.length;
@@ -2213,14 +2921,44 @@
         ctrl.disabled = !isHost;
       });
       renderPendingRequests();
-      ["painter","ffa","mafia","barra","fruits","xo","feud","chars","contexto"].forEach(m => {
-        $("lobby-mode-" + m).classList.toggle("active", state.gameMode === m);
-        $(m + "-settings").classList.toggle("hidden", state.gameMode !== m);
+      ["painter","ffa","mafia","barra","fruits","xo","feud","chars","contexto","auction"].forEach(m => {
+        const mc = $("lobby-mode-" + m);
+        if (mc) mc.classList.toggle("active", state.gameMode === m);
+        const st = $(m + "-settings");
+        if (st) st.classList.toggle("hidden", state.gameMode !== m);
       });
-      $("shared-bot-count-box").classList.toggle("hidden", state.gameMode === "ffa");
+      const lAucBox = $("lobby-auc-cat-box");
+      if (lAucBox) lAucBox.classList.toggle("hidden", state.gameMode !== "auction");
+      const botBox = $("shared-bot-count-box");
+      if (botBox) botBox.classList.toggle("hidden", state.gameMode === "ffa");
       if (isHost && state.gameMode === "ffa") renderFfaCatChips();
+      const guestNote = $("lobby-guest-settings-note");
+      if (guestNote) guestNote.classList.toggle("hidden", isHost);
+
+      // Sync quick summary & guest waiting banner
+      const modeNamesFull = { painter:"🎨 الرسّام الدخيل", ffa:"⚡ الكل ضد الكل", mafia:"🩸 مافيا", barra:"🤔 برا السالفة", fruits:"🍌 جمع الفواكه", xo:"❌⭕ إكس أو (XO)", feud:"🎤 Family Feud", chars:"👤 معرفة الشخصيات", contexto:"🧭 تقارب الكلمات", auction:"🎰 المزاد المجهول" };
+      const modeLabel = modeNamesFull[state.gameMode] || "🎮 لعبة";
+      const iqLabels = { low:"بسيط 30%", medium:"متوسط 65%", smart:"ذكي 90%" };
+      const botVal = $("shared-bot-count") ? $("shared-bot-count").value : "auto";
+      const iqVal = $("bot-iq-select") ? $("bot-iq-select").value : "smart";
+      const botLabel = botVal === "auto" ? "تلقائي" : (botVal + " بوت");
+      if ($("bot-step-val")) $("bot-step-val").textContent = botLabel;
+      document.querySelectorAll("#bot-iq-chips .iq-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.iq === iqVal));
+      const qSum = $("lobby-quick-summary");
+      if (qSum) {
+        qSum.innerHTML = `<span>${modeLabel}</span><span style="color:var(--gold-light);font-weight:800;">${state.gameMode === "ffa" ? (state.players.length + " لاعب") : ("🤖 " + botLabel + " • " + (iqLabels[iqVal] || "ذكي"))}</span>`;
+      }
+      const gBanner = $("lobby-guest-banner");
+      if (gBanner) {
+        gBanner.classList.toggle("hidden", isHost);
+        const gArt = $("lobby-guest-art");
+        if (gArt) gArt.style.backgroundImage = `url('cards/${state.gameMode || "painter"}.webp')`;
+        if ($("lobby-guest-title")) $("lobby-guest-title").textContent = modeLabel;
+        if ($("lobby-guest-sub")) $("lobby-guest-sub").textContent = `موجود الآن ${state.players.length}/16 • بانتظار راعي الغرفة للبدء`;
+      }
+
       $("btn-start-game").classList.toggle("hidden", !isHost);
-      $("lobby-status").textContent = isHost ? "الكل جاهز، اضغط ابدأ!" : "ننتظر راعي الغرفة...";
+      $("lobby-status").textContent = isHost ? "الكل جاهز، اضغط ابدأ!" : "ننتظر راعي الغرفة يبدأ الجولة...";
     }
 
     function syncState() {
@@ -4586,15 +5324,38 @@
       const hints = state.ctxRevealedHints || [];
       st.textContent = hints.length ? `💡 ${hints[hints.length - 1]}` : "";
 
+      // Update central column head node (secret word when solved, mystery otherwise)
+      const headNode = $("ctx-head-node");
+      const headWord = $("ctx-head-word");
+      const headSub = $("ctx-head-sub");
+      if (headNode && headWord && headSub) {
+        if (state.ctxSolved) {
+          const entry = CONTEXTO_BANK[state.ctxSecretIndex % CONTEXTO_BANK.length];
+          headNode.classList.add("solved");
+          headWord.textContent = "🏆 " + entry.secret;
+          headSub.textContent = "فاز " + (state.ctxWinnerName || "") + " (#1)";
+        } else {
+          headNode.classList.remove("solved");
+          headWord.textContent = "؟؟؟";
+          headSub.textContent = "الكلمة الرئيسية (#1)";
+        }
+      }
+
       const list = $("ctx-list");
       list.innerHTML = "";
-      (state.ctxGuesses || []).forEach(g => {
-        const t = getCtxTier(g.rank);
-        const row = document.createElement("div");
-        row.className = "ctx-row " + t.cls;
-        row.innerHTML = `<div class="ctx-bar" style="width:${t.pct}%;"></div><span style="position:relative;z-index:1;">${g.word} <span style="color:var(--muted);font-size:0.75rem;">• ${g.playerName}</span></span><span class="ctx-rank-pill">#${g.rank}</span>`;
-        list.appendChild(row);
-      });
+      const guessesSorted = [...(state.ctxGuesses || [])].sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
+      if (!guessesSorted.length) {
+        list.innerHTML = `<div class="ctx-empty-hint">ابدأ بإرسال أول كلمة لتتفرّع يمين ويسار العمود حسب قربها 👇</div>`;
+      } else {
+        guessesSorted.forEach((g, idx) => {
+          const t = getCtxTier(g.rank);
+          const side = idx % 2 === 0 ? "ctx-side-right" : "ctx-side-left";
+          const branch = document.createElement("div");
+          branch.className = "ctx-branch " + side + " " + t.cls;
+          branch.innerHTML = `<span class="ctx-spine-dot"></span><div class="ctx-node-card"><div class="ctx-node-word-wrap"><span class="ctx-node-word">${g.word}</span><span class="ctx-node-player">${g.playerName || ""}</span></div><span class="ctx-node-rank">#${g.rank}</span></div>`;
+          list.appendChild(branch);
+        });
+      }
 
       $("btn-ctx-new-word").classList.toggle("hidden", !isHost);
     }
@@ -4609,6 +5370,67 @@
     $("ctx-guess-input").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btn-ctx-submit").click(); });
     $("btn-ctx-hint").onclick = () => { if (isHost) handleContextoHint(); else sendToHost({ type: "contexto_hint" }); };
     $("btn-ctx-new-word").onclick = () => { if (isHost) startContextoGame(); };
+
+    // --- SadFoK v48 UI Wiring: Lobby Tabs, Bot Chips/Stepper, Auction Sync ---
+    (function wireLobbyRedesignV48() {
+      const tabPlayers = $("lobby-tab-players");
+      const tabSettings = $("lobby-tab-settings");
+      const panelPlayers = $("lobby-panel-players");
+      const panelSettings = $("lobby-panel-settings");
+      function setLobbyTab(tab) {
+        const isSet = tab === "settings";
+        if (tabPlayers) tabPlayers.classList.toggle("active", !isSet);
+        if (tabSettings) tabSettings.classList.toggle("active", isSet);
+        if (panelPlayers) panelPlayers.classList.toggle("hidden", isSet);
+        if (panelSettings) panelSettings.classList.toggle("hidden", !isSet);
+      }
+      if (tabPlayers) tabPlayers.onclick = () => setLobbyTab("players");
+      if (tabSettings) tabSettings.onclick = () => setLobbyTab("settings");
+
+      // Sync home mode selection with ambient background artwork immediately
+      document.querySelectorAll('#screen-home .mode-card[data-mode]').forEach(card => {
+        card.addEventListener("click", () => {
+          const m = card.getAttribute("data-mode");
+          if (m) document.body.setAttribute("data-bg-mode", m);
+        });
+      });
+
+      // Bot IQ chips -> hidden #bot-iq-select
+      document.querySelectorAll("#bot-iq-chips .iq-chip").forEach(btn => {
+        btn.onclick = () => {
+          const sel = $("bot-iq-select");
+          if (!sel || sel.disabled) return;
+          sel.value = btn.dataset.iq;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          document.querySelectorAll("#bot-iq-chips .iq-chip").forEach(b => b.classList.toggle("active", b === btn));
+        };
+      });
+
+      // Bot count stepper -> hidden #shared-bot-count
+      const botOrder = ["auto","0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15"];
+      function stepBots(delta) {
+        const sel = $("shared-bot-count");
+        if (!sel || sel.disabled) return;
+        let idx = botOrder.indexOf(sel.value);
+        if (idx < 0) idx = 0;
+        idx = Math.max(0, Math.min(botOrder.length - 1, idx + delta));
+        sel.value = botOrder[idx];
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        const valEl = $("bot-step-val");
+        if (valEl) valEl.textContent = sel.value === "auto" ? "تلقائي" : (sel.value + " بوت");
+      }
+      if ($("bot-step-minus")) $("bot-step-minus").onclick = () => stepBots(-1);
+      if ($("bot-step-plus")) $("bot-step-plus").onclick = () => stepBots(1);
+
+      // Keep #lobby-auc-cat-select and #auc-cat-select synced
+      const lAucSel = $("lobby-auc-cat-select");
+      const aAucSel = $("auc-cat-select");
+      if (lAucSel && aAucSel) {
+        lAucSel.addEventListener("change", () => { aAucSel.value = lAucSel.value; });
+        aAucSel.addEventListener("change", () => { lAucSel.value = aAucSel.value; });
+      }
+    })();
+
 
     $("btn-start-game").onclick=startSelectedGame;
     $("btn-play-again").onclick=startSelectedGame;
