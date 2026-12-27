@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>SadFoK | مجلس الألعاب</title>
+  <title>مجلس الألعاب | WAJDI ALMOOT</title>
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
@@ -1083,174 +1083,60 @@
       from { transform: rotate(0deg); }
       to   { transform: rotate(360deg); }
     }
-  
 
-    /* ===== SADFoK ROYAL EXPERIENCE : visual redesign layer ===== */
-    :root {
-      --bg:#080907; --bg-2:#11120f; --gold:#c9a65b; --gold-light:#f3dfaa;
-      --gold-deep:#886b32; --gold-soft:rgba(201,166,91,.13);
-      --gold-border:rgba(201,166,91,.30); --text:#f7f2e8; --muted:#a9a18f;
-      --card:rgba(17,18,15,.88); --card-2:rgba(27,26,20,.92);
-      --shadow-lux:0 26px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.055);
+    /* SadFoK Royal game cards */
+    #screen-home .mode-grid-6 { grid-template-columns: repeat(2,minmax(0,1fr)); gap:12px; }
+    #screen-home .mode-card {
+      position:relative; isolation:isolate; overflow:hidden; min-height:218px; padding:0 0 14px;
+      border-radius:20px; border:1px solid rgba(226,190,105,.32); text-align:right;
+      background:#100e0d; box-shadow:0 12px 28px rgba(0,0,0,.32); transform:translateZ(0);
     }
-    body {
-      background-color:#080907;
-      background-image:linear-gradient(180deg,rgba(5,7,6,.78),rgba(5,7,6,.94)),url("majlis-bg.jpg");
-      background-position:center; background-size:cover; background-attachment:fixed;
+    #screen-home .mode-card::before {
+      content:""; position:absolute; inset:0 0 0 0; z-index:-2; opacity:.95;
+      background-image:var(--game-art); background-size:cover; background-position:center 28%;
+      transition:transform .55s cubic-bezier(.2,.8,.2,1), filter .35s ease;
     }
-    body::before { background:radial-gradient(circle,rgba(201,166,91,.22),transparent 70%); opacity:.34; }
-    body::after { background:radial-gradient(circle,rgba(118,91,47,.18),transparent 70%); opacity:.28; }
-    .app { max-width:1180px; gap:18px; padding:clamp(14px,2.5vw,28px); }
-    .topbar {
-      padding:11px 14px; border:1px solid rgba(201,166,91,.19); border-radius:20px;
-      background:rgba(10,11,9,.72); backdrop-filter:blur(18px); box-shadow:0 12px 34px rgba(0,0,0,.22);
+    #screen-home .mode-card::after {
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:linear-gradient(180deg,rgba(8,7,6,.04) 0%,rgba(8,7,6,.06) 27%,rgba(8,7,6,.78) 67%,#090807 100%);
     }
-    .badge-gulf { background:linear-gradient(135deg,rgba(201,166,91,.18),rgba(255,255,255,.025)); color:#f0dca9; border-color:rgba(201,166,91,.36); }
-    .icon-btn { border-radius:13px; padding:9px 13px; background:rgba(255,255,255,.045); border-color:rgba(255,255,255,.11); }
-    .header {
-      position:relative; overflow:hidden; padding:26px 20px 24px; border-radius:26px;
-      border:1px solid rgba(201,166,91,.20);
-      background:linear-gradient(110deg,rgba(201,166,91,.09),transparent 42%),linear-gradient(145deg,rgba(22,22,17,.94),rgba(8,10,8,.78));
-      box-shadow:var(--shadow-lux);
-    }
-    .header::before { content:"✦"; position:absolute; left:7%; top:8%; color:rgba(243,223,170,.22); font-size:4rem; }
-    .header::after { content:"S A D F O K"; position:absolute; left:22px; bottom:10px; color:rgba(243,223,170,.075); font-size:clamp(1.3rem,4vw,2.7rem); font-weight:1000; letter-spacing:.18em; direction:ltr; }
-    .hero-emoji { font-size:2.1rem; filter:drop-shadow(0 8px 18px rgba(201,166,91,.3)); }
-    .logo { font-size:clamp(1.9rem,5vw,2.65rem); letter-spacing:.01em; }
-    .subtitle { max-width:720px; margin:9px auto 0; color:#b8b09e; font-size:.9rem; }
-    .home-tabs { padding:6px; border-radius:17px; background:rgba(10,11,9,.76); border-color:rgba(201,166,91,.16); }
-    .tab-btn { border-radius:12px; padding:13px 10px; }
-    .tab-btn.active { background:linear-gradient(135deg,rgba(201,166,91,.22),rgba(255,255,255,.035)); }
-    .card {
-      border:1px solid rgba(201,166,91,.22); border-radius:25px; padding:clamp(16px,2.2vw,25px);
-      background:linear-gradient(145deg,rgba(20,21,17,.96),rgba(9,11,9,.94));
-      box-shadow:0 25px 65px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045);
-    }
-    .home-layout { display:grid; grid-template-columns:minmax(260px,.78fr) minmax(0,1.42fr); grid-template-areas:"profile games" "room games"; gap:16px; align-items:start; }
-    .home-profile-panel { grid-area:profile; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,.075); background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); }
-    .home-game-panel { grid-area:games; padding:18px; border-radius:20px; border:1px solid rgba(201,166,91,.16); background:linear-gradient(145deg,rgba(201,166,91,.055),rgba(255,255,255,.012)); }
-    .home-room-panel { grid-area:room; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,.075); background:rgba(255,255,255,.022); }
-    .panel-eyebrow { display:flex; align-items:center; gap:9px; margin-bottom:13px; color:var(--gold-light); font-size:.72rem; font-weight:900; letter-spacing:.09em; }
-    .panel-eyebrow::before { content:""; width:22px; height:1px; background:var(--gold); box-shadow:0 0 10px var(--gold); }
-    #screen-home label { color:#c7bdab; font-size:.83rem; }
-    #player-name,#room-code-input,#screen-home select { background:rgba(4,6,5,.72); border-color:rgba(201,166,91,.18); border-radius:13px; padding:14px 15px; }
-    .avatar-row { justify-content:flex-start; gap:10px; }
-    .avatar-pick { width:54px; height:54px; border-color:rgba(255,255,255,.13); background:rgba(255,255,255,.04); }
-    .avatar-pick.active { width:60px; height:60px; border:2px solid #efd79c; box-shadow:0 0 0 4px rgba(201,166,91,.12),0 9px 24px rgba(0,0,0,.4); }
-    .mode-grid-6 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0 0; }
-    .mode-card {
-      --game-accent:#c9a65b; --game-glow:rgba(201,166,91,.17);
-      min-height:154px; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column;
-      align-items:flex-start; justify-content:flex-end; text-align:right; gap:5px; padding:15px;
-      border:1px solid rgba(255,255,255,.095); border-radius:19px;
-      background:linear-gradient(155deg,var(--game-glow),rgba(255,255,255,.025) 55%,rgba(0,0,0,.18));
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.045); transform:translateZ(0);
-    }
-    .mode-card::before { content:""; position:absolute; inset:0; z-index:-2; opacity:.8; background:radial-gradient(circle at 18% 20%,var(--game-glow),transparent 54%); }
-    .mode-card::after { content:""; position:absolute; z-index:-1; width:120px; height:120px; left:-34px; top:-42px; border-radius:50%; border:1px solid color-mix(in srgb,var(--game-accent) 26%,transparent); box-shadow:0 0 0 14px color-mix(in srgb,var(--game-accent) 5%,transparent),0 0 0 30px color-mix(in srgb,var(--game-accent) 3%,transparent); }
-    .mode-card:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--game-accent) 65%,transparent); box-shadow:0 17px 32px rgba(0,0,0,.28),0 0 25px var(--game-glow); }
-    .mode-card:active { transform:scale(.975); }
-    .mode-card.active { border:1px solid var(--game-accent); background:linear-gradient(145deg,var(--game-glow),rgba(255,255,255,.035)); box-shadow:0 0 0 2px color-mix(in srgb,var(--game-accent) 15%,transparent),0 14px 28px rgba(0,0,0,.3); }
-    .mode-emoji { font-size:2.35rem; line-height:1; margin:0 0 auto; filter:drop-shadow(0 8px 13px var(--game-glow)); }
-    .mode-title { color:#f4e7c9; font-size:.88rem; line-height:1.35; position:relative; z-index:1; }
-    .mode-desc { color:#aaa394; font-size:.71rem; position:relative; z-index:1; }
-    .mode-card[data-mode="painter"] { --game-accent:#d6a34b; --game-glow:rgba(214,163,75,.2); }
-    .mode-card[data-mode="ffa"] { --game-accent:#59c7e8; --game-glow:rgba(89,199,232,.19); }
-    .mode-card[data-mode="mafia"] { --game-accent:#d85b61; --game-glow:rgba(216,91,97,.2); }
-    .mode-card[data-mode="barra"] { --game-accent:#5bc9a2; --game-glow:rgba(91,201,162,.18); }
-    .mode-card[data-mode="fruits"] { --game-accent:#e5a65b; --game-glow:rgba(229,166,91,.2); }
-    .mode-card[data-mode="xo"] { --game-accent:#a88be8; --game-glow:rgba(168,139,232,.2); }
-    .mode-card[data-mode="feud"] { --game-accent:#e6c35f; --game-glow:rgba(230,195,95,.19); }
-    .mode-card[data-mode="chars"] { --game-accent:#9d9fe9; --game-glow:rgba(157,159,233,.2); }
-    .mode-card[data-mode="contexto"] { --game-accent:#60c7a2; --game-glow:rgba(96,199,162,.19); }
-    .mode-card[data-mode="auction"] { --game-accent:#d6ad67; --game-glow:rgba(214,173,103,.2); }
-    .privacy-row { gap:9px; }
-    .privacy-btn { border-radius:13px; padding:13px 8px; background:rgba(255,255,255,.035); }
-    .privacy-btn.active { background:rgba(201,166,91,.13); border-color:rgba(243,223,170,.62); color:#f3dfaa; }
-    .btn { border-radius:14px; min-height:46px; font-weight:900; letter-spacing:.01em; }
-    .btn-gold { background:linear-gradient(135deg,#f0d99d,#c6a257 58%,#8e6b2e); color:#17140d; border:1px solid rgba(255,240,196,.72); box-shadow:0 10px 25px rgba(167,128,55,.22),inset 0 1px 0 rgba(255,255,255,.55); }
-    .btn-outline { border-color:rgba(201,166,91,.32); background:rgba(255,255,255,.035); }
-    .divider { color:#9e957f; }
-    .install-banner { border-radius:18px; border-color:rgba(201,166,91,.22); background:rgba(15,16,12,.84); }
-    .footer-sig { border-color:rgba(201,166,91,.17); }
+    #screen-home .mode-card:active::before, #screen-home .mode-card.active::before { transform:scale(1.07); }
+    #screen-home .mode-card.active { border:1.5px solid #f3d58b; box-shadow:0 0 0 1px rgba(243,213,139,.24),0 0 26px rgba(212,175,55,.25); }
+    #screen-home .mode-card .mode-emoji { position:absolute; top:10px; left:10px; z-index:2; font-size:1.15rem; padding:6px 8px; border-radius:12px; background:rgba(0,0,0,.52); backdrop-filter:blur(8px); }
+    #screen-home .mode-card .mode-title { position:relative; z-index:2; margin:150px 13px 0; color:#fff1c8; font-size:clamp(.82rem,3.6vw,.98rem); text-shadow:0 2px 8px #000; }
+    #screen-home .mode-card .mode-desc { position:relative; z-index:2; margin:4px 13px 0; color:#e2d7c2; font-size:.7rem; text-shadow:0 1px 5px #000; }
+    #screen-home .mode-card[data-mode="painter"] { --game-art:url('cards/painter.webp'); }
+    #screen-home .mode-card[data-mode="ffa"] { --game-art:url('cards/ffa.webp'); }
+    #screen-home .mode-card[data-mode="mafia"] { --game-art:url('cards/mafia.webp'); }
+    #screen-home .mode-card[data-mode="barra"] { --game-art:url('cards/barra.webp'); }
+    #screen-home .mode-card[data-mode="fruits"] { --game-art:url('cards/fruits.webp'); }
+    #screen-home .mode-card[data-mode="xo"] { --game-art:url('cards/xo.webp'); }
+    #screen-home .mode-card[data-mode="feud"] { --game-art:url('cards/feud.webp'); }
+    #screen-home .mode-card[data-mode="chars"] { --game-art:url('cards/chars.webp'); }
+    #screen-home .mode-card[data-mode="contexto"] { --game-art:url('cards/contexto.webp'); }
+    #screen-home .mode-card[data-mode="auction"] { --game-art:url('cards/auction.webp'); }
+    @media (min-width:680px) { #screen-home .mode-grid-6 { grid-template-columns:repeat(3,minmax(0,1fr)); } #screen-home .mode-card { min-height:250px; } #screen-home .mode-card .mode-title { margin-top:180px; } }
+    @media (max-width:360px) { #screen-home .mode-card { min-height:194px; } #screen-home .mode-card .mode-title { margin-top:130px; } }
 
-    /* Cinematic welcome / majlis doors */
-    #screen-splash {
-      isolation:isolate; color:#f8f1df;
-      background:linear-gradient(180deg,rgba(4,6,5,.58),rgba(4,6,5,.88)),url("majlis-bg.jpg") center/cover no-repeat,
-        radial-gradient(circle at 50% 25%,#544323,#080907 72%);
-      transition:opacity .72s ease,transform .72s ease;
+    /* Animated level rings: every level has its own colour; level 5 is VIP crimson */
+    .avatar-frame-wrap { position:relative; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; padding:4px; flex-shrink:0; overflow:visible; isolation:isolate; }
+    .avatar-frame-wrap .avatar-frame-ring {
+      position:absolute; inset:-2px; border-radius:50%; pointer-events:none; z-index:1;
+      background:conic-gradient(from 0deg,var(--ring-a),var(--ring-b),var(--ring-c),var(--ring-a));
+      -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+      mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));
+      animation:vipFrameSpin 3.2s linear infinite;
+      filter:drop-shadow(0 0 5px var(--ring-glow));
     }
-    #screen-splash::before,#screen-splash::after {
-      content:""; position:absolute; z-index:0; top:0; bottom:0; width:50.5%;
-      background:linear-gradient(90deg,rgba(5,7,6,.97),rgba(15,16,12,.88)),repeating-linear-gradient(45deg,transparent 0 18px,rgba(201,166,91,.035) 18px 19px);
-      border-color:rgba(201,166,91,.24); border-style:solid; box-shadow:inset 0 0 55px rgba(0,0,0,.6);
-      transition:transform .82s cubic-bezier(.76,0,.24,1),opacity .55s ease;
-    }
-    #screen-splash::before { right:0; border-width:0 1px 0 0; transform-origin:right center; }
-    #screen-splash::after { left:0; border-width:0 0 0 1px; transform-origin:left center; }
-    #screen-splash.leaving::before { transform:perspective(900px) rotateY(-72deg) translateX(12%); opacity:.25; }
-    #screen-splash.leaving::after { transform:perspective(900px) rotateY(72deg) translateX(-12%); opacity:.25; }
-    .splash-content { position:relative; z-index:2; width:min(100%,620px); display:flex; flex-direction:column; align-items:center; padding:22px 20px; animation:splashRise 1s cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes splashRise { from{opacity:0;transform:translateY(24px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
-    .splash-top-pill { display:flex; align-items:center; gap:9px; margin-bottom:20px; padding:8px 17px; border:1px solid rgba(225,194,127,.42); background:rgba(10,11,8,.62); color:#f2dfb2; font-size:.78rem; letter-spacing:.04em; }
-    .splash-live-dot { width:7px; height:7px; border-radius:50%; background:#75c69b; box-shadow:0 0 12px #75c69b; }
-    .splash-emblem { width:76px; height:76px; display:grid; place-items:center; position:relative; margin:0 0 12px; border:1px solid rgba(231,199,133,.72); border-radius:23px; transform:rotate(45deg); background:linear-gradient(145deg,rgba(207,171,98,.24),rgba(9,10,8,.7)); box-shadow:0 0 45px rgba(201,166,91,.16),inset 0 0 24px rgba(201,166,91,.12); }
-    .splash-emblem span { transform:rotate(-45deg); color:#f4dfa9; font-size:2.2rem; font-weight:1000; }
-    .splash-emblem i { position:absolute; left:-12px; top:-12px; color:#f4dfa9; font-style:normal; transform:rotate(-45deg); }
-    .splash-kicker { color:rgba(239,219,175,.72); font-size:.65rem; font-weight:800; letter-spacing:.32em; direction:ltr; margin:8px 0 4px; }
-    .splash-title { font-size:clamp(3.2rem,13vw,5.3rem); line-height:1; letter-spacing:.12em; margin:0; direction:ltr; background:linear-gradient(180deg,#fff8df 0%,#e8c77f 48%,#9e793d 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 12px 30px rgba(201,166,91,.25)); }
-    .splash-arabic-title { color:#f3e5c5; font-size:1.12rem; font-weight:900; margin-top:8px; letter-spacing:.12em; }
-    .splash-sub { color:#d0c6b1; font-size:clamp(.86rem,3vw,1rem); line-height:1.9; max-width:430px; margin:10px 0 18px; }
-    .splash-avatars { margin:2px 0 15px; gap:9px; }
-    .splash-avatar { width:48px; height:48px; border:1.5px solid rgba(232,203,145,.78); box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 18px rgba(201,166,91,.12); }
-    .splash-amenities { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; color:#c8b995; font-size:.68rem; margin:0 0 23px; }
-    .splash-amenities b { width:3px; height:3px; border-radius:50%; background:#c9a65b; }
-    .splash-btn { display:flex; align-items:center; justify-content:center; gap:28px; width:min(100%,310px); padding:15px 22px; border:1px solid #f6e6bd; border-radius:14px; background:linear-gradient(115deg,#f1dfb0,#c5a15a 58%,#94713b); color:#1b170f; box-shadow:0 15px 40px rgba(0,0,0,.4),0 0 35px rgba(201,166,91,.2),inset 0 1px 0 #fff5d8; font-size:1rem; transition:transform .25s,box-shadow .25s; }
-    .splash-btn:hover { transform:translateY(-3px); box-shadow:0 20px 45px rgba(0,0,0,.45),0 0 45px rgba(201,166,91,.28); }
-    .splash-btn i { font-style:normal; font-size:1.2rem; }
-    .splash-footnote { color:rgba(224,211,183,.55); font-size:.68rem; margin-top:17px; }
-    .splash-door-handle { position:absolute; z-index:1; top:50%; width:7px; height:36px; border-radius:10px; background:linear-gradient(#f2dfad,#9d7739); box-shadow:0 0 15px rgba(201,166,91,.4); }
-    .splash-handle-right { right:calc(50% - 18px); }
-    .splash-handle-left { left:calc(50% - 18px); }
-    #screen-splash.leaving .splash-door-handle { opacity:0; transition:opacity .2s; }
-
-    @media (min-width:900px) {
-      .app { padding-top:24px; }
-      .topbar { order:0; }
-      .header { order:1; }
-      #home-tabs { order:2; }
-      #screen-home,#screen-rooms { order:3; }
-      .mode-grid-6 { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    }
-    @media (max-width:899px) {
-      .app { max-width:680px; }
-      .home-layout { display:flex; flex-direction:column; }
-      .home-profile-panel,.home-game-panel,.home-room-panel { width:100%; }
-      .home-game-panel { order:2; }
-      .home-profile-panel { order:1; }
-      .home-room-panel { order:3; }
-      .mode-grid-6 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .mode-card { min-height:142px; }
-    }
-    @media (max-width:420px) {
-      .app { padding-left:12px; padding-right:12px; gap:13px; }
-      .topbar { padding:9px; }
-      .topbar-right { gap:5px; }
-      .icon-btn { padding:8px 9px; font-size:.72rem; }
-      .header { padding:21px 12px; }
-      .mode-grid-6 { gap:9px; }
-      .mode-card { min-height:132px; padding:12px; }
-      .mode-emoji { font-size:2rem; }
-      .mode-title { font-size:.8rem; }
-      .mode-desc { font-size:.65rem; }
-      .splash-emblem { width:64px; height:64px; }
-      .splash-avatar { width:43px; height:43px; }
-      .splash-amenities { gap:7px; font-size:.61rem; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
-    }
+    .avatar-frame-wrap img,.avatar-frame-wrap>span:first-of-type { position:relative; z-index:2; border-radius:50%; }
+    .af-lvl-1 {--ring-a:#8c641b;--ring-b:#ffe08a;--ring-c:#c18b25;--ring-glow:rgba(240,190,70,.7)}
+    .af-lvl-2 {--ring-a:#1764a8;--ring-b:#8ed8ff;--ring-c:#2369d7;--ring-glow:rgba(70,160,255,.75)}
+    .af-lvl-3 {--ring-a:#087c62;--ring-b:#8cffd9;--ring-c:#19b78b;--ring-glow:rgba(20,210,160,.75)}
+    .af-lvl-4 {--ring-a:#6730a3;--ring-b:#d6a1ff;--ring-c:#8d43d2;--ring-glow:rgba(175,90,255,.78)}
+    .af-lvl-5 {--ring-a:#790d20;--ring-b:#ff526f;--ring-c:#ffb0bd;--ring-glow:rgba(255,35,75,.95)}
+    .af-lvl-5 .avatar-frame-ring { inset:-3px; animation-duration:1.7s; filter:drop-shadow(0 0 8px rgba(255,20,65,.95)); }
+    .avatar-vip-crown { position:absolute; top:-13px; left:50%; transform:translateX(-50%); font-size:1rem; z-index:4; filter:drop-shadow(0 2px 5px #000); }
+    .profile-id-chip {display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.08);font-size:.78rem;color:#f6e08b;direction:ltr;user-select:text}
 
   </style>
   <link rel="manifest" href="manifest.json" />
@@ -1258,33 +1144,24 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="SadFoK" />
+  <meta name="apple-mobile-web-app-title" content="مجلس الألعاب" />
   <link rel="icon" type="image/jpeg" href="avatar1.jpg" />
   <link rel="apple-touch-icon" href="avatar1.jpg" />
 </head>
 <body>
-  <div id="screen-splash" aria-label="بوابة الدخول إلى مجلس صدفوك">
-    <div class="splash-content">
-      <div class="splash-top-pill"><span class="splash-live-dot"></span> مجلس صدفوك للألعاب</div>
-      <div class="splash-emblem"><span>ص</span><i>✦</i></div>
-      <div class="splash-kicker">THE ARABIAN GAME LOUNGE</div>
-      <h1 class="splash-title">SADFoK</h1>
-      <div class="splash-arabic-title">مجلس الألعاب</div>
-      <p class="splash-sub">حيّاكم الله… مكانكم محفوظ، والقهوة جاهزة والتحدّي ينتظركم.</p>
-      <div class="splash-avatars" style="max-width:440px; flex-wrap:wrap;">
-        <img src="avatar1.jpg" class="splash-avatar" alt="شخصية 1" onerror="this.style.display='none'" />
-        <img src="avatar2.jpg" class="splash-avatar" alt="شخصية 2" onerror="this.style.display='none'" />
-        <img src="avatar3.jpg" class="splash-avatar" alt="شخصية 3" onerror="this.style.display='none'" />
-        <img src="avatar4.jpg" class="splash-avatar" alt="شخصية 4" onerror="this.style.display='none'" />
-        <img src="girl_avatar1.jpg" class="splash-avatar" alt="بنت 1" onerror="this.style.display='none'" />
-        <img src="girl_avatar2.jpg" class="splash-avatar" alt="بنت 2" onerror="this.style.display='none'" />
-      </div>
-      <div class="splash-amenities"><span>✦ ألعاب جماعية</span><b></b><span>✦ تحديات مباشرة</span><b></b><span>✦ جمعة الأصدقاء</span></div>
-      <button id="btn-enter-majlis" class="splash-btn" type="button"><span>افتح أبواب المجلس</span><i>←</i></button>
-      <div class="splash-footnote">تجربة خليجية تجمعكم… وتحدّي ما ينسى</div>
+  <div id="screen-splash">
+    <div class="splash-top-pill">☕ مجلس الألعاب</div>
+    <div class="splash-avatars" style="max-width:440px; flex-wrap:wrap;">
+      <img src="avatar1.jpg" class="splash-avatar" alt="شخصية 1" onerror="this.style.display='none'" />
+      <img src="avatar2.jpg" class="splash-avatar" alt="شخصية 2" onerror="this.style.display='none'" />
+      <img src="avatar3.jpg" class="splash-avatar" alt="شخصية 3" onerror="this.style.display='none'" />
+      <img src="avatar4.jpg" class="splash-avatar" alt="شخصية 4" onerror="this.style.display='none'" />
+      <img src="girl_avatar1.jpg" class="splash-avatar" alt="بنت 1" onerror="this.style.display='none'" />
+      <img src="girl_avatar2.jpg" class="splash-avatar" alt="بنت 2" onerror="this.style.display='none'" />
     </div>
-    <div class="splash-door-handle splash-handle-right"></div>
-    <div class="splash-door-handle splash-handle-left"></div>
+    <h1 class="splash-title">مجلس الألعاب</h1>
+    <p class="splash-sub">حيّاكم! القهوة جاهزة والتحدي بدأ</p>
+    <button id="btn-enter-majlis" class="splash-btn" type="button">🚪 ادخل المجلس</button>
   </div>
 
   <div class="app">
@@ -1319,8 +1196,8 @@
 
     <div class="header">
       <div id="hero-emoji" class="hero-emoji">🎮🎨🕵️</div>
-      <h1 id="main-logo" class="logo">مجلس صدفوك</h1>
-      <p id="main-subtitle" class="subtitle">مجلس واحد، ألعاب كثيرة، وتحديات تجمع الأصدقاء — اختَر لعبتك وابدأ جلستك.</p>
+      <h1 id="main-logo" class="logo">مجلس الألعاب</h1>
+      <p id="main-subtitle" class="subtitle">الرسّام • الكل ضد الكل • مافيا • برا السالفة • جمع الفواكه • XO • Family Feud • معرفة الشخصيات</p>
     </div>
 
     <div id="home-tabs" class="home-tabs">
@@ -1328,13 +1205,11 @@
       <button id="tab-rooms" class="tab-btn" type="button">🟢 الغرف الحية</button>
     </div>
 
-    <div id="screen-home" class="card home-layout">
-      <div class="home-profile-panel">
-      <div class="panel-eyebrow">ملف اللاعب</div>
-      <label for="player-name">كيف نناديك في المجلس؟</label>
-      <input type="text" id="player-name" placeholder="اكتب اسمك هنا…" maxlength="16" />
+    <div id="screen-home" class="card">
+      <label for="player-name">اسمك يا بطل</label>
+      <input type="text" id="player-name" placeholder="مثال: خالد / حمد / مريم" maxlength="16" />
 
-      <label>اختر صورتك الرمزية</label>
+      <label>اختر رمزك (الأفاتار)</label>
       <div class="avatar-row" id="avatar-picker">
         <div class="avatar-pick active" data-avatar="avatar1.jpg"><img src="avatar1.jpg" alt="شخصية 1" onerror="this.parentElement.textContent='😎'" /></div>
         <div class="avatar-pick" data-avatar="avatar2.jpg"><img src="avatar2.jpg" alt="شخصية 2" onerror="this.parentElement.textContent='🤠'" /></div>
@@ -1343,11 +1218,8 @@
         <div class="avatar-pick" data-avatar="girl_avatar1.jpg"><img src="girl_avatar1.jpg" alt="بنت 1" onerror="this.parentElement.textContent='👩'" /></div>
         <div class="avatar-pick" data-avatar="girl_avatar2.jpg"><img src="girl_avatar2.jpg" alt="بنت 2" onerror="this.parentElement.textContent='👩‍🦱'" /></div>
       </div>
-      </div>
 
-      <div class="home-game-panel">
-      <div class="panel-eyebrow">اختر مغامرتك</div>
-      <label class="game-section-label">أي لعبة على مزاجك اليوم؟</label>
+      <label>اختر اللعبة</label>
       <div class="mode-grid-6">
         <div class="mode-card active" data-mode="painter"><div class="mode-emoji">🎨</div><div class="mode-title">الرسّام الدخيل</div><div class="mode-desc">ارسم واكشف الدخيل</div></div>
         <div class="mode-card" data-mode="ffa"><div class="mode-emoji">⚡</div><div class="mode-title">الكل ضد الكل</div><div class="mode-desc">أسرع جواب صح</div></div>
@@ -1370,10 +1242,7 @@
         </select>
         <button id="btn-xo-solo" class="btn btn-outline" type="button">🤖 العب مفرد ضد الكمبيوتر فوراً</button>
       </div>
-      </div>
 
-      <div class="home-room-panel">
-      <div class="panel-eyebrow">جهّز جلستك</div>
       <label>خصوصية الغرفة</label>
       <div class="privacy-row">
         <button id="priv-public" class="privacy-btn active" type="button">🌍 عامة (دخول مباشر)</button>
@@ -1386,7 +1255,6 @@
       <input type="text" id="room-code-input" placeholder="4821" inputmode="numeric" maxlength="4" style="direction:ltr; text-align:center; letter-spacing:5px; font-weight:900;" />
       <button id="btn-join" class="btn btn-outline">🚪 ادخل الغرفة</button>
       <div id="home-status" class="status"></div>
-      </div>
     </div>
 
     <div id="screen-rooms" class="card hidden">
@@ -1813,6 +1681,7 @@
         <div class="hud-item"><div class="hud-label">العملات</div><div id="hub-coins" class="hud-val">100</div></div>
         <div class="hud-item"><div class="hud-label">الخبرة XP</div><div id="hub-xp" class="hud-val">0</div></div>
       </div>
+      <div id="hub-vip-status" class="small-note" style="margin:-2px 0 10px;text-align:center;color:#ff8297;font-weight:900;">🔒 VIP يفتح عند المستوى 5</div>
       <button id="btn-daily-reward" class="btn btn-gold" style="margin-bottom:10px;" type="button">🎁 استلم المكافأة اليومية (+50 عملة)</button>
       <div style="font-size:0.84rem; font-weight:800; color:var(--gold-light); margin-bottom:4px;">🏆 الإنجازات</div>
       <div id="hub-achievements" class="small-note" style="text-align:right; margin-bottom:10px;"></div>
@@ -1955,9 +1824,12 @@
       };
     }
     function isImgAvatar(av) { return typeof av === "string" && /\.(jpg|jpeg|png|webp)$/i.test(av.trim()); }
-    function renderAvatarHtml(av, cls = "avatar-img") {
-      if (isImgAvatar(av)) return `<img src="${av}" class="${cls}" alt="avatar" onerror="this.style.display='none'" />`;
-      return `<span>${av || "😎"}</span>`;
+    function renderAvatarHtml(av, cls = "avatar-img", playerLevel = null) {
+      if (typeof renderFramedAvatar === "function") {
+        const lvl = Number(playerLevel) || (typeof myAvatar !== "undefined" && av === myAvatar ? getAccountLevel() : 1);
+        return renderFramedAvatar(av, cls, Math.min(5, Math.max(1, lvl)));
+      }
+      return isImgAvatar(av) ? `<img src="${av}" class="${cls}" alt="avatar" onerror="this.style.display='none'" />` : `<span>${av || "😎"}</span>`;
     }
     const PEER_PREFIX = "majlis-games-gulf-clean-v1-";
     const LIVE_ROOMS_KEY = "majlis_live_rooms_v1";
@@ -2028,7 +1900,7 @@
       const cfg = getDbConfig(), btn = $("btn-admin-db");
       const active = !!(cfg.enabled && cfg.binId && cfg.apiKey);
       btn.classList.toggle("cloud-on", active);
-      btn.textContent = active ? "🗄️ مزامنة ✓" : "🗄️ Admin";
+      btn.textContent = "⚙️ Admin";
     }
     $("btn-admin-db").onclick = () => {
       const cfg = getDbConfig();
@@ -2299,9 +2171,9 @@
       box.classList.remove("hidden"); list.innerHTML = "";
       entries.forEach(([pid, req]) => {
         const row = document.createElement("div"); row.className = "player-item";
-        row.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(req.avatar)}</span><span>${req.name}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" type="button">قبول</button><button class="btn btn-outline btn-sm" type="button">رفض</button></div>`;
+        row.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(req.avatar, "avatar-img", req.level)}</span><span>${req.name}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-gold btn-sm" type="button">قبول</button><button class="btn btn-outline btn-sm" type="button">رفض</button></div>`;
         const [ok, no] = row.querySelectorAll("button");
-        ok.onclick = () => { const running = state.phase !== "lobby" && state.phase !== "result"; clientConns[pid] = req.conn; if (!state.players.some(p => p.id === pid)) state.players.push({ id: pid, name: req.name, avatar: req.avatar, score: 0, isBot: false, waiting: running }); delete pendingRequests[pid]; try { req.conn.send({ type: "approved", waiting: running }); } catch (e) {} renderPendingRequests(); syncState(); };
+        ok.onclick = () => { const running = state.phase !== "lobby" && state.phase !== "result"; clientConns[pid] = req.conn; if (!state.players.some(p => p.id === pid)) state.players.push({ id: pid, profileId:req.profileId, name: req.name, avatar: req.avatar, level:req.level||1, score: 0, isBot: false, waiting: running }); delete pendingRequests[pid]; try { req.conn.send({ type: "approved", waiting: running }); } catch (e) {} renderPendingRequests(); syncState(); };
         no.onclick = () => { try { req.conn.send({ type: "rejected" }); req.conn.close(); } catch (e) {} delete pendingRequests[pid]; renderPendingRequests(); };
         list.appendChild(row);
       });
@@ -2320,7 +2192,7 @@
         const tag = p.waiting ? `<span class="badge badge-wait">بانتظار الجولة</span>` : (p.isBot ? `<span class="badge badge-bot">بوت 🤖</span>` : (i === 0 ? `<span class="badge">راعي الغرفة</span>` : `<span class="badge">جاهز</span>`));
         const canKick = isHost && p.id !== myId && i !== 0;
         const kickBtn = canKick ? `<button class="btn btn-outline btn-sm kick-btn" style="border-color:rgba(255,77,87,0.6);color:#ff9ea3;padding:4px 8px;" type="button">طرد</button>` : "";
-        li.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar)}</span><span>${dispName}${p.id === myId ? " (أنت)" : ""}</span></div><div style="display:flex;align-items:center;gap:6px;">${tag}${kickBtn}</div>`;
+        li.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar, "avatar-img", p.level)}</span><span>${dispName}${p.id === myId ? " (أنت)" : ""}</span></div><div style="display:flex;align-items:center;gap:6px;">${tag}${kickBtn}</div>`;
         if (canKick) {
           li.querySelector(".kick-btn").onclick = () => {
             if (clientConns[p.id]) {
@@ -2378,7 +2250,7 @@
       sorted.forEach((p, i) => {
         const sc = p.score || 0;
         const li = document.createElement("li"); li.className = "lb-item" + (i===0?" top1":"");
-        li.innerHTML = `<div class="player-left"><span class="lb-rank">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</span><span class="player-avatar">${renderAvatarHtml(p.avatar)}</span><div><span>${p.name}</span><span class="lb-level">${getLevelTitle(sc)}</span></div></div><span class="lb-score">${sc} نقطة</span>`;
+        li.innerHTML = `<div class="player-left"><span class="lb-rank">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</span><span class="player-avatar">${renderAvatarHtml(p.avatar, "avatar-img", p.level)}</span><div><span>${p.name}</span><span class="lb-level">${getLevelTitle(sc)}</span></div></div><span class="lb-score">${sc} نقطة</span>`;
         ul.appendChild(li);
       });
     }
@@ -2427,7 +2299,7 @@
         if (isMafia) {
           const rList = $("mafia-final-reveal-list"); rList.innerHTML = "";
           const labels = { mafia:"🔪 مافيا", police:"👮 شرطي", doctor:"🩺 طبيب", citizen:"🧑 مواطن" };
-          getActivePlayers().forEach(p => { const li = document.createElement("li"); li.className = "player-item"; li.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar)}</span><span>${p.name}</span></div><span class="badge">${labels[state.mafiaRoles[p.id]] || "🧑 مواطن"}</span>`; rList.appendChild(li); });
+          getActivePlayers().forEach(p => { const li = document.createElement("li"); li.className = "player-item"; li.innerHTML = `<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar, "avatar-img", p.level)}</span><span>${p.name}</span></div><span class="badge">${labels[state.mafiaRoles[p.id]] || "🧑 مواطن"}</span>`; rList.appendChild(li); });
           if (state.mafiaActionLog && state.mafiaActionLog.length) {
             const sep = document.createElement("li");
             sep.className = "player-item";
@@ -2499,7 +2371,7 @@
       const isMyTurn = !!(curPlayer && curPlayer.id === myId);
       if ($("fruits-hud-turn")) $("fruits-hud-turn").textContent = curPlayer ? curPlayer.name : "---";
       const ring = $("fruits-ring"); ring.innerHTML = "";
-      active.forEach((p, i) => { const r = active[(i+1)%active.length]; const d = document.createElement("div"); d.className = "seat-pill" + (p.id===myId?" me":""); d.innerHTML = `${i===curIdx?"🎯 ":""}${renderAvatarHtml(p.avatar, "avatar-img-sm")} ${p.name} → ${r?r.name:""}`; ring.appendChild(d); });
+      active.forEach((p, i) => { const r = active[(i+1)%active.length]; const d = document.createElement("div"); d.className = "seat-pill" + (p.id===myId?" me":""); d.innerHTML = `${i===curIdx?"🎯 ":""}${renderAvatarHtml(p.avatar, "avatar-img-sm", p.level)} ${p.name} → ${r?r.name:""}`; ring.appendChild(d); });
       const hand = state.fruitHands[myId] || [], canP = !!hasThreeSameFruit(hand);
       const pBtn = $("btn-pingo"); pBtn.classList.toggle("disabled-pingo", !canP);
       pBtn.onclick = () => { if (!canP) return; if (isHost) claimPingo(myId); else sendToHost({ type: "fruit_pingo" }); };
@@ -2785,7 +2657,7 @@
       getActivePlayers().filter(p => p.id !== myId).forEach(p => {
         const b = document.createElement("button");
         b.className = "vote-btn";
-        b.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm")} ${p.name}</span><span>تصويت</span>`;
+        b.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm", p.level)} ${p.name}</span><span>تصويت</span>`;
         b.onclick = () => {
           if (hasVoted) return;
           hasVoted = true;
@@ -2915,7 +2787,7 @@
       const mates=getActivePlayers().filter(p=>p.id!==myId&&state.mafiaRoles[p.id]===r); const mb=$("mafia-teammate-box");
       if((r==="mafia"||r==="police")&&mates.length){mb.classList.remove("hidden");mb.textContent=`${mates.map(m=>m.name).join(" و ")} معك`;}else mb.classList.add("hidden");
       const ul=$("mafia-all-players");ul.innerHTML="";
-      getActivePlayers().forEach(p=>{const li=document.createElement("li");li.className="player-item";li.innerHTML=`<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar)}</span><span>${p.name}</span></div><span class="badge">؟</span>`;ul.appendChild(li);});
+      getActivePlayers().forEach(p=>{const li=document.createElement("li");li.className="player-item";li.innerHTML=`<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar, "avatar-img", p.level)}</span><span>${p.name}</span></div><span class="badge">؟</span>`;ul.appendChild(li);});
       $("btn-mafia-start-night").classList.toggle("hidden",!isHost); $("mafia-role-wait").classList.toggle("hidden",isHost);
     }
     function seedBotConsensusPick(step){
@@ -3114,7 +2986,7 @@
             const whoPicked=activeTeamMembers.filter(m=>(state.mafiaTeamPicks||{})[m.id]===p.id).map(m=>m.isBot?`${m.name} 🤖`:m.name);
             if(whoPicked.length) tag=`يريده: ${whoPicked.join("، ")}`;
           }
-          b.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm")} ${p.name}</span><span>${tag}</span>`;
+          b.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm", p.level)} ${p.name}</span><span>${tag}</span>`;
           b.onclick=()=>{
             if(blocked)return;
             if(isConsensus){
@@ -3228,7 +3100,7 @@
       if(aliveNon.length<=aliveM.length){state.phase="result";state.resultEmoji="🔪🩸";state.winnerText="فازت المافيا!";state.resultDetail="سيطرت المافيا";syncState();return;}
       state.phase="mafia_report"; syncState();
     }
-    function renderMafiaReportScreen(){ $("mafia-report-title").textContent=state.mafiaReportTitle; $("mafia-report-desc").textContent=state.mafiaReportDesc; const ul=$("mafia-status-list");ul.innerHTML=""; getActivePlayers().forEach(p=>{const li=document.createElement("li");li.className="player-item"+(state.mafiaAlive[p.id]?"":" dead");li.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm")} ${p.name}</span><span class="badge">${state.mafiaAlive[p.id]?"حي":"خارج"}</span>`;ul.appendChild(li);}); $("btn-mafia-next-round").classList.toggle("hidden",!isHost); $("mafia-report-wait").classList.toggle("hidden",isHost); }
+    function renderMafiaReportScreen(){ $("mafia-report-title").textContent=state.mafiaReportTitle; $("mafia-report-desc").textContent=state.mafiaReportDesc; const ul=$("mafia-status-list");ul.innerHTML=""; getActivePlayers().forEach(p=>{const li=document.createElement("li");li.className="player-item"+(state.mafiaAlive[p.id]?"":" dead");li.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm", p.level)} ${p.name}</span><span class="badge">${state.mafiaAlive[p.id]?"حي":"خارج"}</span>`;ul.appendChild(li);}); $("btn-mafia-next-round").classList.toggle("hidden",!isHost); $("mafia-report-wait").classList.toggle("hidden",isHost); }
     $("btn-mafia-start-night").onclick=startMafiaNight; $("btn-mafia-next-round").onclick=()=>{if(!isHost)return;state.mafiaRound++;startMafiaNight();};
 
     // برا السالفة
@@ -3242,7 +3114,7 @@
       state.barraPairs = pairs.length ? pairs : ids.map(a=>({askerId:a,targetId:a})); state.barraPairIdx=0; state.barraVotes={}; state.barraOptions=shuffleArray([state.barraWord,...shuffleArray(pool.filter(w=>w!==state.barraWord)).slice(0,5)]); state.phase="barra_role"; syncState(); }
     function renderBarraRoleScreen(){ const out=state.barraOutId===myId; $("barra-role-title").textContent=out?"أنت برا السالفة!":state.barraWord; $("barra-role-hint").textContent=WORDS[state.barraCategory]?.label||""; $("btn-barra-start-qa").classList.toggle("hidden",!isHost); $("barra-role-wait").classList.toggle("hidden",isHost); }
     function renderBarraQaScreen(){ const pair=state.barraPairs[state.barraPairIdx]||{}; const a=state.players.find(p=>p.id===pair.askerId),t=state.players.find(p=>p.id===pair.targetId); $("barra-qa-cat").textContent=WORDS[state.barraCategory]?.label||""; $("barra-qa-num").textContent=`${state.barraPairIdx+1}/${state.barraPairs.length}`; $("barra-qa-total").textContent=getActivePlayers().length; $("barra-qa-pair").textContent=`${a?.name||""} ← ${t?.name||""}`; $("btn-barra-next-qa").classList.toggle("hidden",!isHost); $("barra-qa-wait").classList.toggle("hidden",isHost); }
-    function renderBarraVoteScreen(){ const l=$("barra-vote-list");l.innerHTML=""; getActivePlayers().filter(p=>p.id!==myId).forEach(p=>{const b=document.createElement("button");b.className="vote-btn";b.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm")} ${p.name}</span><span>تصويت</span>`;b.onclick=()=>{if(barraVoted)return;barraVoted=true;b.classList.add("selected");if(isHost)regBarraVote(myId,p.id);else sendToHost({type:"barra_vote",targetId:p.id});};l.appendChild(b);}); }
+    function renderBarraVoteScreen(){ const l=$("barra-vote-list");l.innerHTML=""; getActivePlayers().filter(p=>p.id!==myId).forEach(p=>{const b=document.createElement("button");b.className="vote-btn";b.innerHTML=`<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(p.avatar, "avatar-img-sm", p.level)} ${p.name}</span><span>تصويت</span>`;b.onclick=()=>{if(barraVoted)return;barraVoted=true;b.classList.add("selected");if(isHost)regBarraVote(myId,p.id);else sendToHost({type:"barra_vote",targetId:p.id});};l.appendChild(b);}); }
     function maybeBarraBotVotes(){
       if(!isHost||state.phase!=="barra_vote")return;
       const active=getActivePlayers();
@@ -3380,12 +3252,12 @@
             if(state.players.length>=16){try{conn.send({type:"full"});conn.close();}catch(e){}return;}
             const run=state.phase!=="lobby"&&state.phase!=="result";
             if(state.roomPrivacy==="private"){
-              pendingRequests[conn.peer]={conn,profileId:profId,name:cleanName,avatar:msg.avatar||"avatar1.jpg"};
+              pendingRequests[conn.peer]={conn,profileId:profId,name:cleanName,avatar:msg.avatar||"avatar1.jpg",level:msg.level||1};
               try{conn.send({type:"pending_approval"});}catch(e){}
               renderPendingRequests();
             }else{
               clientConns[conn.peer]=conn;
-              state.players.push({id:conn.peer,profileId:profId,name:cleanName,avatar:msg.avatar||"avatar1.jpg",score:0,isBot:false,waiting:run});
+              state.players.push({id:conn.peer,profileId:profId,name:cleanName,avatar:msg.avatar||"avatar1.jpg",level:msg.level||1,score:0,isBot:false,waiting:run});
               try{conn.send({type:"approved",waiting:run});}catch(e){}
               const jNote = { type: "presence_toast", text: run ? `🟢 ${cleanName} دخل (ينتظر الجولة القادمة)` : `🟢 ${cleanName} دخل الغرفة` };
               showReactionToast("المجلس", "🟢", jNote.text);
@@ -3531,9 +3403,10 @@
           clearJoinTimers();
           clearTimeout(joinConnGuardTimer);
           $("home-status").textContent = "تم الاتصال ✓";
-          conn.send({ type: "join", profileId: myProfileId, name: myName, avatar: myAvatar });
+          conn.send({ type: "join", profileId: myProfileId, name: myName, avatar: myAvatar, level: getAccountLevel() });
         });
         conn.on("data",msg=>{
+          if(msg.type==="win_reward" && msg.token){ grantWinCoinsOnce(msg.token); }
           if(msg.type==="migrate_room" && msg.code){
             showReactionToast("المجلس", "🚀", `ينقلكم صاحب الغرفة إلى غرفة #${msg.code}...`);
             setTimeout(() => {
@@ -3876,7 +3749,7 @@
           b.style.fontSize = "0.82rem";
           b.disabled = (myTeam !== team) || !!state.feudCaptConfirmed?.[team];
           const label = voters.length ? `${voters.length}` : "اختيار";
-          b.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(m.avatar, "avatar-img-sm")} ${formatBotName(m.name, m.isBot)}</span><span class="badge">${label}</span>`;
+          b.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${renderAvatarHtml(m.avatar, "avatar-img-sm", m.level)} ${formatBotName(m.name, m.isBot)}</span><span class="badge">${label}</span>`;
           b.onclick = () => {
             if(myTeam !== team || state.feudCaptConfirmed?.[team]) return;
             if(isHost) handleFeudCaptVote(myId, m.id);
@@ -4221,17 +4094,17 @@
     }
 
     const PROG_KEY = "majlis_progression_v1";
+    function defaultProg() { return { xp:0, coins:100, plays:0, wins:0, lastDaily:"", frames:["ذهبي كلاسيكي"], activeFrame:"ذهبي كلاسيكي", achievements:[], gallery:[], friends:[], _updatedAt:Date.now() }; }
     function loadProg() {
-      try {
-        return JSON.parse(localStorage.getItem(PROG_KEY) || "null") || {
-          xp: 0, coins: 100, lastDaily: "", frames: ["ذهبي كلاسيكي"], activeFrame: "ذهبي كلاسيكي",
-          achievements: [], gallery: [], friends: []
-        };
-      } catch (e) {
-        return { xp: 0, coins: 100, lastDaily: "", frames: ["ذهبي كلاسيكي"], activeFrame: "ذهبي كلاسيكي", achievements: [], gallery: [], friends: [] };
-      }
+      try { const p = JSON.parse(localStorage.getItem(PROG_KEY) || "null") || defaultProg();
+        p.xp = Number(p.xp)||0; p.coins = Number.isFinite(Number(p.coins)) ? Number(p.coins) : 100;
+        p.plays = Number(p.plays)||0; p.wins = Number(p.wins)||0;
+        p.achievements = Array.isArray(p.achievements)?p.achievements:[]; p.gallery=Array.isArray(p.gallery)?p.gallery:[]; p.friends=Array.isArray(p.friends)?p.friends:[]; p.frames=Array.isArray(p.frames)?p.frames:["ذهبي كلاسيكي"];
+        return p;
+      } catch (e) { return defaultProg(); }
     }
-    function saveProg(p) { try { localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
+    function saveProg(p) { try { p._updatedAt = Date.now(); localStorage.setItem(PROG_KEY, JSON.stringify(p)); } catch (e) {} }
+    function getAccountLevel(p = loadProg()) { return Math.min(5, Math.max(1, 1 + Math.floor((Number(p.xp)||0) / 100))); }
     function grantXpAndCoins(xpAdd, coinsAdd, achTitle) {
       const p = loadProg();
       p.xp = (p.xp || 0) + (xpAdd || 0);
@@ -4241,8 +4114,10 @@
     }
     function renderHubModal() {
       const p = loadProg();
-      const lvl = Math.floor((p.xp || 0) / 100) + 1;
+      const lvl = getAccountLevel(p);
+      const idEl = $("hub-my-id"); if (idEl) idEl.textContent = myProfileId;
       $("hub-level").textContent = lvl;
+      const vipStatus = $("hub-vip-status"); if (vipStatus) vipStatus.textContent = lvl >= 5 ? "👑 VIP مفعل — الإطار القرمزي المتوهج" : `🔒 يتبقى ${5-lvl} مستوى لفتح VIP`;
       $("hub-coins").textContent = p.coins || 0;
       $("hub-xp").textContent = p.xp || 0;
       const today = new Date().toISOString().slice(0, 10);
@@ -4286,6 +4161,7 @@
       });
     }
     if ($("btn-profile-hub")) $("btn-profile-hub").onclick = () => { renderHubModal(); $("majlis-hub-modal").classList.remove("hidden"); };
+    if ($("hub-my-id")) $("hub-my-id").textContent = myProfileId;
     if ($("btn-close-hub")) $("btn-close-hub").onclick = () => $("majlis-hub-modal").classList.add("hidden");
     if ($("btn-daily-reward")) $("btn-daily-reward").onclick = () => {
       const p = loadProg(); const today = new Date().toISOString().slice(0, 10);
@@ -4785,7 +4661,7 @@
         sp.classList.add("leaving");
         document.body.classList.remove("splash-locked");
         playWelcomeReaction();
-        setTimeout(() => sp.classList.add("hidden"), 860);
+        setTimeout(() => sp.classList.add("hidden"), 480);
       };
     }
 
@@ -5000,7 +4876,20 @@
       return lvl;
     }
 
-    // Track plays/sorting on every game end + 5 points per win
+    // One-time victory reward: +5 coins for the actual winner only.
+    function grantWinCoinsOnce(token) {
+      if (!token) return;
+      const key = "majlis_win_rewards_v1";
+      let seen = []; try { seen = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+      if (seen.includes(token)) return;
+      seen.push(token); if (seen.length > 80) seen = seen.slice(-80);
+      try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+      const p = loadProg(); p.coins = (p.coins || 0) + 5; p.wins = (p.wins || 0) + 1; saveProg(p);
+      if ($("hub-coins")) { $("hub-coins").textContent = p.coins; }
+      showReactionToast("مكافأة الفوز", "🪙", "ربحت 5 عملات إضافية!");
+    }
+
+    // Track plays/sorting on every game end + 5 coins for the winner
     const origHandleStateUpdateV43 = handleStateUpdate;
     handleStateUpdate = function() {
       if (isHost && state.phase === "result" && !state.__v43Awarded) {
@@ -5008,7 +4897,12 @@
         const active = getActivePlayers();
         active.forEach(p => { p.plays = (p.plays || 0) + 1; });
         const sorted = [...active].sort((a, b) => (b.score || 0) - (a.score || 0));
-        if (sorted[0]) sorted[0].score = (sorted[0].score || 0) + 5;
+        if (sorted[0]) {
+          sorted[0].score = (sorted[0].score || 0) + 5;
+          const rewardToken = `${roomCode || "solo"}:${state.gameMode}:${Date.now()}`;
+          if (sorted[0].id === myId) grantWinCoinsOnce(rewardToken);
+          else if (clientConns[sorted[0].id] && clientConns[sorted[0].id].open) { try { clientConns[sorted[0].id].send({type:"win_reward", token:rewardToken}); } catch(e){} }
+        }
         const meProg = loadProg();
         meProg.plays = (meProg.plays || 0) + 1;
         meProg.xp = (meProg.xp || 0) + 35;
@@ -5041,6 +4935,15 @@
         rec.friendRequests = rec.friendRequests || {};
         rec.online = rec.online || {};
         rec.online[myProfileId] = Date.now();
+        // Automatic profile progression sync: newest timestamp wins; no player action required.
+        rec.profiles = rec.profiles || {};
+        const localProg = loadProg();
+        const cloudProg = rec.profiles[myProfileId];
+        if (cloudProg && Number(cloudProg._updatedAt || 0) > Number(localProg._updatedAt || 0)) {
+          try { localStorage.setItem(PROG_KEY, JSON.stringify(cloudProg)); } catch(e) {}
+        } else {
+          rec.profiles[myProfileId] = localProg;
+        }
         if (targetId && addReq) {
           rec.friendRequests[targetId] = rec.friendRequests[targetId] || [];
           if (!rec.friendRequests[targetId].some(x => x.from === addReq.from)) {
@@ -5119,6 +5022,8 @@
     };
 
     // Poll incoming friend requests & online status every 8s
+    // Automatic background sync on entry and periodically; no manual sync button needed.
+    setTimeout(() => syncFriendRequestsCloud(null, null, null), 1200);
     setInterval(() => { syncFriendRequestsCloud(null, null, null); }, 8000);
 
 
@@ -5155,21 +5060,7 @@
     pingOnlinePresence();
     setInterval(pingOnlinePresence, 6000);
 
-    function getActiveFrameLevel() {
-      const p = loadProg();
-      const map = {
-        "ذهبي - المستوى 1": 1,
-        "ذهبي كلاسيكي": 1,
-        "أخضر - المستوى 2": 2,
-        "زمردي - المستوى 3": 3,
-        "بنفسجي - المستوى 4": 4,
-        "أحمر VIP مع تاج 👑 - المستوى 5": 5,
-        "إطار المجلس الملكي": 1,
-        "إطار نيون أزرق": 3,
-        "إطار عنابي عُماني": 4
-      };
-      return map[p.activeFrame] || 1;
-    }
+    function getActiveFrameLevel() { return getAccountLevel(loadProg()); }
 
     function renderFramedAvatar(av, cls = "avatar-img", lvl = null) {
       const useLvl = lvl || getActiveFrameLevel();
@@ -5328,7 +5219,7 @@
           if (sp) {
             sp.classList.add("leaving");
             document.body.classList.remove("splash-locked");
-            setTimeout(function() { sp.classList.add("hidden"); }, 900);
+            setTimeout(function() { sp.classList.add("hidden"); }, 220);
           }
         });
       }
