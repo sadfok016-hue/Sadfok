@@ -1774,6 +1774,456 @@
       }
     }
 
+
+    /* ============================================================
+       SadFoK v49: Mafia 1st-Person Noir Table, Auction Redesign,
+       & Distinct Full Themes for Every Game
+       ============================================================ */
+
+    /* --- Distinct Full Themes for ALL 10 Games --- */
+    body.theme-painter .card {
+      background: linear-gradient(160deg, rgba(36,26,14,0.88), rgba(16,12,8,0.94));
+      border-color: rgba(245,180,65,0.48);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.52), 0 0 28px rgba(245,180,65,0.14);
+    }
+    body.theme-ffa .card {
+      background: linear-gradient(160deg, rgba(8,26,42,0.9), rgba(5,12,24,0.95));
+      border-color: rgba(56,189,248,0.48);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.55), 0 0 30px rgba(56,189,248,0.18);
+    }
+    body.theme-ffa .hud-item { border-color: rgba(56,189,248,0.3); background: rgba(56,189,248,0.06); }
+    body.theme-ffa .btn-gold { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #04101c; }
+
+    body.theme-mafia .card {
+      background: linear-gradient(165deg, rgba(22,8,10,0.9), rgba(8,4,5,0.96));
+      border-color: rgba(220,38,38,0.48);
+      box-shadow: 0 22px 58px rgba(0,0,0,0.68), 0 0 34px rgba(185,28,28,0.2);
+    }
+    body.theme-mafia .hud-item { border-color: rgba(220,38,38,0.34); background: rgba(185,28,28,0.1); }
+    body.theme-mafia .btn-gold { background: linear-gradient(135deg, #991b1b, #ef4444); color: #fff; }
+
+    body.theme-barra .card {
+      background: linear-gradient(160deg, rgba(8,30,24,0.9), rgba(5,14,12,0.95));
+      border-color: rgba(16,185,129,0.44);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.54), 0 0 26px rgba(16,185,129,0.16);
+    }
+    body.theme-barra .hud-item { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.07); }
+
+    body.theme-fruits .card {
+      background: linear-gradient(160deg, rgba(26,34,10,0.9), rgba(12,16,6,0.95));
+      border-color: rgba(163,230,53,0.45);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.52), 0 0 28px rgba(163,230,53,0.16);
+    }
+    body.theme-fruits .hud-item { border-color: rgba(163,230,53,0.3); background: rgba(163,230,53,0.07); }
+
+    body.theme-xo .card {
+      background: linear-gradient(160deg, rgba(20,18,46,0.92), rgba(9,9,24,0.96));
+      border-color: rgba(129,140,248,0.48);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.56), 0 0 30px rgba(129,140,248,0.2);
+    }
+    body.theme-xo .hud-item { border-color: rgba(129,140,248,0.34); background: rgba(129,140,248,0.08); }
+
+    body.theme-feud .card {
+      background: linear-gradient(160deg, rgba(16,24,52,0.92), rgba(8,10,24,0.96));
+      border-color: rgba(250,204,21,0.52);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.58), 0 0 30px rgba(250,204,21,0.18);
+    }
+    body.theme-feud .hud-item { border-color: rgba(250,204,21,0.34); background: rgba(250,204,21,0.07); }
+
+    body.theme-chars .card {
+      background: linear-gradient(160deg, rgba(36,24,14,0.9), rgba(16,10,6,0.95));
+      border-color: rgba(217,119,6,0.48);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.56), 0 0 28px rgba(217,119,6,0.18);
+    }
+    body.theme-chars .hud-item { border-color: rgba(217,119,6,0.32); background: rgba(217,119,6,0.08); }
+
+    body.theme-contexto .card {
+      background: linear-gradient(160deg, rgba(8,28,32,0.9), rgba(5,12,16,0.96));
+      border-color: rgba(45,212,191,0.44);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.54), 0 0 26px rgba(45,212,191,0.16);
+    }
+    body.theme-contexto .hud-item { border-color: rgba(45,212,191,0.3); background: rgba(45,212,191,0.07); }
+
+    body.theme-auction .card {
+      background: linear-gradient(165deg, rgba(38,14,48,0.92), rgba(14,6,20,0.96));
+      border-color: rgba(234,179,8,0.56);
+      box-shadow: 0 22px 58px rgba(0,0,0,0.62), 0 0 36px rgba(192,132,252,0.22);
+    }
+    body.theme-auction .hud-item { border-color: rgba(234,179,8,0.36); background: rgba(192,132,252,0.09); }
+    body.theme-auction .btn-gold { background: linear-gradient(135deg, #ca8a04, #facc15, #f59e0b); color: #1d1002; }
+
+    /* ============================================================
+       MAFIA: First-Person Noir Round Table Scene
+       ============================================================ */
+    .mafia-pov-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(160,32,32,0.22), transparent 52%),
+        radial-gradient(circle at 50% 60%, rgba(72,38,18,0.28), rgba(5,4,6,0.96) 72%),
+        linear-gradient(180deg, #070506 0%, #12090a 48%, #060405 100%);
+      border: 1px solid rgba(220,38,38,0.38);
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.85), 0 18px 40px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 14px 10px 16px;
+      margin-bottom: 10px;
+      perspective: 900px;
+    }
+    /* Hanging noir lamp glow */
+    .mafia-lamp-beam {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 220px;
+      background: radial-gradient(ellipse at top, rgba(255,212,160,0.22), rgba(220,38,38,0.06) 52%, transparent 78%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Seated noir suspects around the table */
+    .mafia-suspects-arc {
+      position: absolute;
+      top: 16px;
+      left: 0;
+      right: 0;
+      height: 150px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 8px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .mafia-suspect {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      transform: translateY(var(--arc-y, 0px));
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.9));
+    }
+    .mafia-suspect-svg {
+      width: 62px;
+      height: 92px;
+    }
+    @keyframes mafiaEyeGlance {
+      0%, 100% { transform: translateX(0); }
+      22%      { transform: translateX(-2.5px); }
+      48%      { transform: translateX(2.5px); }
+      72%      { transform: translateX(0); }
+    }
+    @keyframes cigarEmberPulse {
+      0%, 100% { opacity: 0.65; r: 2.1; }
+      50%      { opacity: 1; r: 3.1; }
+    }
+    @keyframes smokeDrift {
+      0%   { opacity: 0; transform: translateY(0) scaleX(0.8); }
+      40%  { opacity: 0.42; }
+      100% { opacity: 0; transform: translateY(-28px) translateX(6px) scaleX(1.35); }
+    }
+    .mafia-pupil { animation: mafiaEyeGlance 4.2s ease-in-out infinite; }
+    .mafia-suspect:nth-child(2) .mafia-pupil { animation-delay: -1.3s; }
+    .mafia-suspect:nth-child(3) .mafia-pupil { animation-delay: -2.6s; }
+    .mafia-cigar-ember { animation: cigarEmberPulse 2.4s ease-in-out infinite; }
+    .mafia-smoke { animation: smokeDrift 3.6s ease-out infinite; transform-origin: center; }
+
+    .mafia-suspect-name {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #f3d6d6;
+      background: rgba(0,0,0,0.72);
+      border: 1px solid rgba(220,38,38,0.28);
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-top: -6px;
+      max-width: 70px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Dark-brown round wooden table surface (1st person perspective) */
+    .mafia-round-table {
+      position: relative;
+      z-index: 3;
+      width: 112%;
+      min-height: 196px;
+      border-radius: 50% 50% 18% 18% / 44% 44% 12% 12%;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(120,66,34,0.88) 0%, rgba(62,31,16,0.95) 54%, rgba(28,12,8,0.99) 100%);
+      border-top: 6px solid #2b1409;
+      box-shadow:
+        0 -8px 26px rgba(0,0,0,0.8),
+        inset 0 18px 40px rgba(0,0,0,0.5),
+        inset 0 -10px 24px rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 20px;
+    }
+    /* Subtle wood grain lines */
+    .mafia-round-table::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-linear-gradient(
+        8deg,
+        rgba(255,220,180,0.03) 0px,
+        rgba(255,220,180,0.03) 2px,
+        transparent 2px,
+        transparent 14px
+      );
+      pointer-events: none;
+    }
+    /* Opponent face-down mini cards on the far edge of the table */
+    .mafia-opp-cards {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 10px;
+      z-index: 2;
+    }
+    .mafia-mini-card {
+      width: 30px;
+      height: 42px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #171214, #090708);
+      border: 1px solid rgba(220,38,38,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #dc2626;
+      font-size: 0.65rem;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.75);
+      transform: perspective(120px) rotateX(28deg);
+    }
+    /* Vintage gun silhouette resting on table side */
+    .mafia-table-prop-gun {
+      position: absolute;
+      left: 16px;
+      top: 46%;
+      font-size: 1.55rem;
+      opacity: 0.55;
+      transform: rotate(-22deg);
+      filter: drop-shadow(0 4px 8px #000);
+      pointer-events: none;
+    }
+    .mafia-table-prop-cigar {
+      position: absolute;
+      right: 18px;
+      top: 48%;
+      font-size: 1.3rem;
+      opacity: 0.65;
+      transform: rotate(16deg);
+      filter: drop-shadow(0 4px 8px #000);
+      pointer-events: none;
+    }
+
+    /* Interactive 3D Flippable Black Blood-Dripping "مافيا" Card */
+    .mafia-card-slot {
+      position: relative;
+      z-index: 4;
+      width: 146px;
+      height: 192px;
+      perspective: 900px;
+      cursor: pointer;
+    }
+    .mafia-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(.22,.9,.28,1);
+    }
+    .mafia-card-slot.flipped .mafia-card-inner {
+      transform: rotateY(180deg) translateY(-10px) scale(1.06);
+    }
+    .mafia-card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.85);
+    }
+    .mafia-card-back {
+      background: linear-gradient(155deg, #171215 0%, #090708 65%, #1d0609 100%);
+      border: 2px solid rgba(220,38,38,0.82);
+    }
+    .mafia-blood-word {
+      font-size: 1.95rem;
+      font-weight: 900;
+      color: #ef1c2b;
+      letter-spacing: 1px;
+      text-shadow: 0 0 14px rgba(239,28,43,0.75), 0 3px 0 #45050a;
+      position: relative;
+      line-height: 1.1;
+    }
+    .mafia-blood-drips {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: -2px;
+    }
+    .mafia-blood-drips span {
+      display: block;
+      width: 4px;
+      background: linear-gradient(180deg, #ef1c2b, #7f0912);
+      border-radius: 0 0 6px 6px;
+      animation: dripPulse 2.4s ease-in-out infinite;
+    }
+    .mafia-blood-drips span:nth-child(1) { height: 14px; }
+    .mafia-blood-drips span:nth-child(2) { height: 28px; animation-delay: 0.4s; }
+    .mafia-blood-drips span:nth-child(3) { height: 18px; animation-delay: 0.9s; }
+    .mafia-blood-drips span:nth-child(4) { height: 24px; animation-delay: 1.3s; }
+    @keyframes dripPulse {
+      0%, 100% { transform: scaleY(1); }
+      50%      { transform: scaleY(1.18); }
+    }
+    .mafia-tap-hint {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fecaca;
+      background: rgba(185,28,28,0.34);
+      border: 1px solid rgba(248,113,113,0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      animation: pulseGlowRed 1.9s ease-in-out infinite;
+    }
+    @keyframes pulseGlowRed {
+      0%, 100% { box-shadow: 0 0 8px rgba(239,68,68,0.3); }
+      50%      { box-shadow: 0 0 18px rgba(239,68,68,0.72); }
+    }
+    .mafia-card-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #240c10 0%, #0d0709 62%, #1d1215 100%);
+      border: 2px solid #f59e0b;
+    }
+    .mafia-card-front .secret-emoji { font-size: 2.3rem; margin-bottom: 4px; }
+    .mafia-card-front .secret-word { font-size: 1.25rem; color: #fff1c9; margin: 0; }
+
+    /* First-person reaching gloved hand animation */
+    .mafia-reach-hand {
+      position: absolute;
+      bottom: -86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0) scale(0.95);
+      font-size: 3.1rem;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 8px 18px #000) brightness(0.75) contrast(1.2);
+      transition: transform 0.55s cubic-bezier(.2,.9,.2,1), opacity 0.3s ease;
+    }
+    .mafia-pov-stage.hand-reaching .mafia-reach-hand {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-120px) scale(1.1);
+    }
+
+    /* Translucent noir menu revealed after flipping the card */
+    .mafia-glass-menu {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(14,8,10,0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(220,38,38,0.34);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      animation: screenEnterRoyal 0.36s ease both;
+    }
+    .mafia-night-table-banner {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 0%, rgba(185,28,28,0.28), rgba(40,18,10,0.85) 75%);
+      border: 1px solid rgba(220,38,38,0.42);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       AUCTION: Velvet-Gold Scratch Card (Canvas Gold Foil)
+       ============================================================ */
+    .auc-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(234,179,8,0.22), rgba(147,51,234,0.22));
+      border: 1px solid rgba(250,204,21,0.5);
+      color: #fef08a;
+      font-size: 0.74rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .auc-scratch-frame {
+      position: relative;
+      border-radius: 18px;
+      padding: 20px 14px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250,204,21,0.16), transparent 60%),
+        linear-gradient(145deg, #2a0e36, #14081c);
+      border: 2px solid #eab308;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.58), inset 0 0 24px rgba(234,179,8,0.14);
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+    .auc-scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      cursor: crosshair;
+      touch-action: none;
+      border-radius: 16px;
+      transition: opacity 0.35s ease;
+    }
+    .auc-scratch-canvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .auc-scratch-tap-btn {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(10,6,14,0.82);
+      border: 1px solid rgba(250,204,21,0.65);
+      color: #fef08a;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .auc-scratch-tap-btn.hidden { display: none !important; }
+
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#07090e" />
@@ -1979,12 +2429,21 @@
 
           <div id="lobby-auc-cat-box" class="hidden" style="margin-bottom:10px;">
             <label for="lobby-auc-cat-select">🎰 فئة أسئلة المزاد المجهول</label>
-            <select id="lobby-auc-cat-select">
-              <option value="general" selected>🌍 ثقافة عامة</option>
-              <option value="science">🔬 علوم وتاريخ</option>
-              <option value="sports">⚽ رياضة</option>
-              <option value="games">🎮 ترفيه وألعاب</option>
-              <option value="gulf">☕ خليجيات</option>
+            <select id="lobby-auc-cat-select" style="margin-bottom:8px;">
+              <option value="general" selected>🌍 ثقافة عامة (41 سؤال)</option>
+              <option value="science">🔬 علوم وتاريخ (41 سؤال)</option>
+              <option value="sports">⚽ رياضة (41 سؤال)</option>
+              <option value="games">🎮 ترفيه وألعاب (41 سؤال)</option>
+              <option value="gulf">☕ خليجيات (41 سؤال)</option>
+            </select>
+            <label for="lobby-auc-rounds-select">🔢 عدد أسئلة المزاد</label>
+            <select id="lobby-auc-rounds-select">
+              <option value="6">6 أسئلة سريعة</option>
+              <option value="8" selected>8 أسئلة (الافتراضي)</option>
+              <option value="10">10 أسئلة</option>
+              <option value="12">12 سؤال</option>
+              <option value="16">16 سؤال</option>
+              <option value="20">20 سؤال (ماراثون المزاد)</option>
             </select>
           </div>
 
@@ -2141,10 +2600,48 @@
     <div id="screen-ffa-standings" class="card hidden"><h3 style="margin:0 0 6px; color:var(--gold-light); text-align:center;">المستويات والترتيب</h3><div id="ffa-reveal-answer" style="text-align:center; color:var(--success); font-weight:800; margin-bottom:8px;"></div><ul id="ffa-lb-list" class="leaderboard-list"></ul><button id="btn-ffa-next" class="btn btn-gold hidden">السؤال التالي ➡️</button><div id="ffa-lb-wait" class="status hidden">ننتظر راعي الغرفة...</div></div>
 
     <!-- مافيا -->
-    <div id="screen-mafia-role" class="card hidden"><div class="secret-box"><div id="mafia-role-emoji" class="secret-emoji">🩸</div><div id="mafia-role-title" class="secret-word">---</div><div id="mafia-role-desc"></div><div id="mafia-teammate-box" class="teammate-box hidden"></div></div><ul id="mafia-all-players" class="players-list"></ul><button id="btn-mafia-start-night" class="btn btn-gold hidden">🌑 ابدأ الليلة</button><div id="mafia-role-wait" class="status hidden">ننتظر راعي الغرفة...</div></div>
+    <div id="screen-mafia-role" class="card hidden">
+      <!-- 1st-Person Noir Round Table Stage -->
+      <div id="mafia-pov-stage" class="mafia-pov-stage">
+        <div class="mafia-lamp-beam"></div>
+        <div id="mafia-suspects-arc" class="mafia-suspects-arc"></div>
+
+        <div class="mafia-round-table">
+          <div class="mafia-table-prop-gun" aria-hidden="true">🔫</div>
+          <div class="mafia-table-prop-cigar" aria-hidden="true">🚬</div>
+          <div id="mafia-opp-cards" class="mafia-opp-cards"></div>
+
+          <!-- Interactive Black Blood-Dripping Mafia Card -->
+          <div id="mafia-pov-card" class="mafia-card-slot" role="button" tabindex="0" aria-label="اكشف بطاقتك السرية">
+            <div class="mafia-card-inner">
+              <div class="mafia-card-face mafia-card-back">
+                <div class="mafia-blood-word">مافيا</div>
+                <div class="mafia-blood-drips"><span></span><span></span><span></span><span></span></div>
+                <div class="mafia-tap-hint">اضغط لسحب بطاقتك</div>
+              </div>
+              <div class="mafia-card-face mafia-card-front">
+                <div id="mafia-role-emoji" class="secret-emoji">🩸</div>
+                <div id="mafia-role-title" class="secret-word">---</div>
+                <div id="mafia-role-desc" style="font-size:0.72rem; color:#f4d6b5; margin-top:4px;"></div>
+                <div id="mafia-teammate-box" class="teammate-box hidden" style="margin-top:6px; font-size:0.7rem; padding:4px 8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mafia-reach-hand" aria-hidden="true">🤚</div>
+      </div>
+
+      <!-- Translucent Noir Options Menu (appears after grabbing card) -->
+      <div id="mafia-role-menu" class="mafia-glass-menu hidden">
+        <div style="font-size:0.78rem; color:#fca5a5; font-weight:800; text-align:center; margin-bottom:6px;">👁️ كل لاعب ينظر للآخر بريبة... محد يعرف كرت الثاني</div>
+        <ul id="mafia-all-players" class="players-list" style="margin:6px 0 10px;"></ul>
+        <button id="btn-mafia-start-night" class="btn btn-gold hidden">🌑 ابدأ الليلة</button>
+        <div id="mafia-role-wait" class="status hidden">ننتظر راعي الغرفة يبدأ الليلة...</div>
+      </div>
+    </div>
     <div id="screen-mafia-night" class="card hidden">
       <div class="hud"><div class="hud-item"><div class="hud-label">الجولة</div><div id="mafia-hud-round" class="hud-val">1</div></div><div class="hud-item"><div class="hud-label">الدور</div><div id="mafia-hud-step" class="hud-val" style="font-size:0.82rem;">المافيا</div></div><div class="hud-item"><div class="hud-label">الأحياء</div><div id="mafia-hud-alive" class="hud-val">0</div></div></div>
-      <div class="secret-box"><div id="mafia-night-title" class="secret-word" style="font-size:1.2rem;">---</div><div id="mafia-night-desc" style="color:var(--muted);"></div></div>
+      <div class="mafia-night-table-banner"><div id="mafia-night-title" class="secret-word" style="font-size:1.2rem;">---</div><div id="mafia-night-desc" style="color:var(--muted); font-size:0.84rem;"></div></div>
       <div id="mafia-consensus-box" class="consensus-box hidden"></div>
       <div id="mafia-action-list" class="vote-list"></div>
       <button id="btn-mafia-confirm" class="btn btn-gold hidden">تأكيد الاختيارات</button>
@@ -2333,13 +2830,13 @@
           <span id="auc-timer-label">12ث</span>
         </div>
         <div class="auc-timer-bar-wrap"><div id="auc-timer-bar" class="auc-timer-bar"></div></div>
-        <div class="scratch-card-wrap">
-          <div id="auc-scratch-overlay" class="scratch-overlay">
-            <div style="font-size:2rem;">🪙✨</div>
-            <div style="font-weight:900; color:#ffe066;">كرت مخبش — اضغط لإزالة التخبيش!</div>
-          </div>
+        <div class="auc-scratch-frame" id="auc-scratch-frame">
+          <div class="auc-crest">🔨 المزاد الملكي • بطاقة سرية</div>
           <div id="auc-x2-badge" class="x2-badge hidden">⚡ كرت مضاعفة النقاط x2!</div>
-          <div id="auc-q-text" class="question-text" style="text-align:center;">---</div>
+          <div id="auc-q-text" class="question-text" style="text-align:center; position:relative; z-index:2; margin:4px 0 0;">---</div>
+          <canvas id="auc-scratch-canvas" class="auc-scratch-canvas"></canvas>
+          <div id="auc-scratch-overlay" class="hidden"></div>
+          <button id="auc-scratch-reveal-btn" class="auc-scratch-tap-btn" type="button">🪙 امسح بالإصبع أو اضغط للكشف</button>
         </div>
         <div id="auc-options" class="options-grid"></div>
         <div id="auc-feedback" class="answer-feedback"></div>
@@ -3518,15 +4015,99 @@
       state.phase="mafia_role"; syncState();
     }
     function softVibrate(ms=60){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+    let mafiaCardRevealed = false;
+    function makeNoirSuspectSvg(hasCigar) {
+      const smoke = hasCigar ? `<path class="mafia-smoke" d="M44 46 Q48 34 42 22" fill="none" stroke="rgba(220,210,205,0.55)" stroke-width="2" stroke-linecap="round"/><rect x="36" y="48" width="9" height="2.4" rx="1" fill="#e5d5c5"/><circle class="mafia-cigar-ember" cx="45" cy="49.2" r="2.2" fill="#ff5722"/>` : "";
+      return `<svg class="mafia-suspect-svg" viewBox="0 0 64 96" aria-hidden="true">
+        <path d="M8 94 Q12 58 32 56 Q52 58 56 94 Z" fill="#0d0b0d" stroke="#2c1d20" stroke-width="1.2"/>
+        <path d="M22 57 L32 76 L42 57" fill="#181214" stroke="#3a1c22" stroke-width="1.2"/>
+        <circle cx="32" cy="41" r="13" fill="#23191b"/>
+        <path d="M20 35 Q32 30 44 35 L42 47 Q32 54 22 47 Z" fill="#120c0e"/>
+        <rect x="24" y="38" width="6" height="3.2" rx="1.5" fill="#fff"/>
+        <rect x="34" y="38" width="6" height="3.2" rx="1.5" fill="#fff"/>
+        <circle class="mafia-pupil" cx="27" cy="39.6" r="1.5" fill="#090607"/>
+        <circle class="mafia-pupil" cx="37" cy="39.6" r="1.5" fill="#090607"/>
+        <ellipse cx="32" cy="29" rx="22" ry="5" fill="#0b080a" stroke="#2e1d20" stroke-width="1"/>
+        <path d="M18 28 L22 12 Q32 8 42 12 L46 28 Z" fill="#141013" stroke="#3a1f24" stroke-width="1"/>
+        <rect x="20" y="23" width="24" height="3.5" fill="#991b1b"/>
+        ${smoke}
+      </svg>`;
+    }
     function renderMafiaRoleScreen(){
-      const r=state.mafiaRoles[myId]||"citizen"; if(r==="mafia") softVibrate(70);
-      const map={mafia:["🔪","مافيا"],police:["👮","شرطي"],doctor:["🩺","طبيب"],citizen:["🧑","مواطن"]};
-      $("mafia-role-emoji").textContent=map[r][0]; $("mafia-role-title").textContent=`أنت ${map[r][1]}`; $("mafia-role-desc").textContent="";
-      const mates=getActivePlayers().filter(p=>p.id!==myId&&state.mafiaRoles[p.id]===r); const mb=$("mafia-teammate-box");
-      if((r==="mafia"||r==="police")&&mates.length){mb.classList.remove("hidden");mb.textContent=`${mates.map(m=>m.name).join(" و ")} معك`;}else mb.classList.add("hidden");
+      const r=state.mafiaRoles[myId]||"citizen";
+      const map={
+        mafia:["🔪","مافيا","تخلّص من خصومك بالليل بصمت"],
+        police:["👮","شرطي","اكشف المافيا واحمِ المجلس"],
+        doctor:["🩺","طبيب","أنقذ لاعباً واحداً كل ليلة"],
+        citizen:["🧑","مواطن","راقب النظرات واكشف الحقيقة"]
+      };
+      const info = map[r] || map.citizen;
+      $("mafia-role-emoji").textContent = info[0];
+      $("mafia-role-title").textContent = `أنت ${info[1]}`;
+      $("mafia-role-desc").textContent = info[2];
+
+      const mates=getActivePlayers().filter(p=>p.id!==myId&&state.mafiaRoles[p.id]===r);
+      const mb=$("mafia-teammate-box");
+      if((r==="mafia"||r==="police")&&mates.length){
+        mb.classList.remove("hidden");
+        mb.textContent=`معك: ${mates.map(m=>m.name).join(" و ")}`;
+      } else {
+        mb.classList.add("hidden");
+      }
+
+      // Render seated noir suspects around the dark round table
+      const others = getActivePlayers().filter(p => p.id !== myId).slice(0, 4);
+      const arc = $("mafia-suspects-arc");
+      if (arc) {
+        arc.innerHTML = "";
+        others.forEach((p, idx) => {
+          const el = document.createElement("div");
+          el.className = "mafia-suspect";
+          const arcOffset = (others.length >= 3 && (idx === 0 || idx === others.length - 1)) ? "14px" : "0px";
+          el.style.setProperty("--arc-y", arcOffset);
+          el.innerHTML = `${makeNoirSuspectSvg(idx % 2 === 0)}<span class="mafia-suspect-name">${p.name}</span>`;
+          arc.appendChild(el);
+        });
+      }
+      const opp = $("mafia-opp-cards");
+      if (opp) {
+        opp.innerHTML = others.map(() => `<div class="mafia-mini-card">؟</div>`).join("");
+      }
+
+      // Reset card flip state each new mafia game
+      const cardSlot = $("mafia-pov-card");
+      const stage = $("mafia-pov-stage");
+      const menu = $("mafia-role-menu");
+      if (cardSlot && stage && menu) {
+        const key = String(state.mafiaRound || 1) + "_" + r;
+        if (cardSlot.dataset.revealKey !== key) {
+          cardSlot.dataset.revealKey = key;
+          mafiaCardRevealed = false;
+          cardSlot.classList.remove("flipped");
+          stage.classList.remove("hand-reaching");
+          menu.classList.add("hidden");
+        }
+        const revealRoleCard = () => {
+          if (mafiaCardRevealed) return;
+          mafiaCardRevealed = true;
+          if (r === "mafia") softVibrate(80);
+          stage.classList.add("hand-reaching");
+          setTimeout(() => {
+            cardSlot.classList.add("flipped");
+            setTimeout(() => {
+              stage.classList.remove("hand-reaching");
+              menu.classList.remove("hidden");
+            }, 420);
+          }, 220);
+        };
+        cardSlot.onclick = revealRoleCard;
+        cardSlot.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); revealRoleCard(); } };
+      }
+
       const ul=$("mafia-all-players");ul.innerHTML="";
       getActivePlayers().forEach(p=>{const li=document.createElement("li");li.className="player-item";li.innerHTML=`<div class="player-left"><span class="player-avatar">${renderAvatarHtml(p.avatar, "avatar-img", p.level)}</span><span>${p.name}</span></div><span class="badge">؟</span>`;ul.appendChild(li);});
-      $("btn-mafia-start-night").classList.toggle("hidden",!isHost); $("mafia-role-wait").classList.toggle("hidden",isHost);
+      $("btn-mafia-start-night").classList.toggle("hidden",!isHost);
+      $("mafia-role-wait").classList.toggle("hidden",isHost);
     }
     function seedBotConsensusPick(step){
       if(!isHost || state.mafiaSubMode !== "consensus") return;
@@ -4805,7 +5386,7 @@
     $("btn-chars-ask-maybe").onclick = () => { isHost ? handleCharsYesNo("ممكن 🤷") : sendToHost({ type: "chars_yesno", reply: "ممكن 🤷" }); };
 
     
-        const AUCTION_BANK = {"general": {"label": "🌍 ثقافة عامة", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🌍 ثقافة عامة #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🌍 ثقافة عامة #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🌍 ثقافة عامة #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🌍 ثقافة عامة #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🌍 ثقافة عامة #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🌍 ثقافة عامة #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}]}, "science": {"label": "🔬 علوم وتاريخ", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🔬 علوم وتاريخ #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🔬 علوم وتاريخ #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🔬 علوم وتاريخ #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🔬 علوم وتاريخ #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🔬 علوم وتاريخ #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🔬 علوم وتاريخ #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}]}, "sports": {"label": "⚽ رياضة", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (⚽ رياضة #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (⚽ رياضة #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (⚽ رياضة #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (⚽ رياضة #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (⚽ رياضة #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (⚽ رياضة #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}]}, "games": {"label": "🎮 ترفيه وألعاب", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🎮 ترفيه وألعاب #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🎮 ترفيه وألعاب #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🎮 ترفيه وألعاب #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🎮 ترفيه وألعاب #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🎮 ترفيه وألعاب #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🎮 ترفيه وألعاب #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}]}, "gulf": {"label": "☕ خليجيات", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (☕ خليجيات #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (☕ خليجيات #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (☕ خليجيات #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (☕ خليجيات #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (☕ خليجيات #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (☕ خليجيات #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}]}};
+        const AUCTION_BANK = {"general": {"label": "🌍 ثقافة عامة", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🌍 ثقافة عامة #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🌍 ثقافة عامة #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🌍 ثقافة عامة #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🌍 ثقافة عامة #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🌍 ثقافة عامة #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🌍 ثقافة عامة #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "ما هي أكبر قارة في العالم من حيث المساحة؟", "opts": ["آسيا", "أفريقيا", "أمريكا الشمالية", "أوروبا"], "ans": "آسيا"}, {"q": "ما هي أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "النمر"], "ans": "الفهد"}, {"q": "ما هي عاصمة اليابان؟", "opts": ["طوكيو", "أوساكا", "كيوتو", "سيول"], "ans": "طوكيو"}, {"q": "كم عدد أيام السنة الكبيسة؟", "opts": ["366 يوماً", "365 يوماً", "364 يوماً", "367 يوماً"], "ans": "366 يوماً"}, {"q": "ما هو أطول نهر في العالم؟", "opts": ["نهر النيل", "نهر الأمازون", "نهر المسيسيبي", "نهر الدانوب"], "ans": "نهر النيل"}, {"q": "في أي قارة تقع دولة البرازيل؟", "opts": ["أمريكا الجنوبية", "أمريكا الشمالية", "أفريقيا", "أوروبا"], "ans": "أمريكا الجنوبية"}, {"q": "ما هو العنصر الأساسي لصناعة الزجاج؟", "opts": ["الرمل (السيليكا)", "الحديد", "النحاس", "الفحم"], "ans": "الرمل (السيليكا)"}, {"q": "كم عدد أحرف اللغة العربية؟", "opts": ["28 حرفاً", "26 حرفاً", "29 حرفاً", "27 حرفاً"], "ans": "28 حرفاً"}, {"q": "ما هي العملة الرسمية لبريطانيا؟", "opts": ["الجنيه الإسترليني", "اليورو", "الدولار", "الفرنك"], "ans": "الجنيه الإسترليني"}, {"q": "ما هو أكبر محيط على وجه الأرض؟", "opts": ["المحيط الهادئ", "المحيط الأطلسي", "المحيط الهندي", "المحيط المتجمد"], "ans": "المحيط الهادئ"}, {"q": "ما هو الطائر الذي لا يطير لكنه يسبح ببراعة؟", "opts": ["البطريق", "النعامة", "الطاووس", "النسر"], "ans": "البطريق"}, {"q": "كم عدد قارات العالم؟", "opts": ["7 قارات", "6 قارات", "5 قارات", "8 قارات"], "ans": "7 قارات"}, {"q": "ما هي عاصمة إيطاليا؟", "opts": ["روما", "ميلانو", "البندقية", "نابولي"], "ans": "روما"}, {"q": "ما هو أصلب معدن طبيعي معروف؟", "opts": ["الألماس", "الذهب", "الحديد", "التيتانيوم"], "ans": "الألماس"}]}, "science": {"label": "🔬 علوم وتاريخ", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🔬 علوم وتاريخ #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🔬 علوم وتاريخ #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🔬 علوم وتاريخ #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🔬 علوم وتاريخ #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🔬 علوم وتاريخ #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🔬 علوم وتاريخ #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "ما هو الكوكب المعروف بالكوكب الأحمر؟", "opts": ["المريخ", "الزهرة", "المشتري", "عطارد"], "ans": "المريخ"}, {"q": "ما هو الرمز الكيميائي للذهب؟", "opts": ["Au", "Ag", "Gd", "Go"], "ans": "Au"}, {"q": "كم عدد كروموسومات جسم الإنسان الطبيعي؟", "opts": ["46", "44", "48", "42"], "ans": "46"}, {"q": "ما هو الغاز الذي تمتصه النباتات للقيام بالبناء الضوئي؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيدروجين"], "ans": "ثاني أكسيد الكربون"}, {"q": "من هو مكتشف الجاذبية الأرضية؟", "opts": ["إسحاق نيوتن", "أينشتاين", "غاليليو", "نيكولا تسلا"], "ans": "إسحاق نيوتن"}, {"q": "ما هو أكبر عضو في جسم الإنسان؟", "opts": ["الجلد", "الكبد", "الدماغ", "الرئتان"], "ans": "الجلد"}, {"q": "ما هي وحدة قياس شدة التيار الكهربائي؟", "opts": ["الأمبير", "الفولت", "الأوم", "الواط"], "ans": "الأمبير"}, {"q": "أي كوكب يشتهر بحلقاته الواضحة؟", "opts": ["زحل", "المشتري", "أورانوس", "نبتون"], "ans": "زحل"}, {"q": "في أي عام هبط أول إنسان على سطح القمر؟", "opts": ["1969", "1965", "1972", "1961"], "ans": "1969"}, {"q": "ما هو الرمز الكيميائي للماء؟", "opts": ["H2O", "CO2", "O2", "NaCl"], "ans": "H2O"}, {"q": "كم عدد عظام جسم الإنسان البالغ تقريباً؟", "opts": ["206 عظمة", "190 عظمة", "220 عظمة", "180 عظمة"], "ans": "206 عظمة"}, {"q": "من هو مخترع المصباح الكهربائي التجاري؟", "opts": ["توماس إديسون", "غراهام بيل", "نيكولا تسلا", "مايكل فاراداي"], "ans": "توماس إديسون"}, {"q": "ما هي سرعة الضوء في الفراغ تقريباً؟", "opts": ["300 ألف كم/ث", "150 ألف كم/ث", "30 ألف كم/ث", "1 مليون كم/ث"], "ans": "300 ألف كم/ث"}, {"q": "أي فيتامين يُنتجه الجسم عند التعرض لأشعة الشمس؟", "opts": ["فيتامين D", "فيتامين C", "فيتامين A", "فيتامين B12"], "ans": "فيتامين D"}, {"q": "ما هو أقرب كوكب إلى الشمس؟", "opts": ["عطارد", "الزهرة", "الأرض", "المريخ"], "ans": "عطارد"}]}, "sports": {"label": "⚽ رياضة", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (⚽ رياضة #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (⚽ رياضة #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (⚽ رياضة #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (⚽ رياضة #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (⚽ رياضة #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (⚽ رياضة #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "كم عدد لاعبي فريق كرة القدم في الملعب؟", "opts": ["11 لاعباً", "10 لاعبين", "12 لاعباً", "9 لاعبين"], "ans": "11 لاعباً"}, {"q": "كم دقيقة تستغرق المباراة الواحدة في كرة القدم (بدون إضافي)؟", "opts": ["90 دقيقة", "80 دقيقة", "100 دقيقة", "60 دقيقة"], "ans": "90 دقيقة"}, {"q": "أين أُقيمت بطولة كأس العالم 2022؟", "opts": ["قطر", "روسيا", "فرنسا", "البرازيل"], "ans": "قطر"}, {"q": "كم عدد حلقات شعار الأولمبياد؟", "opts": ["5 حلقات", "4 حلقات", "6 حلقات", "7 حلقات"], "ans": "5 حلقات"}, {"q": "في أي رياضة يُستخدم المضرب والكرة الصفراء؟", "opts": ["التنس", "الجولف", "الكريكت", "البيسبول"], "ans": "التنس"}, {"q": "أي منتخب فاز بكأس العالم 2022؟", "opts": ["الأرجنتين", "فرنسا", "البرازيل", "كرواتيا"], "ans": "الأرجنتين"}, {"q": "كم عدد لاعبي فريق كرة السلة في الملعب لكل فريق؟", "opts": ["5 لاعبين", "6 لاعبين", "7 لاعبين", "4 لاعبين"], "ans": "5 لاعبين"}, {"q": "ما هي الرياضة التي تُعرف بـ «الرياضة الملكية»؟", "opts": ["كرة القدم", "التنس", "الملاكمة", "السباحة"], "ans": "كرة القدم"}, {"q": "كم مسافة سباق الماراثون الكامل تقريباً؟", "opts": ["42.2 كم", "21.1 كم", "50 كم", "30 كم"], "ans": "42.2 كم"}, {"q": "أي دولة فازت بأكبر عدد من بطولات كأس العالم لكرة القدم؟", "opts": ["البرازيل", "ألمانيا", "إيطاليا", "الأرجنتين"], "ans": "البرازيل"}, {"q": "كم نقطة تُحتسب للرمية الثلاثية في كرة السلة؟", "opts": ["3 نقاط", "نقطتان", "4 نقاط", "نقطة واحدة"], "ans": "3 نقاط"}, {"q": "ما هي اللعبة التي يُقال فيها «كش ملك»؟", "opts": ["الشطرنج", "الضامة", "البلوت", "كيرم"], "ans": "الشطرنج"}, {"q": "في أي مدينة تُقام بطولة ويمبلدون للتنس؟", "opts": ["لندن", "باريس", "نيويورك", "ملبورن"], "ans": "لندن"}, {"q": "كم عدد أشواط مباراة التنس الكبرى للرجال (غراند سلام)؟", "opts": ["5 أشواط (مجموعات)", "3 مجموعات", "4 مجموعات", "7 مجموعات"], "ans": "5 أشواط (مجموعات)"}, {"q": "من هو اللاعب الملقب بـ «البرغوث»؟", "opts": ["ليونيل ميسي", "كريستيانو رونالدو", "نيمار", "مبابي"], "ans": "ليونيل ميسي"}]}, "games": {"label": "🎮 ترفيه وألعاب", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (🎮 ترفيه وألعاب #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (🎮 ترفيه وألعاب #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (🎮 ترفيه وألعاب #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (🎮 ترفيه وألعاب #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (🎮 ترفيه وألعاب #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (🎮 ترفيه وألعاب #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "ما هي أشهر لعبة بناء ومكعبات في العالم؟", "opts": ["Minecraft", "Roblox", "Terraria", "Lego Worlds"], "ans": "Minecraft"}, {"q": "من هي الشركة المطوّرة للعبة Fortnite؟", "opts": ["Epic Games", "Riot Games", "Valve", "EA"], "ans": "Epic Games"}, {"q": "ما اسم السباك الإيطالي الشهير من نينتندو؟", "opts": ["ماريو", "لويجي", "سونيك", "كراش"], "ans": "ماريو"}, {"q": "في لعبة Among Us، ما اسم الشخص الذي يخرب المركبة؟", "opts": ["Impostor", "Crewmate", "Ghost", "Sheriff"], "ans": "Impostor"}, {"q": "أي جهاز ألعاب أطلقته شركة سوني لأول مرة عام 1994؟", "opts": ["PlayStation", "Xbox", "Nintendo 64", "Dreamcast"], "ans": "PlayStation"}, {"q": "ما هي عملة لعبة Fortnite؟", "opts": ["V-Bucks", "Robux", "Gems", "Coins"], "ans": "V-Bucks"}, {"q": "ما هو اسم القنفذ الأزرق السريع؟", "opts": ["سونيك", "شادو", "تايلز", "بيكاتشو"], "ans": "سونيك"}, {"q": "أي لعبة باتل رويال اشتهرت بعبارة «Winner Winner Chicken Dinner»؟", "opts": ["PUBG", "Fortnite", "Apex Legends", "Warzone"], "ans": "PUBG"}, {"q": "ما هي الشركة التي طوّرت سلسلة GTA؟", "opts": ["Rockstar Games", "Ubisoft", "Activision", "Capcom"], "ans": "Rockstar Games"}, {"q": "في لعبة Minecraft، ما اسم الوحش الأخضر الذي ينفجر؟", "opts": ["Creeper", "Enderman", "Zombie", "Skeleton"], "ans": "Creeper"}, {"q": "ما هي اللعبة التي تشتهر بعبارة «Fatality!»؟", "opts": ["Mortal Kombat", "Tekken", "Street Fighter", "Smash Bros"], "ans": "Mortal Kombat"}, {"q": "أي شخصية تُعد رمزاً لسلسلة Pokémon؟", "opts": ["بيكاتشو", "تشاريزارد", "ميوتو", "إيفي"], "ans": "بيكاتشو"}, {"q": "ما هي عملة لعبة Roblox؟", "opts": ["Robux", "V-Bucks", "Diamonds", "Credits"], "ans": "Robux"}, {"q": "من هو البطل الرئيسي في سلسلة God of War؟", "opts": ["كريتوس", "دانتي", "إيزيو", "ناثان دريك"], "ans": "كريتوس"}, {"q": "في لعبة FIFA/EA FC، ما اسم الطور الشهير لبناء الفريق بالبطاقات؟", "opts": ["Ultimate Team", "Career Mode", "Pro Clubs", "Volta"], "ans": "Ultimate Team"}]}, "gulf": {"label": "☕ خليجيات", "pool": [{"q": "كم قلب عند الأخطبوط؟", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "في أي دولة تقع قلعة نزوى الشهيرة؟", "opts": ["عُمان", "الأردن", "المغرب", "تونس"], "ans": "عُمان"}, {"q": "ما الغاز الذي تمتصه النباتات؟", "opts": ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيليوم"], "ans": "ثاني أكسيد الكربون"}, {"q": "كم عدد أضلاع المثلث؟", "opts": ["3", "4", "5", "6"], "ans": "3"}, {"q": "ما العملة الرسمية لليابان؟", "opts": ["الين", "الوون", "اليوان", "البيزو"], "ans": "الين"}, {"q": "ما أسرع طائر في الغوص؟", "opts": ["الصقر الشاهين", "النسر", "البومة", "النورس"], "ans": "الصقر الشاهين"}, {"q": "كم عدد ساعات اليوم؟", "opts": ["24 ساعة", "12 ساعة", "36 ساعة", "48 ساعة"], "ans": "24 ساعة"}, {"q": "ما هو أصلب معدن طبيعي؟", "opts": ["الألماس", "الحديد", "الذهب", "النحاس"], "ans": "الألماس"}, {"q": "في أي قارة تقع البرازيل؟", "opts": ["أمريكا الجنوبية", "أوروبا", "آسيا", "أفريقيا"], "ans": "أمريكا الجنوبية"}, {"q": "كم عدد أيام شهر فبراير في السنة الكبيسة؟", "opts": ["29", "28", "30", "31"], "ans": "29"}, {"q": "ما هو الحيوان الملقب بسفينة الصحراء؟", "opts": ["الجمل", "الحصان", "الغزال", "الثعلب"], "ans": "الجمل"}, {"q": "أي كوكب يُعرف بالكوكب الأحمر؟", "opts": ["المريخ", "عطارد", "الزهرة", "نبتون"], "ans": "المريخ"}, {"q": "كم عدد اللاعبين في فريق كرة السلة داخل الملعب؟", "opts": ["5", "6", "7", "8"], "ans": "5"}, {"q": "ما هو أكبر محيط في العالم؟", "opts": ["الهادئ", "الأطلسي", "الهندي", "المتجمد"], "ans": "الهادئ"}, {"q": "ما هو العنصر الأساسي في صناعة الزجاج؟", "opts": ["الرمل", "الطين", "الجبس", "الرخام"], "ans": "الرمل"}, {"q": "كم قلب عند الأخطبوط؟ (☕ خليجيات #21)", "opts": ["3 قلوب", "قلب واحد", "قلبان", "4 قلوب"], "ans": "3 قلوب"}, {"q": "ما أسرع حيوان بري في العالم؟ (☕ خليجيات #22)", "opts": ["الفهد", "الأسد", "الغزال", "الحصان"], "ans": "الفهد"}, {"q": "كم عدد ألوان قوس قزح؟ (☕ خليجيات #23)", "opts": ["7 ألوان", "5 ألوان", "6 ألوان", "8 ألوان"], "ans": "7 ألوان"}, {"q": "ما أطول نهر في العالم؟ (☕ خليجيات #24)", "opts": ["النيل", "الأمازون", "الفرات", "الدانوب"], "ans": "النيل"}, {"q": "كم عدد لاعبي كرة القدم في الملعب؟ (☕ خليجيات #25)", "opts": ["11 لاعباً", "9 لاعبين", "10 لاعبين", "12 لاعباً"], "ans": "11 لاعباً"}, {"q": "ما أكبر كوكب في المجموعة الشمسية؟ (☕ خليجيات #26)", "opts": ["المشتري", "زحل", "الأرض", "المريخ"], "ans": "المشتري"}, {"q": "ما هي عاصمة سلطنة عُمان؟", "opts": ["مسقط", "صلالة", "صحار", "نزوى"], "ans": "مسقط"}, {"q": "ما هي العملة الرسمية لدولة الإمارات العربية المتحدة؟", "opts": ["الدرهم الإماراتي", "الريال", "الدينار", "الجنيه"], "ans": "الدرهم الإماراتي"}, {"q": "في أي دولة يقع برج خليفة؟", "opts": ["الإمارات", "السعودية", "قطر", "الكويت"], "ans": "الإمارات"}, {"q": "ما هو المشروب الخليجي التقليدي للترحيب بالضيوف في المجلس؟", "opts": ["القهوة العربية", "الشاي الأخضر", "العصير", "الكركديه"], "ans": "القهوة العربية"}, {"q": "ما هي الولاية العُمانية المشهورة بموسم الخريف؟", "opts": ["صلالة", "صور", "عبري", "البريمي"], "ans": "صلالة"}, {"q": "كم دولة تضم دول مجلس التعاون الخليجي؟", "opts": ["6 دول", "5 دول", "7 دول", "4 دول"], "ans": "6 دول"}, {"q": "ما هي أشهر أكلة شعبية عُمانية تُحضّر من الأرز واللحم في الحفرة؟", "opts": ["الشواء العُماني", "الكبسة", "الهريس", "الجريش"], "ans": "الشواء العُماني"}, {"q": "ما اسم الزي التقليدي الرجالي في سلطنة عُمان؟", "opts": ["الدشداشة العُمانية", "الغترة", "الكندورة المغربية", "الجلباب"], "ans": "الدشداشة العُمانية"}, {"q": "ما هي العملة الرسمية لسلطنة عُمان؟", "opts": ["الريال العُماني", "الدينار العُماني", "الدرهم العُماني", "القرش"], "ans": "الريال العُماني"}, {"q": "في أي دولة تقع أبراج الكويت الشهيرة؟", "opts": ["الكويت", "البحرين", "قطر", "الإمارات"], "ans": "الكويت"}, {"q": "ما هي الحلوى الشهيرة التي تُعد رمزاً للضيافة العُمانية؟", "opts": ["الحلوى العُمانية", "الكنافة", "البقلاوة", "اللقيمات"], "ans": "الحلوى العُمانية"}, {"q": "ما هي عاصمة المملكة العربية السعودية؟", "opts": ["الرياض", "جدة", "الدمام", "الخبر"], "ans": "الرياض"}, {"q": "ما اسم الخنجر الذي يُعد شعاراً وطنياً لسلطنة عُمان؟", "opts": ["الخنجر العُماني", "السيف الدمشقي", "الجنبية اليمنية", "الرمح"], "ans": "الخنجر العُماني"}, {"q": "أي دولة خليجية تُلقب بـ «لؤلؤة الخليج» ومركز تاريخي لصيد اللؤلؤ؟", "opts": ["البحرين", "قطر", "عُمان", "الكويت"], "ans": "البحرين"}, {"q": "ما هو السوق التراثي الشهير على كورنيش مطرح في مسقط؟", "opts": ["سوق مطرح", "سوق واقف", "سوق نايف", "سوق المباركية"], "ans": "سوق مطرح"}]}};
     let aucMyBetPlaced = false, aucMyAnswered = false, aucScratched = false, aucX2UsedInGame = false, aucCurrentX2 = false;
 
     function playMajlisFx(kind) {
@@ -4913,16 +5494,82 @@
       saveProg(p); $("hub-friend-input").value = ""; renderHubModal();
     };
 
+
+    function initAuctionScratchCanvas(canvasEl) {
+      if (!canvasEl) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const w = Math.max(240, Math.round(rect.width || 300));
+      const h = Math.max(120, Math.round(rect.height || 130));
+      canvasEl.width = w;
+      canvasEl.height = h;
+      const ctx2 = canvasEl.getContext("2d");
+      if (!ctx2) return;
+      // Rich metallic gold foil gradient
+      const g = ctx2.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#7c5a10");
+      g.addColorStop(0.28, "#facc15");
+      g.addColorStop(0.55, "#b45309");
+      g.addColorStop(0.82, "#fde047");
+      g.addColorStop(1, "#6d450a");
+      ctx2.globalCompositeOperation = "source-over";
+      ctx2.fillStyle = g;
+      ctx2.fillRect(0, 0, w, h);
+
+      // Subtle diagonal foil sheen & text
+      ctx2.fillStyle = "rgba(24,12,2,0.78)";
+      ctx2.font = "900 16px Cairo, Tajawal, sans-serif";
+      ctx2.textAlign = "center";
+      ctx2.textBaseline = "middle";
+      ctx2.fillText("🔨 كرت المزاد المخبش — اخدش للكشف", w / 2, h / 2 - 6);
+      ctx2.font = "700 12px Cairo, Tajawal, sans-serif";
+      ctx2.fillText("اسحب إصبعك هنا ✨", w / 2, h / 2 + 16);
+
+      let drawing = false;
+      let strokes = 0;
+      const revealAll = () => {
+        aucScratched = true;
+        canvasEl.classList.add("revealed");
+        const btn = $("auc-scratch-reveal-btn");
+        if (btn) btn.classList.add("hidden");
+        try { playMajlisFx("scratch"); } catch (e) {}
+      };
+      const scratchAt = (ev) => {
+        if (!drawing) return;
+        const r = canvasEl.getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const x = (pt.clientX - r.left) * (canvasEl.width / r.width);
+        const y = (pt.clientY - r.top) * (canvasEl.height / r.height);
+        ctx2.globalCompositeOperation = "destination-out";
+        ctx2.beginPath();
+        ctx2.arc(x, y, 22, 0, Math.PI * 2);
+        ctx2.fill();
+        strokes++;
+        if (strokes > 26) revealAll();
+      };
+      canvasEl.onmousedown = (e) => { drawing = true; scratchAt(e); };
+      canvasEl.onmousemove = scratchAt;
+      window.addEventListener("mouseup", () => { drawing = false; });
+      canvasEl.ontouchstart = (e) => { drawing = true; scratchAt(e); };
+      canvasEl.ontouchmove = (e) => { if (drawing) { e.preventDefault(); scratchAt(e); } };
+      canvasEl.ontouchend = () => { drawing = false; };
+    }
+
     function startAuctionGame() {
       if (!isHost) return;
       promoteWaitingPlayers();
       ensureBotsForMin(2);
       const active = getActivePlayers();
       active.forEach(p => { p.score = 10; });
-      const cat = ($("auc-cat-select") ? $("auc-cat-select").value : "general") || "general";
+      const cat = ($("lobby-auc-cat-select") ? $("lobby-auc-cat-select").value : ($("auc-cat-select") ? $("auc-cat-select").value : "general")) || "general";
+      const reqCount = parseInt($("lobby-auc-rounds-select") ? $("lobby-auc-rounds-select").value : "8", 10) || 8;
       const bank = (AUCTION_BANK[cat] && AUCTION_BANK[cat].pool) || AUCTION_BANK.general.pool;
       state.aucIdx = 0;
-      state.aucQuestions = shuffleArray(bank).slice(0, 8);
+      // Shuffle both questions AND answer options so the right answer is NOT always top-right!
+      state.aucQuestions = shuffleArray(bank).slice(0, Math.min(reqCount, bank.length)).map(item => ({
+        q: item.q,
+        opts: shuffleArray(item.opts),
+        ans: item.ans
+      }));
       state.aucBets = {};
       state.aucAnswers = {};
       state.aucRevealed = false;
@@ -5019,9 +5666,24 @@
       $("auc-x2-badge").classList.toggle("hidden", !state.aucCurrentIsX2);
 
       const overlay = $("auc-scratch-overlay");
-      if (overlay) {
-        overlay.classList.toggle("revealed", !!aucScratched);
-        overlay.onclick = () => { aucScratched = true; playMajlisFx("scratch"); overlay.classList.add("revealed"); };
+      const sCanvas = $("auc-scratch-canvas");
+      const sBtn = $("auc-scratch-reveal-btn");
+      if (overlay) overlay.classList.toggle("revealed", !!aucScratched);
+      if (sCanvas) {
+        sCanvas.classList.toggle("revealed", !!aucScratched);
+        if (sBtn) sBtn.classList.toggle("hidden", !!aucScratched);
+        if (!aucScratched && sCanvas.dataset.qIdx !== String(state.aucIdx || 0)) {
+          sCanvas.dataset.qIdx = String(state.aucIdx || 0);
+          requestAnimationFrame(() => initAuctionScratchCanvas(sCanvas));
+        }
+      }
+      if (sBtn) {
+        sBtn.onclick = () => {
+          aucScratched = true;
+          try { playMajlisFx("scratch"); } catch (e) {}
+          if (sCanvas) sCanvas.classList.add("revealed");
+          sBtn.classList.add("hidden");
+        };
       }
 
       const optsEl = $("auc-options");
