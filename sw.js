@@ -1,4 +1,4 @@
-const CACHE_NAME = "majlis-games-v47";
+const CACHE_NAME = "majlis-games-v49";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./cards/painter.webp", "./cards/ffa.webp", "./cards/mafia.webp", "./cards/barra.webp", "./cards/fruits.webp", "./cards/xo.webp", "./cards/feud.webp", "./cards/chars.webp", "./cards/contexto.webp", "./cards/auction.webp"];
 
 self.addEventListener("install", (event) => {
