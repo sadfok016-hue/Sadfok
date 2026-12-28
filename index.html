@@ -4542,7 +4542,8 @@
           { urls: "stun:stun.l.google.com:19302" },
           { urls: "stun:stun1.l.google.com:19302" },
           { urls: "stun:stun2.l.google.com:19302" },
-          { urls: "stun:global.stun.twilio.com:3478" }
+          { urls: "stun:global.stun.twilio.com:3478" },
+          { urls: ["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" }
         ]
       }
     };
@@ -4687,7 +4688,7 @@
       if(hostConn){try{hostConn.close();}catch(e){} hostConn=null;}
       if(peer){try{peer.destroy();}catch(e){} peer=null;}
       roomCode=code; isHost=false;
-      $("home-status").textContent = retryCount > 0 ? `إعادة محاولة الاتصال (${retryCount}/3)...` : "جاري الاتصال بالغرفة...";
+      $("home-status").textContent = retryCount > 0 ? `إعادة محاولة الاتصال (${retryCount}/8)...` : "جاري الاتصال بالغرفة...";
 
       const targetPeerId = PEER_PREFIX + roomCode;
       const pOpts = { ...ICE, debug: 0 };
@@ -4696,7 +4697,7 @@
       const scheduleRetry = (delayMs) => {
         if (attemptId !== joinAttemptSeq || connected || isHost || roomCode !== code) return;
         clearJoinTimers();
-        if (retryCount < 3) {
+        if (retryCount < 8) {
           joinRetryTimer = setTimeout(() => {
             if (attemptId === joinAttemptSeq && !connected && !isHost && roomCode === code) {
               joinRoomByCode(code, retryCount + 1);
@@ -4766,7 +4767,7 @@
         conn.on("close", () => {
           if (attemptId !== joinAttemptSeq) return;
           clearTimeout(joinConnGuardTimer);
-          if (!connected && !isHost && roomCode === code && retryCount < 3) {
+          if (!connected && !isHost && roomCode === code && retryCount < 8) {
             scheduleRetry(900);
             return;
           }
@@ -4777,7 +4778,7 @@
         conn.on("error", () => {
           if (attemptId !== joinAttemptSeq) return;
           clearTimeout(joinConnGuardTimer);
-          if (!connected && !isHost && roomCode === code && retryCount < 3) {
+          if (!connected && !isHost && roomCode === code && retryCount < 8) {
             scheduleRetry(900);
           }
         });
@@ -4786,7 +4787,7 @@
         if (attemptId !== joinAttemptSeq) return;
         clearJoinTimers();
         const t = (err && err.type) ? err.type : 'unknown';
-        if (!connected && retryCount < 3 && (t === "peer-unavailable" || t === "network" || t === "disconnected" || t === "server-error" || t === "socket-error")) {
+        if (!connected && retryCount < 8 && (t === "peer-unavailable" || t === "network" || t === "disconnected" || t === "server-error" || t === "socket-error")) {
           scheduleRetry(1100);
           return;
         }
@@ -6843,6 +6844,22 @@
   setInterval(()=>{if(!$("screen-rooms").classList.contains("hidden"))renderLiveRoomsList();},15000);
 })();
 
+(function(){
+  let handlers = [];
+  function keepRoomAlive(){
+    if(!isHost || !roomCode || xoIsSolo || !peer || document.hidden) return;
+    const h = peer.listeners("connection"); if(h.length) handlers = h;
+    if(peer.destroyed){
+      const p = new Peer(PEER_PREFIX + roomCode, ICE);
+      handlers.forEach(fn => p.on("connection", fn));
+      p.on("error", () => p.destroy());
+      peer = p;
+    } else if(peer.disconnected){ try { peer.reconnect(); } catch(e) {} }
+  }
+  setInterval(keepRoomAlive, 3000);
+  document.addEventListener("visibilitychange", keepRoomAlive);
+  window.addEventListener("online", keepRoomAlive);
+})();
 } catch (fatalErr) {
       console.error("Majlis init error:", fatalErr);
       var st = document.getElementById("home-status");
