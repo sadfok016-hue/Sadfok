@@ -3026,7 +3026,7 @@
     const PEER_PREFIX = "majlis-games-gulf-clean-v1-";
     const LIVE_ROOMS_KEY = "majlis_live_rooms_v1";
     const DB_CFG_KEY = "majlis_jsonbin_cfg_v1";
-    const DEFAULT_DB_CONFIG = { binId: "", apiKey: "", enabled: false };
+    const DEFAULT_DB_CONFIG = { binId: "6b31f07d27a63f3294ddc4d8", apiKey: "$2a$10$WNv0uOOSRFIG99r/Xe3Niev3h.NLEPmv3TmgevQsBj7G9lRw5Tl5i", enabled: true };
     const TURN_SECONDS = 10, MAX_ROUNDS = 2, MAX_INK = 100, FFA_Q_SECONDS = 15, CONSENSUS_SECONDS = 20;
 
     let peer = null, isHost = false, roomCode = "", myId = "", myName = "", myAvatar = "avatar1.jpg";
@@ -3081,6 +3081,7 @@
     }
 
     function getDbConfig() {
+      return { ...DEFAULT_DB_CONFIG };
       try {
         const s = JSON.parse(localStorage.getItem(DB_CFG_KEY) || "null");
         if (s && s.binId === "6b2a15e427a63f3294d3243e") return { binId: "", apiKey: "", enabled: false };
@@ -3115,7 +3116,7 @@
       localStorage.setItem(DB_CFG_KEY, JSON.stringify({ binId, apiKey, enabled })); updateDbBadge();
       if (!enabled) { $("admin-db-modal").classList.add("hidden"); return; }
       try {
-        const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, { headers: { "X-Master-Key": apiKey, "X-Access-Key": apiKey } });
+        const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, { headers: { "X-Access-Key": apiKey } });
         if (!r.ok) throw new Error("HTTP " + r.status);
         $("db-modal-status").textContent = "تم الحفظ والربط ✓";
         if (isHost) publishMyLiveRoom();
@@ -3137,7 +3138,7 @@
       if (!isHost || !roomCode || xoIsSolo) return;
       const cfg = getDbConfig();
       if (!cfg.enabled || !cfg.binId || !cfg.apiKey) return;
-      const headers = { "Content-Type": "application/json", "X-Master-Key": cfg.apiKey, "X-Access-Key": cfg.apiKey };
+      const headers = { "Content-Type": "application/json", "X-Access-Key": cfg.apiKey };
       try {
         const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, { headers });
         if (r.status === 401 || r.status === 403 || r.status === 404) { __majlisCloudBlocked = true; return; }
@@ -3148,7 +3149,7 @@
         Object.keys(rooms).forEach(k => { if (!rooms[k] || (now - (rooms[k].updatedAt || 0)) > 25000) delete rooms[k]; });
         if (removeOnly) delete rooms[roomCode];
         else rooms[roomCode] = { code: roomCode, hostName: myName, gameMode: state.gameMode, privacy: state.roomPrivacy, playersCount: state.players.filter(p => !p.isBot).length, inProgress: state.phase !== "lobby" && state.phase !== "result", updatedAt: Date.now() };
-        await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, { method: "PUT", headers, body: JSON.stringify({ rooms }) });
+        await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, { method: "PUT", headers, body: JSON.stringify({ ...((j && j.record) || {}), rooms }) });
       } catch (e) {}
     }
     function publishMyLiveRoom() {
@@ -3172,7 +3173,7 @@
       $("rooms-status").textContent = cloudActive ? "جاري الجلب..." : "الغرف المحلية (المزامنة اختيارية من جهاز المالك)";
       if (cloudActive) {
         try {
-          const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, { headers: { "X-Master-Key": cfg.apiKey, "X-Access-Key": cfg.apiKey } });
+          const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, { headers: { "X-Access-Key": cfg.apiKey } });
           if (r.ok) {
             const d = await r.json(), cloud = (d && d.record && d.record.rooms) || {}, now = Date.now();
             Object.values(cloud).forEach(info => { if (info && info.code && (now - (info.updatedAt || 0)) < 25000) merged[info.code] = info; });
@@ -4560,7 +4561,7 @@
         conn.on("data", msg => {
           if(msg.type==="join"){
             const profId = msg.profileId || conn.peer;
-            const cleanName = (msg.name || "").trim() || "لاعب";
+            const cleanName = (msg.name || "").replace(/[<>&"'`]/g,"").trim().slice(0,24) || "لاعب";
             state.players = state.players.filter(p => {
               if (p.isBot) return true;
               if (profId && p.profileId === profId) return false;
@@ -6402,7 +6403,7 @@
       if (__majlisCloudBlocked) return;
       const cfg = getDbConfig();
       if (!cfg.enabled || !cfg.binId || !cfg.apiKey) return;
-      const headers = { "Content-Type": "application/json", "X-Master-Key": cfg.apiKey, "X-Access-Key": cfg.apiKey };
+      const headers = { "Content-Type": "application/json", "X-Access-Key": cfg.apiKey };
       try {
         const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, { headers });
         if (r.status === 401 || r.status === 403 || r.status === 404) {
@@ -6508,7 +6509,7 @@
     // Poll incoming friend requests & online status every 8s
     // Automatic background sync on entry and periodically; no manual sync button needed.
     setTimeout(() => syncFriendRequestsCloud(null, null, null), 1200);
-    setInterval(() => { syncFriendRequestsCloud(null, null, null); }, 8000);
+    setInterval(() => { syncFriendRequestsCloud(null, null, null); }, 60000);
 
 
     const FRAME_CLASS_MAP = {
@@ -6689,7 +6690,137 @@
       setTimeout(unstickAndroidUi, 1500);
     })();
 
-    } catch (fatalErr) {
+    /* ===== v50: الأصدقاء والدعوات وإنشاء الغرفة ===== */
+(function(){
+  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+  const btn=(x,fn,c)=>{const b=mk("button",c||"btn btn-outline btn-sm",x);b.type="button";b.onclick=fn;return b;};
+  const isId=v=>/^\d{6}$/.test(v), me=()=>String(myProfileId);
+  const clean=n=>String(n||"لاعب").replace(/[<>&"'`]/g,"").slice(0,24);
+  const css=mk("style");css.textContent=".fx{position:fixed;inset:0;z-index:9999;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}.fx>div{width:100%;max-width:400px;max-height:85vh;overflow:auto;background:#171210;border:1px solid #d4af37;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}.fx-row{display:flex;gap:8px;align-items:center}.fx-row span{flex:1}.fx-row .btn{width:auto;margin:0}.fx-note{position:fixed;top:12px;left:12px;right:12px;z-index:10000;background:#221a10;border:1px solid #d4af37;border-radius:14px;padding:12px}";
+  document.head.append(css);
+  function sheet(title){
+    document.querySelector(".fx")?.remove();
+    const o=mk("div","fx"),b=mk("div");o.append(b);b.append(mk("h3",null,title));
+    o.onclick=e=>{if(e.target===o)o.remove();};document.body.append(o);return b;
+  }
+  const row=(label,...btns)=>{const r=mk("div","fx-row");r.append(mk("span",null,label),...btns);return r;};
+  const toast=t=>showReactionToast("الأصدقاء","👥",t);
+
+  /* قناة فورية خاصة بكل لاعب */
+  let inbox=null;
+  function listen(){
+    if(typeof Peer==="undefined"||(inbox&&!inbox.destroyed))return;
+    inbox=new Peer("sadfok-u-"+me());
+    inbox.on("connection",c=>c.on("data",receive));
+    inbox.on("disconnected",()=>{try{inbox.reconnect();}catch(e){}});
+    inbox.on("error",e=>{if(e.type==="unavailable-id"){inbox.destroy();}});
+  }
+  function send(fid,msg){
+    return new Promise(done=>{
+      if(!inbox||!inbox.open)return done(false);
+      const c=inbox.connect("sadfok-u-"+fid,{reliable:true});
+      const t=setTimeout(()=>done(false),5000);
+      c.on("open",()=>{clearTimeout(t);c.send({...msg,from:me(),name:myName||$("player-name").value.trim()||"لاعب"});done(true);setTimeout(()=>c.close(),1500);});
+    });
+  }
+  async function cloudInvite(fid,add){
+    const cfg=getDbConfig();if(!cfg.enabled||!cfg.binId||!cfg.apiKey)return false;
+    const url="https://api.jsonbin.io/v3/b/"+encodeURIComponent(cfg.binId),headers={"Content-Type":"application/json","X-Access-Key":cfg.apiKey};
+    try{
+      const r=await fetch(url+"/latest",{headers});if(!r.ok)return false;
+      const rec=(await r.json()).record||{},all=rec.invites=rec.invites||{};
+      const mine=(all[fid]||[]).filter(x=>Date.now()-x.ts<180000);
+      if(add){all[fid]=[...mine.filter(x=>x.from!==add.from),add];}
+      else{if(!all[fid])return true;delete all[fid];mine.forEach(receive);}
+      return (await fetch(url,{method:"PUT",headers,body:JSON.stringify(rec)})).ok;
+    }catch(e){return false;}
+  }
+
+  function addFriend(fid,name){
+    const p=loadProg();p.friends=p.friends||[];
+    if(!p.friends.includes(fid))p.friends.push(fid);
+    p.friendNames=p.friendNames||{};if(name)p.friendNames[fid]=clean(name);
+    p.incomingRequests=(p.incomingRequests||[]).filter(r=>r.from!==fid);saveProg(p);badge();
+  }
+  async function request(fid){
+    if(!isId(fid)||fid===me())return toast("اكتب كود صديق صحيح من 6 أرقام");
+    const live=await send(fid,{kind:"request"});
+    if(!live)await syncFriendRequestsCloud(fid,{from:me(),name:myName||$("player-name").value.trim()||"لاعب",ts:Date.now()},null);
+    const cfg=getDbConfig();
+    toast(live?"وصل طلبك لصاحبك الآن":cfg.enabled?"صاحبك غير متصل، حُفظ الطلب":"صاحبك غير متصل. جرّب وهو فاتح اللعبة");
+  }
+  function note(text,yes,fn){
+    const n=mk("div","fx-note");n.append(mk("div",null,text),row("",btn(yes,()=>{n.remove();fn();},"btn btn-gold btn-sm"),btn("لاحقاً",()=>n.remove())));
+    document.body.append(n);navigator.vibrate?.(200);setTimeout(()=>n.remove(),30000);
+  }
+  function receive(m){
+    if(!m||!isId(String(m.from)))return;
+    const from=String(m.from),name=clean(m.name),p=loadProg(),friend=(p.friends||[]).includes(from);
+    if(m.kind==="request"&&!friend){
+      p.incomingRequests=[...(p.incomingRequests||[]).filter(r=>r.from!==from),{from,name,ts:Date.now()}];saveProg(p);badge();
+      note(name+" يطلب صداقتك","قبول",()=>accept(from,name));
+    } else if(m.kind==="accept"){addFriend(from,name);toast(name+" قبل صداقتك");}
+    else if(m.kind==="remove"&&friend){p.friends=p.friends.filter(x=>x!==from);saveProg(p);}
+    else if(m.kind==="invite"&&friend&&/^\d{4}$/.test(m.code)){
+      note(name+" يدعوك للعب","انضم",()=>{
+        if(roomCode){const u=new URL(location.href);u.searchParams.set("room",m.code);location.assign(u);}
+        else{$("room-code-input").value=m.code;joinRoomByCode(m.code);}
+      });
+    }
+  }
+  function accept(id,name){addFriend(id,name);send(id,{kind:"accept"});syncFriendRequestsCloud(null,null,id);}
+
+  function friends(){
+    const p=loadProg(),b=sheet("👥 الأصدقاء");
+    b.append(row("كودك: "+me(),btn("نسخ",()=>navigator.clipboard?.writeText(me()))));
+    const inp=mk("input");inp.placeholder="كود الصديق";inp.inputMode="numeric";inp.maxLength=6;
+    b.append(inp,btn("إضافة صديق",()=>request(inp.value.trim()),"btn btn-gold"));
+    (p.incomingRequests||[]).filter(r=>isId(r.from)&&!(p.friends||[]).includes(r.from)).forEach(r=>
+      b.append(row("📩 "+clean(r.name),btn("قبول",()=>{accept(r.from,r.name);friends();}),
+        btn("رفض",()=>{const q=loadProg();q.incomingRequests=q.incomingRequests.filter(x=>x.from!==r.from);saveProg(q);syncFriendRequestsCloud(null,null,r.from);badge();friends();}))));
+    (p.friends||[]).forEach(f=>b.append(row((p.friendNames?.[f]||"صديق")+" · "+f,btn("حذف",e=>{
+      const t=e.target;if(!t.dataset.sure){t.dataset.sure=1;t.textContent="تأكيد الحذف";return;}
+      const q=loadProg();q.friends=q.friends.filter(x=>x!==f);saveProg(q);send(f,{kind:"remove"});friends();}))));
+    if(!(p.friends||[]).length)b.append(mk("div",null,"ما عندك أصدقاء بعد. أرسل كودك لربعك."));
+  }
+  function invite(){
+    const p=loadProg(),b=sheet("📨 دعوة صديق");
+    (p.friends||[]).forEach(f=>b.append(row(p.friendNames?.[f]||f,btn("دعوة",async e=>{
+      const t=e.target;t.disabled=true;t.textContent="...";
+      const ok=await send(f,{kind:"invite",code:roomCode})||await cloudInvite(f,{kind:"invite",from:me(),name:myName,code:roomCode,ts:Date.now()});
+      t.textContent=ok?"أُرسلت ✓":"غير متصل";t.disabled=ok;}))));
+    if(!(p.friends||[]).length)b.append(mk("div",null,"أضف أصدقاء أولاً من خانة الأصدقاء."));
+  }
+
+  const top=btn("👥 الأصدقاء",friends,"icon-btn");$("btn-profile-hub").after(top);
+  function badge(){const n=(loadProg().incomingRequests||[]).length;top.textContent="👥 الأصدقاء"+(n?" ("+n+")":"");}
+  $("screen-lobby").prepend(btn("📨 دعوة",invite,"btn btn-gold"));
+  const list=$("players-list");
+  new MutationObserver(()=>[...list.children].forEach((li,i)=>{
+    const pl=state.players[i],id=pl&&String(pl.profileId||"");
+    if(!pl||pl.isBot||!isId(id)||id===me()||li.querySelector(".fx-add")||(loadProg().friends||[]).includes(id))return;
+    li.lastElementChild.append(btn("➕ صديق",e=>{e.target.remove();request(id);},"btn btn-outline btn-sm fx-add"));
+  })).observe(list,{childList:true});
+
+  /* إدخال الكود في الأعلى */
+  const input=$("room-code-input"),home=$("screen-home"),label=home.querySelector('label[for="room-code-input"]');
+  home.querySelector(".divider")?.remove();
+  home.prepend(label,input,$("btn-join"),$("home-status"));
+  /* ضغطتان: غرفة جديدة ثم عامة أو خاصة */
+  const privRow=$("priv-public").parentElement;privRow.style.display="none";
+  if(privRow.previousElementSibling?.tagName==="LABEL")privRow.previousElementSibling.style.display="none";
+  const create=$("btn-create").onclick;
+  $("btn-create").onclick=()=>{
+    if(!$("player-name").value.trim()){create();$("player-name").scrollIntoView({block:"center"});return toast("اكتب اسمك أولاً");}
+    const b=sheet("نوع الغرفة");
+    [["public","🌍 عامة (دخول مباشر)"],["private","🔒 خاصة (بموافقة المالك)"]].forEach(([v,t])=>
+      b.append(btn(t,()=>{b.parentElement.remove();$("priv-"+v).onclick();create();},"btn btn-gold")));
+  };
+  badge();listen();
+  setInterval(()=>{listen();badge();cloudInvite(me(),null);},30000);
+})();
+
+} catch (fatalErr) {
       console.error("Majlis init error:", fatalErr);
       var st = document.getElementById("home-status");
       if (st) st.textContent = "خطأ أثناء التهيئة: " + (fatalErr && fatalErr.message ? fatalErr.message : "unknown");
