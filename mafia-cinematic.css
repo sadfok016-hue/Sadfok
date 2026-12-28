@@ -1,0 +1,39 @@
+.mfc{position:relative;height:430px;margin:-6px 0 12px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 8%,#4a3413 0,#130d07 38%,#000 75%);direction:rtl}
+.mfc-lamp{position:absolute;top:0;left:50%;width:70px;height:22px;margin-left:-35px;border-radius:40px 40px 4px 4px;background:#b58a3c;box-shadow:0 14px 50px 18px #e0a84a55}
+.mfc-table{position:absolute;left:-12%;right:-12%;top:150px;bottom:-90px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#6b3f1f,#321a0b 55%,#140a04);box-shadow:0 -3px 0 #8a5a2c,0 20px 40px #000 inset}
+.mfc-seat{position:absolute;width:64px;margin-left:-32px;text-align:center;font-size:11px;color:#e9d9b4;white-space:nowrap}
+.mfc-seat svg{width:64px;height:66px;display:block;transition:transform 1s}
+.mfc-pupils{transition:transform .7s}
+.mfc-lids{transform-origin:32px 33px;transform:scaleY(0);animation:mfcBlink 5s infinite}
+@keyframes mfcBlink{0%,94%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.mfc-back{display:block;margin:2px auto;width:28px;height:38px;line-height:36px;border:1px solid #7a1016;border-radius:4px;background:#121214;color:#c8313a;font:700 18px serif;box-shadow:0 0 9px #a0101855;cursor:pointer}
+.mfc-back:hover,.mfc-back:active{box-shadow:0 0 16px #e0202c;transform:rotate(-4deg)}
+.mfc-card{position:absolute;left:50%;bottom:22px;width:138px;height:196px;margin-left:-69px;perspective:800px;border:0;background:none;padding:0;cursor:pointer;z-index:3}
+.mfc-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s}
+.mfc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--c,#9b111e);border-radius:12px;background:linear-gradient(160deg,var(--bg,#1b1b1f),#050505);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;box-shadow:0 0 24px var(--c,#9b111e),0 18px 24px #000}
+.mfc-face b{font-size:19px}.mfc-face i{font-style:normal;font-size:52px}.mfc-front{transform:rotateY(180deg)}
+.mfc-drip{position:absolute;top:0;width:6px;height:30px;border-radius:0 0 6px 6px;background:#9b111e;transform-origin:top;animation:mfcDrip 3.5s ease-in infinite}
+@keyframes mfcDrip{0%{transform:scaleY(.2)}80%{transform:scaleY(1.5);opacity:1}100%{opacity:0}}
+.mfc-hand{position:absolute;left:50%;bottom:-200px;width:110px;margin-left:-20px;z-index:4;pointer-events:none;transition:bottom .5s}
+.grab .mfc-hand{bottom:-55px}.grab .mfc-card{transform:translateY(14px)}
+.flip .mfc-card{transform:translateY(-14px) scale(1.04);transition:transform .6s}.flip .mfc-inner{transform:rotateY(180deg)}
+.flip::after{content:"";position:absolute;inset:0;background:#c00;opacity:0;animation:mfcFlash .6s;pointer-events:none}
+@keyframes mfcFlash{40%{opacity:.4}}
+.mfc-ember{position:absolute;bottom:40px;right:12px;width:52px;height:11px;border-radius:5px;background:linear-gradient(90deg,#ff4a1c 0 8px,#999 8px 13px,#5a3418 13px);box-shadow:-4px 0 12px #ff4a1c88;transform:rotate(-14deg)}
+.mfc-smoke{position:absolute;bottom:50px;right:58px;width:16px;height:16px;border-radius:50%;background:#bbb;filter:blur(8px);opacity:0;animation:mfcSmoke 5s infinite}
+@keyframes mfcSmoke{20%{opacity:.35}100%{transform:translate(-24px,-140px) scale(3);opacity:0}}
+.mfc-gun{position:absolute;bottom:34px;left:14px;width:56px;transform:rotate(12deg)}
+.mfc-sound{position:absolute;top:8px;left:8px;z-index:5;background:#0009;color:#d8b46a;border:1px solid #d8b46a66;border-radius:20px;padding:5px 10px;font:12px inherit}
+#screen-mafia-role.mfc-on #mafia-role-emoji,#screen-mafia-role.mfc-on #mafia-role-title,#screen-mafia-role.mfc-on #mafia-role-desc,#screen-mafia-role.mfc-on #mafia-all-players,#screen-mafia-role.mfc-mafia #mafia-teammate-box,#screen-mafia-role.mfc-locked .secret-box,#screen-mafia-role.mfc-locked #btn-mafia-start-night,#screen-mafia-role.mfc-locked #mafia-role-wait{display:none!important}
+.mfc-panel{margin:10px 0;padding:12px;border:1px solid #d8b46a88;border-radius:16px;background:#0008;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:mfcFade .7s}
+.mfc-panel h4{margin:0 0 8px;color:#d8b46a}
+.mfc-row{display:flex;align-items:center;gap:8px;padding:5px;color:#eee}.mfc-row small{margin-inline-start:auto;color:#d8b46a}
+.mfc-row .avatar-img{width:34px;height:34px;border-radius:50%}
+.mfc-row.mate{box-shadow:0 0 12px #b0101c inset;border-radius:10px}
+@keyframes mfcFade{from{opacity:0}}
+#btn-mafia-start-night{background:#6e0d14;color:#fff;box-shadow:0 0 14px #b0101c66}#btn-mafia-start-night:active{transform:scale(.97);box-shadow:0 0 28px #e0202c}
+#screen-mafia-night{background:linear-gradient(#071433,#02040a 60%);border-color:#35518f;animation:mfcNight 1.4s}
+@keyframes mfcNight{from{filter:brightness(0)}}
+.mfc-sky{text-align:center;padding:6px 0 12px;color:#b9cbf5;font-weight:700}
+.mfc-sky::before{content:"";display:block;width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:#e6ecff;box-shadow:0 0 34px 10px #7f9cf566}
+@media(prefers-reduced-motion:reduce){.mfc *,.mfc::after,#screen-mafia-night{animation:none!important;transition:none!important}}
