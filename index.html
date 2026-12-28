@@ -3019,7 +3019,7 @@
     function renderAvatarHtml(av, cls = "avatar-img", playerLevel = null) {
       if (typeof renderFramedAvatar === "function") {
         const lvl = Number(playerLevel) || (typeof myAvatar !== "undefined" && av === myAvatar ? getAccountLevel() : 1);
-        return renderFramedAvatar(av, cls, Math.min(5, Math.max(1, lvl)));
+        return renderFramedAvatar(av, cls, 5);
       }
       return isImgAvatar(av) ? `<img src="${av}" class="${cls}" alt="avatar" onerror="this.style.display='none'" />` : `<span>${av || "😎"}</span>`;
     }
@@ -3146,7 +3146,7 @@
         const j = await r.json();
         const rooms = (j && j.record && typeof j.record.rooms === "object") ? { ...j.record.rooms } : {};
         const now = Date.now();
-        Object.keys(rooms).forEach(k => { if (!rooms[k] || (now - (rooms[k].updatedAt || 0)) > 25000) delete rooms[k]; });
+        Object.keys(rooms).forEach(k => { if (!rooms[k] || (now - (rooms[k].updatedAt || 0)) > 120000) delete rooms[k]; });
         if (removeOnly) delete rooms[roomCode];
         else rooms[roomCode] = { code: roomCode, hostName: myName, gameMode: state.gameMode, privacy: state.roomPrivacy, playersCount: state.players.filter(p => !p.isBot).length, inProgress: state.phase !== "lobby" && state.phase !== "result", updatedAt: Date.now() };
         await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}`, { method: "PUT", headers, body: JSON.stringify({ ...((j && j.record) || {}), rooms }) });
@@ -3166,7 +3166,7 @@
       try { const rooms = readLocalRooms(); delete rooms[roomCode]; localStorage.setItem(LIVE_ROOMS_KEY, JSON.stringify(rooms)); } catch (e) {}
       syncCloudRooms(true);
     }
-    function startHeartbeat() { clearInterval(liveHeartbeat); publishMyLiveRoom(); liveHeartbeat = setInterval(publishMyLiveRoom, 5000); }
+    function startHeartbeat() { clearInterval(liveHeartbeat); publishMyLiveRoom(); liveHeartbeat = setInterval(publishMyLiveRoom, 20000); }
 
     async function renderLiveRoomsList() {
       const merged = readLocalRooms(), cfg = getDbConfig(), cloudActive = !!(cfg.enabled && cfg.binId && cfg.apiKey);
@@ -3176,7 +3176,7 @@
           const r = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(cfg.binId)}/latest`, { headers: { "X-Access-Key": cfg.apiKey } });
           if (r.ok) {
             const d = await r.json(), cloud = (d && d.record && d.record.rooms) || {}, now = Date.now();
-            Object.values(cloud).forEach(info => { if (info && info.code && (now - (info.updatedAt || 0)) < 25000) merged[info.code] = info; });
+            Object.values(cloud).forEach(info => { if (info && info.code && (now - (info.updatedAt || 0)) < 120000) merged[info.code] = info; });
             $("rooms-status").textContent = "تم التحديث ✓";
           }
         } catch (e) { $("rooms-status").textContent = "تعذر الجلب، عرض المحلي."; }
@@ -6704,7 +6704,7 @@
     o.onclick=e=>{if(e.target===o)o.remove();};document.body.append(o);return b;
   }
   const row=(label,...btns)=>{const r=mk("div","fx-row");r.append(mk("span",null,label),...btns);return r;};
-  const toast=t=>showReactionToast("الأصدقاء","👥",t);
+  const toast=t=>{document.querySelector(".fx-msg")?.remove();const d=mk("div","fx-note fx-msg",t);document.body.append(d);setTimeout(()=>d.remove(),4000);};
 
   /* قناة فورية خاصة بكل لاعب */
   let inbox=null;
@@ -6744,10 +6744,11 @@
   }
   async function request(fid){
     if(!isId(fid)||fid===me())return toast("اكتب كود صديق صحيح من 6 أرقام");
+    toast("جاري إرسال طلب الصداقة...");
     const live=await send(fid,{kind:"request"});
-    if(!live)await syncFriendRequestsCloud(fid,{from:me(),name:myName||$("player-name").value.trim()||"لاعب",ts:Date.now()},null);
+    await syncFriendRequestsCloud(fid,{from:me(),name:myName||$("player-name").value.trim()||"لاعب",ts:Date.now()},null);
     const cfg=getDbConfig();
-    toast(live?"وصل طلبك لصاحبك الآن":cfg.enabled?"صاحبك غير متصل، حُفظ الطلب":"صاحبك غير متصل. جرّب وهو فاتح اللعبة");
+    toast(live?"تم إرسال طلب الصداقة ووصل الآن ✓":__majlisCloudBlocked?"لم يُرسل: المزامنة مرفوضة. اضغط فحص المزامنة":"صاحبك غير متصل. حُفظ الطلب إن كانت المزامنة تعمل");
   }
   function note(text,yes,fn){
     const n=mk("div","fx-note");n.append(mk("div",null,text),row("",btn(yes,()=>{n.remove();fn();},"btn btn-gold btn-sm"),btn("لاحقاً",()=>n.remove())));
@@ -6772,8 +6773,18 @@
 
   function friends(){
     const p=loadProg(),b=sheet("👥 الأصدقاء");
-    b.append(row("كودك: "+me(),btn("نسخ",()=>navigator.clipboard?.writeText(me()))));
+    b.append(row("كودك: "+me(),btn("نسخ",async e=>{const t=e.target;try{await navigator.clipboard.writeText(me());t.textContent="تم ✓";toast("تم نسخ كودك "+me());}catch(x){toast("تعذر النسخ، كودك: "+me());}})));
     const inp=mk("input");inp.placeholder="كود الصديق";inp.inputMode="numeric";inp.maxLength=6;
+    b.append(btn("🔄 فحص المزامنة",async()=>{
+      const c=getDbConfig(),u="https://api.jsonbin.io/v3/b/"+c.binId,h={"Content-Type":"application/json","X-Access-Key":c.apiKey};
+      toast("جاري الفحص...");
+      try{let r=await fetch(u+"/latest",{headers:h}),step="القراءة";
+        if(r.ok){const rec=(await r.json()).record;r=await fetch(u,{method:"PUT",headers:h,body:JSON.stringify(rec)});step="الحفظ";}
+        let m="";if(!r.ok)m=(await r.json().catch(()=>({}))).message||"";
+        if(r.ok)__majlisCloudBlocked=false;
+        alert(r.ok?"المزامنة تعمل ✓ (قراءة وحفظ)":"فشلت "+step+": "+r.status+" "+m);
+      }catch(x){alert("تعذر الاتصال بـ JSONBin: "+x.message);}
+    }));
     b.append(inp,btn("إضافة صديق",()=>request(inp.value.trim()),"btn btn-gold"));
     (p.incomingRequests||[]).filter(r=>isId(r.from)&&!(p.friends||[]).includes(r.from)).forEach(r=>
       b.append(row("📩 "+clean(r.name),btn("قبول",()=>{accept(r.from,r.name);friends();}),
@@ -6810,14 +6821,26 @@
   const privRow=$("priv-public").parentElement;privRow.style.display="none";
   if(privRow.previousElementSibling?.tagName==="LABEL")privRow.previousElementSibling.style.display="none";
   const create=$("btn-create").onclick;
-  $("btn-create").onclick=()=>{
+  const askRoom=()=>{
     if(!$("player-name").value.trim()){create();$("player-name").scrollIntoView({block:"center"});return toast("اكتب اسمك أولاً");}
     const b=sheet("نوع الغرفة");
     [["public","🌍 عامة (دخول مباشر)"],["private","🔒 خاصة (بموافقة المالك)"]].forEach(([v,t])=>
       b.append(btn(t,()=>{b.parentElement.remove();$("priv-"+v).onclick();create();},"btn btn-gold")));
   };
+  $("btn-create").style.display="none";
+  let lastCard=null,lastAt=0;
+  home.addEventListener("click",e=>{
+    const card=e.target.closest(".mode-card[data-mode]");if(!card)return;
+    const now=Date.now();
+    if(card===lastCard&&now-lastAt<700){lastCard=null;selectedHomeMode=card.dataset.mode;askRoom();}
+    else{lastCard=card;lastAt=now;toast("اضغط مرة ثانية لإنشاء الغرفة");}
+  },true);
+  css.textContent+=".mode-card{touch-action:manipulation}.app[class*=frame-]{border:0!important;box-shadow:none!important}";
   badge();listen();
-  setInterval(()=>{listen();badge();cloudInvite(me(),null);},30000);
+  const seen=new Set();
+  setInterval(()=>{(loadProg().incomingRequests||[]).forEach(r=>{if(!seen.has(r.from)&&!document.querySelector(".fx-note")){seen.add(r.from);receive({...r,kind:"request"});}});badge();},5000);
+  setInterval(()=>{listen();cloudInvite(me(),null);},30000);
+  setInterval(()=>{if(!$("screen-rooms").classList.contains("hidden"))renderLiveRoomsList();},15000);
 })();
 
 } catch (fatalErr) {
