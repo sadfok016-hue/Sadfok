@@ -1147,7 +1147,6 @@
   <meta name="apple-mobile-web-app-title" content="مجلس الألعاب" />
   <link rel="icon" type="image/jpeg" href="avatar1.jpg" />
   <link rel="apple-touch-icon" href="avatar1.jpg" />
-<link rel="stylesheet" href="mafia-cinematic.css">
 </head>
 <body>
   <div id="screen-splash">
@@ -5205,118 +5204,6 @@
       window.addEventListener("pageshow", unstickAndroidUi);
       setTimeout(unstickAndroidUi, 1500);
     })();
-
-/* طبقة عرض فقط: تقرأ state ولا تغيّر منطق اللعبة */
-(function(){
-  const role = document.getElementById("screen-mafia-role"), night = document.getElementById("screen-mafia-night");
-  if(!role || !night || typeof renderMafiaRoleScreen !== "function") return;
-  const ROLES = {mafia:["🔫","MAFIA – المافيا","#b0101c","#2a0508"], police:["🛡️","POLICE – الشرطي","#9fb4d8","#0b1d45"],
-                 doctor:["⚕️","DOCTOR – الطبيب","#c9a648","#08301f"], citizen:["🎩","CITIZEN – المواطن","#b8b8b8","#33200f"]};
-  let revealed = false, sig = "", timer = null, sound = false, ac = null;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls || ""; if(text) e.textContent = text; return e; };
-
-  function tone(freq, dur){
-    if(!sound) return;
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = "triangle"; o.frequency.value = freq;
-    g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + dur);
-    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
-  }
-
-  function person(i){
-    const skin = ["#b98a68","#8f6248","#c99b78","#a57456"][i % 4];
-    const extra = ["", '<path d="M25 44q7-4 14 0" stroke="#1a100b" stroke-width="3" fill="none"/>', '<path d="M41 36l4 8" stroke="#6d3328" stroke-width="1.5"/>'][i % 3];
-    return `<svg viewBox="0 0 64 66"><path d="M2 66q3-18 30-18t30 18" fill="#0c0c0f"/><ellipse cx="32" cy="34" rx="15" ry="18" fill="${skin}"/>
-      <path d="M17 22h30v9H17z" fill="#000" opacity=".45"/><ellipse cx="26" cy="33" rx="4" ry="2.5" fill="#eee"/><ellipse cx="38" cy="33" rx="4" ry="2.5" fill="#eee"/>
-      <g class="mfc-pupils"><circle cx="26" cy="33" r="1.8"/><circle cx="38" cy="33" r="1.8"/></g>
-      <g class="mfc-lids" style="animation-delay:-${(Math.random()*5).toFixed(1)}s" fill="${skin}"><path d="M22 30h8v6h-8zM34 30h8v6h-8z"/></g>
-      <path d="M27 46h10" stroke="#4a241c" stroke-width="2"/>${extra}<path d="M8 23h48l-9-4-2-15q-13-6-26 0l-2 15z" fill="#111114"/><path d="M18 16h28v4H18z" fill="#4d0c11"/></svg>`;
-  }
-
-  function look(){
-    role.querySelectorAll(".mfc-seat svg").forEach(s => {
-      if(Math.random() > .3) return;               // كل شخصية بتوقيتها
-      const [x,y] = [[0,0],[-2,0],[2,0],[0,1.5]][Math.random()*4|0];
-      s.querySelector(".mfc-pupils").style.transform = `translate(${x}px,${y}px)`;
-      s.style.transform = `rotate(${x}deg)`;
-    });
-  }
-
-  function panel(players, myRole){
-    const box = el("div","mfc-panel"); box.append(el("h4","","أعضاء الاجتماع السري"));
-    players.forEach((p, i) => {
-      const mate = myRole === "mafia" && state.mafiaRoles[p.id] === "mafia";
-      const row = el("div","mfc-row" + (mate ? " mate" : "")), av = el("span");
-      av.innerHTML = renderAvatarHtml(p.avatar, "avatar-img", p.level);
-      const tag = [p.id === myId ? "أنت" : "", mate ? "فريق المافيا" : "", p.isBot ? "🤖" : ""].filter(Boolean).join(" · ");
-      row.append(el("span","",String(i+1)), av, el("span","",p.name), el("small","",tag));
-      box.append(row);
-    });
-    return box;
-  }
-
-  function finish(players, myRole){
-    role.classList.remove("mfc-locked");
-    role.querySelector(".mfc-panel")?.remove();
-    role.querySelector(".mfc").after(panel(players, myRole));
-  }
-
-  function build(){
-    const players = getActivePlayers(), mine = state.mafiaRoles[myId] || "citizen", R = ROLES[mine];
-    const next = JSON.stringify([mine, players.map(p => [p.id, p.name, p.avatar, state.mafiaRoles[p.id]])]);
-    role.classList.add("mfc-on"); role.classList.toggle("mfc-mafia", mine === "mafia"); role.classList.toggle("mfc-locked", !revealed);
-    if(next === sig && role.querySelector(".mfc")) { if(revealed) finish(players, mine); return; }
-    sig = next;
-    role.querySelectorAll(".mfc,.mfc-panel").forEach(e => e.remove());
-    const scene = el("div","mfc" + (revealed ? " flip" : ""));
-    scene.innerHTML = `<div class="mfc-lamp"></div><div class="mfc-table"></div>
-      <i class="mfc-ember"></i><i class="mfc-smoke"></i><i class="mfc-smoke" style="animation-delay:-2.5s"></i>
-      <svg class="mfc-gun" viewBox="0 0 60 36"><path d="M2 4h56v11H30l-4 4 6 15H18l-6-19H2z" fill="#4a4a52"/></svg>
-      <button type="button" class="mfc-card" aria-label="اكشف دورك"><span class="mfc-inner">
-        <span class="mfc-face"><span class="mfc-drip" style="left:18px"></span><span class="mfc-drip" style="right:26px;animation-delay:-1.7s"></span><i>؟</i><b>اكشف دورك</b></span>
-        <span class="mfc-face mfc-front" style="--c:${R[2]};--bg:${R[3]}"><i>${R[0]}</i><b>${R[1]}</b></span></span></button>
-      <svg class="mfc-hand" viewBox="0 0 110 180"><path d="M30 180l4-80-22-30q-4-12 9-8l19 20V22q7-12 14 0v45V10q8-11 15 0v58V17q8-11 14 0v55V35q8-9 13 1v70l-8 74z" fill="#9c6e52" stroke="#3a2015" stroke-width="2"/><path d="M28 130h58l-2 50H30z" fill="#0c0c0f"/></svg>`;
-    const others = players.filter(p => p.id !== myId), n = others.length;
-    if(n > 5) scene.style.height = "540px";
-    others.forEach((p, i) => {
-      // صفّان عند كثرة اللاعبين حتى لا تتداخل الأسماء
-      const perRow = n > 5 ? Math.ceil(n/2) : n, rowNo = Math.floor(i/perRow), col = i % perRow;
-      const count = rowNo ? n - perRow : perRow, x = (col + .5) / count, seat = el("div","mfc-seat");
-      seat.style.left = (x*100) + "%"; seat.style.top = (34 + rowNo*108 + (n > 5 ? 0 : Math.abs(x-.5)*60)) + "px";
-      seat.style.width = "58px";
-      seat.innerHTML = person(i) + '<span class="mfc-back">؟</span>';
-      const name = el("div","",p.name); name.style.cssText = "overflow:hidden;text-overflow:ellipsis"; seat.append(name);
-      scene.append(seat);
-    });
-    const snd = el("button","mfc-sound", sound ? "🔊 الصوت" : "🔇 الصوت"); snd.type = "button";
-    snd.onclick = () => { sound = !sound; snd.textContent = sound ? "🔊 الصوت" : "🔇 الصوت"; tone(330,.2); };
-    scene.append(snd);
-    scene.querySelector(".mfc-card").onclick = () => {
-      if(revealed) return;
-      revealed = true; tone(140,.3);
-      const wait = calm ? 0 : 550;
-      scene.classList.add("grab");
-      setTimeout(() => { scene.classList.remove("grab"); scene.classList.add("flip"); tone(520,.6); }, wait);
-      setTimeout(() => { if(scene.isConnected) finish(getActivePlayers(), mine); }, wait*3);
-    };
-    role.prepend(scene);
-    if(revealed) finish(players, mine);
-    clearInterval(timer); if(!calm) timer = setInterval(look, 900);
-  }
-
-  const baseRender = renderMafiaRoleScreen;
-  renderMafiaRoleScreen = function(){ baseRender.apply(this, arguments); build(); };
-  const baseShow = showScreen;
-  showScreen = function(name){
-    const entering = name === "mafia-night" && night.classList.contains("hidden");
-    baseShow.apply(this, arguments);
-    if(name !== "mafia-role"){ revealed = false; sig = ""; clearInterval(timer); role.querySelectorAll(".mfc,.mfc-panel").forEach(e => e.remove()); }
-    if(entering) tone(90,1.2);
-  };
-  night.prepend(el("div","mfc-sky","حلّ الظلام على المدينة"));
-})();
 
     } catch (fatalErr) {
       console.error("Majlis init error:", fatalErr);
