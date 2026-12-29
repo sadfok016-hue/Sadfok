@@ -1,7 +1,14 @@
-const CACHE_NAME = "majlis-games-v55";
+const CACHE_NAME = "majlis-games-v56";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./lib/peerjs.min.js", "./lib/qrcode.min.js", "./icon-192.png", "./icon-512.png",
   "./avatar1.webp", "./avatar2.webp", "./avatar3.webp", "./avatar4.webp", "./girl_avatar1.webp", "./girl_avatar2.webp", "./majlis-bg.webp", "./jumaa-sheet.webp",
-  "./cards/painter.webp", "./cards/ffa.webp", "./cards/mafia.webp", "./cards/barra.webp", "./cards/fruits.webp", "./cards/xo.webp", "./cards/feud.webp", "./cards/chars.webp", "./cards/contexto.webp", "./cards/auction.webp"];
+  "./cards/painter.webp", "./cards/ffa.webp", "./cards/mafia.webp", "./cards/barra.webp", "./cards/fruits.webp", "./cards/xo.webp", "./cards/feud.webp", "./cards/chars.webp", "./cards/contexto.webp", "./cards/auction.webp",
+  "./redesign.css?v=56", "./redesign.js?v=56",
+  "./assets/mafia/table.webp", "./assets/mafia/table-m.webp", "./assets/mafia/room.webp", "./assets/mafia/room-m.webp",
+  "./assets/barra/majlis.webp", "./assets/barra/majlis-m.webp",
+  "./assets/fruits/market.webp", "./assets/fruits/market-m.webp",
+  "./assets/fruits/banana.webp", "./assets/fruits/apple.webp", "./assets/fruits/grape.webp", "./assets/fruits/orange.webp", "./assets/fruits/strawberry.webp", "./assets/fruits/mango.webp",
+  "./assets/painter/studio.webp", "./assets/painter/studio-m.webp",
+  "./assets/ffa/arena.webp", "./assets/ffa/arena-m.webp"];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

@@ -2230,6 +2230,7 @@
     @keyframes rcPulse{0%,100%{opacity:1}50%{opacity:0.65}}
     .iq-chip:disabled{opacity:0.55;cursor:default}
   </style>
+  <link rel="stylesheet" href="redesign.css?v=56" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#07090e" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -7455,6 +7456,37 @@
   document.addEventListener("visibilitychange", keepRoomAlive);
   window.addEventListener("online", keepRoomAlive);
 })();
+
+    /* ============================================================
+       SadFoK v56 — جسر طبقة التصميم (Design Layer bridge)
+       يعرّض للواجهة (redesign.js) قراءةً لحالة المحرك، ويثبّت خطافات عرض
+       تُستدعى بعد دوال العرض الأصلية فقط (لا تغيّر أي قاعدة لعب أو رسائل شبكة
+       أو مفاتيح تخزين؛ نتيجة الدالة الأصلية تُعاد كما هي).
+       ============================================================ */
+    window.SadFoKEngine = {
+      get state() { return state; },
+      get isHost() { return isHost; },
+      get myId() { return myId; },
+      get myName() { return myName; },
+      get roomCode() { return roomCode; },
+      get xoIsSolo() { return xoIsSolo; },
+      $: $, getActivePlayers: getActivePlayers, getConnectedPlayers: getConnectedPlayers,
+      formatBotName: formatBotName, isImgAvatar: isImgAvatar, renderAvatarHtml: renderAvatarHtml,
+      FRUITS_POOL: FRUITS_POOL, WORDS: WORDS, FFA_CATEGORIES: FFA_CATEGORIES,
+      TURN_SECONDS: TURN_SECONDS, MAX_ROUNDS: MAX_ROUNDS, MAX_INK: MAX_INK, FFA_Q_SECONDS: FFA_Q_SECONDS, CONSENSUS_SECONDS: CONSENSUS_SECONDS
+    };
+    (function hookSadFoKRedesignLayer() {
+      if (window.__sadfokHooks) return; window.__sadfokHooks = true;
+      const after = (orig, hook) => function () { const r = orig.apply(this, arguments); try { const h = window.SadFoKUI; if (h && h[hook]) h[hook].apply(null, arguments); } catch (e) { console.error("[SadFoK UI]", e); } return r; };
+      showScreen = after(showScreen, "onScreen");
+      updateDrawHUD = after(updateDrawHUD, "onDrawHUD");
+      showFfaFb = after(showFfaFb, "onFfaFeedback");
+      renderFruitsScreen = after(renderFruitsScreen, "onFruitsRender");
+      renderBarraVoteScreen = after(renderBarraVoteScreen, "onBarraVoteRender");
+      renderVoteList = after(renderVoteList, "onPainterVoteRender");
+      renderPainterGuessScreen = after(renderPainterGuessScreen, "onPainterGuessRender");
+    })();
+
     if (new URLSearchParams(location.search).get("debug") === "1") {
       window.__dbg = { get state() { return state; }, get isHost() { return isHost; }, get roomCode() { return roomCode; }, get reconn() { return reconn; }, get peer() { return peer; }, get hostConn() { return hostConn; }, get clientConns() { return Object.keys(clientConns); }, get ctxSecret() { return (CONTEXTO_BANK[state.ctxSecretIndex % CONTEXTO_BANK.length] || {}).secret; },
         startSelectedGame, marathonAdvance, startSelectedGameFn: () => startSelectedGame(), claimPingo, passFruitCard, handleContextoGuess, registerFfaAnswer, nextTurn, startDrawingPhase, registerVote, handleImposterGuess };
@@ -7479,5 +7511,6 @@
       }
     })();
 </script>
+<script src="redesign.js?v=56"></script>
 </body>
 </html>
