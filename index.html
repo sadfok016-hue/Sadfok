@@ -3161,7 +3161,7 @@
       charsSubMode: "hints", charsCat: "all", charsList: [], charsIdx: 0, charsHintLevel: 1, charsYesNoCount: 0, charsLastReply: "", charsKeeperId: "", charsRevealed: false, charsFeedback: "",
       botIQ: "smart", feudOpponentMode: "online", feudCat: "general", feudQIdx: 0, feudQText: "", feudAnswers: [], feudRevealed: [], feudTeams: { A: [], B: [] }, feudTeamScores: { A: 0, B: 0 }, feudStrikes: { A: 0, B: 0 }, feudTurnTeam: "A", feudCaptains: { A: null, B: null }, feudCaptVotes: {}, feudCaptConfirmed: { A: false, B: false }, feudTimer: 90, feudLastFb: "",
       xoBoard: Array(9).fill(""), xoTurn: "X", xoWinner: null, xoWinLine: [], xoPlayers: { X: "", O: "" }, xoDifficulty: "medium",
-      ctxSecretIndex: 0, ctxGuesses: [], ctxLatestGuess: null, ctxTurnIndex: 0, ctxTurnTimer: 10, ctxSolved: false, ctxWinnerName: "", ctxHintsUsed: 0, ctxRevealedHints: [],
+      ctxSecretIndex: 0, ctxGuesses: [], ctxLatestGuess: null, ctxTurnIndex: 0, ctxTurnTimer: 300, ctxSolved: false, ctxWinnerName: "", ctxHintsUsed: 0, ctxRevealedHints: [],
       winnerText: "", resultDetail: "", resultEmoji: "🏆"
     };
 
@@ -5123,7 +5123,7 @@
           else if(msg.type==="feud_timer"){state.feudTimer=msg.value;const t=$("feud-hud-timer"),b=$("feud-time-bar");if(t)t.textContent=formatFeudTime(msg.value);if(b)b.style.width=`${Math.max(0,(msg.value/FEUD_SECONDS)*100)}%`;}
           else if(msg.type==="presence_toast")showReactionToast("المجلس","🔔",msg.text);
           else if(msg.type==="voice_speaking")showSpeakingIndicator(msg.name,msg.avatar);
-          else if(msg.type==="ctx_turn_timer"){state.ctxTurnTimer=msg.value;const t=$("ctx-hud-timer");if(t)t.textContent=msg.value;}
+          else if(msg.type==="ctx_turn_timer"){state.ctxTurnTimer=msg.value;const t=$("ctx-hud-timer");if(t)t.textContent=msg.value;const b=$("ctx-turn-banner");if(b&&!state.ctxSolved)b.textContent=`⚡ الكل يقدر يجاوب في نفس اللحظة! الوقت المتبقي: ${Math.floor(msg.value/60)}:${String(msg.value%60).padStart(2,"0")}`;}
           else if(msg.type==="reaction")showReactionToast(msg.name,msg.avatar,msg.content);
           else if(msg.type==="friend_removed"){recordMutualDelete(msg.from,msg.target);if(msg.target===myProfileId){const pr=loadProg();pr.friends=(pr.friends||[]).filter(x=>x!==msg.from);saveProg(pr);renderHubModal();}}
         });
@@ -5994,12 +5994,23 @@
       canvasEl.ontouchend = () => { drawing = false; };
     }
 
+    function isAuctionEliminated(p) {
+      return !p || !!(state.aucEliminated && state.aucEliminated[p.id]);
+    }
+    function getAuctionAlivePlayers() {
+      return getActivePlayers().filter(p => !isAuctionEliminated(p));
+    }
+    function getAuctionAliveConnected() {
+      return getConnectedPlayers().filter(p => !isAuctionEliminated(p));
+    }
+
     function startAuctionGame() {
       if (!isHost) return;
       promoteWaitingPlayers();
       ensureBotsForMin(2);
       const active = getActivePlayers();
       active.forEach(p => { p.score = 10; });
+      state.aucEliminated = {};
       const cat = ($("lobby-auc-cat-select") ? $("lobby-auc-cat-select").value : ($("auc-cat-select") ? $("auc-cat-select").value : "general")) || "general";
       const reqCount = parseInt($("lobby-auc-rounds-select") ? $("lobby-auc-rounds-select").value : "8", 10) || 8;
       const bank = (AUCTION_BANK[cat] && AUCTION_BANK[cat].pool) || AUCTION_BANK.general.pool;
@@ -6025,14 +6036,21 @@
       if (!isHost || state.phase !== "auction" || state.aucRevealed) return;
       const pl = state.players.find(p => p.id === pid);
       if (!pl) return;
+      if (isAuctionEliminated(pl)) return;
       const curPts = pl.score || 0;
+      if (curPts <= 0) {
+        state.aucEliminated = state.aucEliminated || {};
+        state.aucEliminated[pid] = true;
+        syncState();
+        return;
+      }
       const bet = Math.max(0, Math.min(curPts, Math.floor(Number(amount) || 0)));
       if (state.aucBets[pid] !== undefined) return;
       pl.score = curPts - bet;
       state.aucBets[pid] = bet;
-      const active = getActivePlayers();
-      if (getConnectedPlayers().every(p => state.aucBets[p.id] !== undefined)) {
-        active.forEach(p => { if (state.aucBets[p.id] === undefined) state.aucBets[p.id] = 0; });
+      const alive = getAuctionAlivePlayers();
+      if (getAuctionAliveConnected().every(p => state.aucBets[p.id] !== undefined)) {
+        alive.forEach(p => { if (state.aucBets[p.id] === undefined) state.aucBets[p.id] = 0; });
         state.aucRevealed = true;
         state.aucCurrentIsX2 = (!state.aucX2Used && state.aucIdx === state.aucX2QuestionIdx);
         if (state.aucCurrentIsX2) state.aucX2Used = true;
@@ -6045,7 +6063,7 @@
     function submitAuctionAnswer(pid, choice) {
       if (!isHost || state.phase !== "auction" || !state.aucRevealed || state.aucResolved) return;
       const pl = state.players.find(p => p.id === pid);
-      if (!pl || state.aucAnswers[pid] !== undefined) return;
+      if (!pl || isAuctionEliminated(pl) || state.aucAnswers[pid] !== undefined) return;
       const q = state.aucQuestions[state.aucIdx % state.aucQuestions.length];
       const ok = choice === q.ans;
       const bet = state.aucBets[pid] || 0;
@@ -6055,10 +6073,15 @@
         state.aucAnswers[pid] = { ok: true, delta: bet * 2 * mult };
       } else {
         state.aucAnswers[pid] = { ok: false, delta: -bet };
+        if ((pl.score || 0) <= 0) {
+          pl.score = 0;
+          state.aucEliminated = state.aucEliminated || {};
+          state.aucEliminated[pid] = true;
+        }
       }
-      const active = getActivePlayers();
-      if (getConnectedPlayers().every(p => state.aucAnswers[p.id] !== undefined)) {
-        active.forEach(p => { if (state.aucAnswers[p.id] === undefined) state.aucAnswers[p.id] = { ok: false, delta: 0 }; });
+      const alive = getAuctionAlivePlayers();
+      if (getAuctionAliveConnected().every(p => state.aucAnswers[p.id] !== undefined)) {
+        alive.forEach(p => { if (state.aucAnswers[p.id] === undefined) state.aucAnswers[p.id] = { ok: false, delta: 0 }; });
         state.aucResolved = true;
         state.aucFeedback = `الإجابة الصحيحة: ${q.ans}${state.aucCurrentIsX2 ? " • تم تطبيق مضاعفة x2!" : ""}`;
         syncState();
@@ -6069,12 +6092,13 @@
 
     function auctionAutoFillDisconnected(){
       if(!isHost||state.phase!=="auction")return;
-      if(state.aucRevealed&&!state.aucResolved){ getActivePlayers().forEach(p=>{ if(p.disconnected&&state.aucAnswers[p.id]===undefined) state.aucAnswers[p.id]={ok:false,delta:0}; }); if(getActivePlayers().every(p=>state.aucAnswers[p.id]!==undefined)){ state.aucResolved=true; const q=state.aucQuestions[state.aucIdx%state.aucQuestions.length]; state.aucFeedback=q?`الإجابة الصحيحة: ${q.ans}`:""; } }
+      if(state.aucRevealed&&!state.aucResolved){ getAuctionAlivePlayers().forEach(p=>{ if(p.disconnected&&state.aucAnswers[p.id]===undefined) state.aucAnswers[p.id]={ok:false,delta:0}; }); if(getAuctionAlivePlayers().every(p=>state.aucAnswers[p.id]!==undefined)){ state.aucResolved=true; const q=state.aucQuestions[state.aucIdx%state.aucQuestions.length]; state.aucFeedback=q?`الإجابة الصحيحة: ${q.ans}`:""; } }
     }
     function renderAuctionScreen() {
       const me = state.players.find(p => p.id === myId);
       const myPts = me ? (me.score || 0) : 0;
       const myBet = state.aucBets?.[myId];
+      const eliminated = isAuctionEliminated(me);
       $("auc-hud-q").textContent = `${(state.aucIdx || 0) + 1}/${(state.aucQuestions || AUCTION_QUESTIONS).length}`;
       $("auc-hud-pts").textContent = myPts;
       $("auc-hud-bet").textContent = myBet !== undefined ? myBet : 0;
@@ -6086,20 +6110,30 @@
         qPanel.classList.add("hidden");
         const inp = $("auc-bet-input");
         inp.max = myPts;
-        if (myBet !== undefined) {
+        if (eliminated) {
           inp.disabled = true;
           $("btn-auc-place-bet").disabled = true;
+          $("btn-auc-bet-half").disabled = true;
+          $("btn-auc-bet-all").disabled = true;
+          $("auc-bet-status").textContent = "💀 خسرت جميع نقاطك وتم إقصاؤك من المزاد! لا يمكنك المشاركة بعد الآن.";
+        } else if (myBet !== undefined) {
+          inp.disabled = true;
+          $("btn-auc-place-bet").disabled = true;
+          $("btn-auc-bet-half").disabled = true;
+          $("btn-auc-bet-all").disabled = true;
           $("auc-bet-status").textContent = `🔒 تم حجز رهانك (${myBet} نقطة). بانتظار بقية اللاعبين...`;
         } else {
           inp.disabled = false;
           $("btn-auc-place-bet").disabled = false;
+          $("btn-auc-bet-half").disabled = false;
+          $("btn-auc-bet-all").disabled = false;
           $("auc-bet-status").textContent = "";
         }
         // Bots place bets automatically on host
         if (isHost) {
-          getActivePlayers().filter(p => p.isBot && state.aucBets[p.id] === undefined).forEach(b => {
+          getAuctionAlivePlayers().filter(p => p.isBot && state.aucBets[p.id] === undefined).forEach(b => {
             const bRange = state.botIQ === "low" ? 2 : (state.botIQ === "medium" ? 4 : 6);
-          const bBet = Math.min(b.score || 0, Math.max(1, Math.floor(Math.random() * bRange) + 1));
+            const bBet = Math.min(b.score || 0, Math.max(1, Math.floor(Math.random() * bRange) + 1));
             placeAuctionBet(b.id, bBet);
           });
         }
@@ -6141,7 +6175,7 @@
         b.type = "button";
         b.className = "opt-btn";
         b.textContent = opt;
-        b.disabled = myAns !== undefined || state.aucResolved;
+        b.disabled = eliminated || myAns !== undefined || state.aucResolved;
         b.onclick = () => {
           aucScratched = true;
           if (overlay) overlay.classList.add("revealed");
@@ -6152,7 +6186,7 @@
       });
 
       if (isHost && state.aucRevealed && !state.aucResolved) {
-        getActivePlayers().filter(p => p.isBot && state.aucAnswers[p.id] === undefined).forEach(b => {
+        getAuctionAlivePlayers().filter(p => p.isBot && state.aucAnswers[p.id] === undefined).forEach(b => {
           const pick = Math.random() < botAccuracy() * 0.85 ? q.ans : q.opts[Math.floor(Math.random() * q.opts.length)];
           submitAuctionAnswer(b.id, pick);
         });
@@ -6162,14 +6196,17 @@
       stList.innerHTML = "";
       getActivePlayers().forEach(p => {
         const ans = state.aucAnswers?.[p.id];
+        const pOut = isAuctionEliminated(p);
         const li = document.createElement("li");
         li.className = "player-item";
-        const badgeTxt = ans ? (ans.ok ? `✅ +${ans.delta}` : `❌ ${ans.delta}`) : "⏳ يفكر";
+        const badgeTxt = ans ? (ans.ok ? `✅ +${ans.delta}` : `❌ ${ans.delta}`) : (pOut ? "💀 خارج المزاد" : "⏳ يفكر");
         li.innerHTML = `<span>${p.name} (${p.score} نقطة)</span><span class="badge">${badgeTxt}</span>`;
         stList.appendChild(li);
       });
 
-      $("auc-feedback").textContent = state.aucFeedback || "";
+      $("auc-feedback").textContent = eliminated
+        ? `💀 تم إقصاؤك لأن نقاطك وصلت إلى 0.${state.aucFeedback ? " • " + state.aucFeedback : ""}`
+        : (state.aucFeedback || "");
       $("btn-auc-next").classList.toggle("hidden", !(isHost && state.aucResolved));
     }
 
@@ -6194,7 +6231,7 @@
       state.aucRevealed = false;
       state.aucResolved = false;
       state.aucFeedback = "";
-      if ((state.aucIdx || 0) + 1 >= (state.aucQuestions || AUCTION_QUESTIONS).length) {
+      if (getAuctionAlivePlayers().length <= 1 || (state.aucIdx || 0) + 1 >= (state.aucQuestions || AUCTION_QUESTIONS).length) {
         const s = [...getActivePlayers()].sort((a,b) => (b.score||0) - (a.score||0));
         state.phase = "result";
         state.resultEmoji = "🎰🏆";
@@ -6260,15 +6297,18 @@
       }
       return deterministicCtxRank(nw, entry.secret);
     }
-    function scheduleContextoTurnTick() {
-      clearContextoTurnTimer();
-      if (!isHost || state.phase !== "contexto" || state.ctxSolved) return;
+    function scheduleContextoTurnTick(resetTimer = false) {
+      clearTimeout(ctxBotTimeout); ctxBotTimeout = null;
+      if (!isHost || state.phase !== "contexto" || state.ctxSolved) { clearContextoTurnTimer(); return; }
       const active = getActivePlayers();
       if (!active.length) return;
-      state.ctxTurnTimer = 300;
+      if (resetTimer) {
+        state.ctxTurnTimer = CTX_TURN_SECONDS;
+        clearInterval(ctxTurnInterval); ctxTurnInterval = null;
+      }
       const turnPlayer = active[state.ctxTurnIndex % active.length];
 
-      if (turnPlayer && turnPlayer.isBot) {
+      if (turnPlayer && turnPlayer.isBot && state.ctxTurnTimer > 0) {
         const banter = CTX_BOT_CHAT[Math.floor(Math.random() * CTX_BOT_CHAT.length)];
         showReactionToast(turnPlayer.name, turnPlayer.avatar, banter);
         broadcast({ type: "reaction", name: turnPlayer.name, avatar: turnPlayer.avatar, content: banter });
@@ -6296,41 +6336,40 @@
         }, delayMs);
       }
 
-      ctxTurnInterval = setInterval(() => {
-        if (!isHost || state.phase !== "contexto" || state.ctxSolved) { clearContextoTurnTimer(); return; }
-        state.ctxTurnTimer--;
-        broadcast({ type: "ctx_turn_timer", value: state.ctxTurnTimer });
-        const tEl = $("ctx-hud-timer");
-        if (tEl) tEl.textContent = state.ctxTurnTimer;
-        if (state.ctxTurnTimer <= 0) {
-          const actNow = getActivePlayers();
-          if (!actNow.length) { clearContextoTurnTimer(); return; }
-          const skipped = actNow[state.ctxTurnIndex % actNow.length];
-          state.ctxTurnIndex = (state.ctxTurnIndex + 1) % actNow.length;
-          const note = `⏭️ انتهى وقت ${skipped ? skipped.name : "اللاعب"}، انتقل الدور!`;
-          showReactionToast("المجلس", "⏱️", note);
-          broadcast({ type: "presence_toast", text: note });
-          syncState();
-          scheduleContextoTurnTick();
-        }
-      }, 1000);
+      if (!ctxTurnInterval && state.ctxTurnTimer > 0) {
+        ctxTurnInterval = setInterval(() => {
+          if (!isHost || state.phase !== "contexto" || state.ctxSolved) { clearContextoTurnTimer(); return; }
+          state.ctxTurnTimer = Math.max(0, (state.ctxTurnTimer || 0) - 1);
+          broadcast({ type: "ctx_turn_timer", value: state.ctxTurnTimer });
+          const tEl = $("ctx-hud-timer");
+          if (tEl) tEl.textContent = state.ctxTurnTimer;
+          if (state.ctxTurnTimer <= 0) {
+            clearContextoTurnTimer();
+            const note = "⏱️ انتهى وقت الجولة (5 دقائق)!";
+            showReactionToast("المجلس", "⏱️", note);
+            broadcast({ type: "presence_toast", text: note });
+            syncState();
+          }
+        }, 1000);
+      }
     }
     function startContextoGame() {
       if (!isHost) return;
+      clearContextoTurnTimer();
       promoteWaitingPlayers();
       ensureBotsForMin(3);
       state.ctxSecretIndex = Math.floor(Math.random() * CONTEXTO_BANK.length);
       state.ctxGuesses = [];
       state.ctxLatestGuess = null;
       state.ctxTurnIndex = 0;
-      state.ctxTurnTimer = 300;
+      state.ctxTurnTimer = CTX_TURN_SECONDS;
       state.ctxSolved = false;
       state.ctxWinnerName = "";
       state.ctxHintsUsed = 0;
       state.ctxRevealedHints = [];
       state.phase = "contexto";
       syncState();
-      scheduleContextoTurnTick();
+      scheduleContextoTurnTick(true);
     }
     function handleContextoGuess(pid, rawWord) {
       if (!isHost || state.phase !== "contexto" || state.ctxSolved) return;
@@ -6356,20 +6395,19 @@
       if (rank === 1) {
         clearContextoTurnTimer();
         state.ctxSolved = true;
-        state.ctxWinnerName = turnPlayer.name;
-        turnPlayer.score = (turnPlayer.score || 0) + 300;
+        state.ctxWinnerName = senderPlayer.name;
+        senderPlayer.score = (senderPlayer.score || 0) + 300;
         if (state.marathon && state.marathon.active) { try { scoreMarathonContexto(); } catch (e) {} }
         playSfx("win");
         syncState();
         if (state.marathon && state.marathon.active) startMarathonCountdown();
       } else {
         state.ctxTurnIndex = (state.ctxTurnIndex + 1) % active.length;
-        state.ctxTurnTimer = 300;
         playSfx("click");
-        if (rank <= 30 && !turnPlayer.isBot) {
+        if (rank <= 30 && !senderPlayer.isBot) {
           const bot = active.find(p => p.isBot);
           if (bot) {
-            const msg = `🔥 كفو ${turnPlayer.name}! #${rank} قربنا!`;
+            const msg = `🔥 كفو ${senderPlayer.name}! #${rank} قربنا!`;
             setTimeout(() => {
               if (state.phase === "contexto" && !state.ctxSolved) {
                 showReactionToast(bot.name, bot.avatar, msg);
@@ -6379,11 +6417,13 @@
           }
         }
         syncState();
-        scheduleContextoTurnTick();
+        scheduleContextoTurnTick(false);
       }
     }
     function handleContextoHint() {
-      if (!isHost || state.phase !== "contexto") return;
+      if (!isHost || state.phase !== "contexto" || state.ctxSolved) return;
+      if ((state.ctxGuesses || []).length < 25) return;
+      if ((state.ctxHintsUsed || 0) >= 1) return;
       const entry = CONTEXTO_BANK[state.ctxSecretIndex % CONTEXTO_BANK.length];
       state.ctxHintsUsed = (state.ctxHintsUsed || 0) + 1;
       const nearKeys = Object.keys(entry.near || {});
@@ -6480,6 +6520,12 @@
         });
       }
 
+      const hintBtn = $("btn-ctx-hint");
+      if (hintBtn) {
+        const canHint = !state.ctxSolved && (state.ctxGuesses || []).length >= 25 && (state.ctxHintsUsed || 0) < 1;
+        hintBtn.classList.toggle("hidden", !canHint);
+        hintBtn.disabled = !canHint;
+      }
       $("btn-ctx-new-word").classList.toggle("hidden", !isHost);
     }
     $("btn-ctx-submit").onclick = () => {
@@ -7173,7 +7219,7 @@
           clearInterval(aucQTimerInterval);
           if (isHost && state.phase === "auction" && state.aucRevealed && !state.aucResolved) {
             const q = (state.aucQuestions || AUCTION_QUESTIONS)[(state.aucIdx || 0) % (state.aucQuestions || AUCTION_QUESTIONS).length];
-            getActivePlayers().filter(p => state.aucAnswers[p.id] === undefined).forEach(p => {
+            getAuctionAlivePlayers().filter(p => state.aucAnswers[p.id] === undefined).forEach(p => {
               submitAuctionAnswer(p.id, "__TIMEOUT__");
             });
           }

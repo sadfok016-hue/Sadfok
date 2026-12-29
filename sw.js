@@ -1,4 +1,4 @@
-const CACHE_NAME = "majlis-games-v56";
+const CACHE_NAME = "majlis-games-v57";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./lib/peerjs.min.js", "./lib/qrcode.min.js", "./icon-192.png", "./icon-512.png",
   "./avatar1.webp", "./avatar2.webp", "./avatar3.webp", "./avatar4.webp", "./girl_avatar1.webp", "./girl_avatar2.webp", "./majlis-bg.webp", "./jumaa-sheet.webp",
   "./cards/painter.webp", "./cards/ffa.webp", "./cards/mafia.webp", "./cards/barra.webp", "./cards/fruits.webp", "./cards/xo.webp", "./cards/feud.webp", "./cards/chars.webp", "./cards/contexto.webp", "./cards/auction.webp",
